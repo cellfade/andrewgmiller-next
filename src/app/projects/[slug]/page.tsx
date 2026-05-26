@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { DetailPage } from "@/components/site-pages";
 import { siteData } from "@/data/site-data";
+import { canonical } from "@/lib/seo";
 
 export function generateStaticParams() {
   return siteData.projects.map((entry) => ({ slug: entry.slug }));
@@ -23,9 +24,13 @@ export async function generateMetadata({
   return {
     title: entry.metaTitle,
     description: entry.description,
+    alternates: {
+      canonical: canonical(entry.path),
+    },
     openGraph: {
       title: entry.metaTitle,
       description: entry.description,
+      url: entry.path,
       images: [entry.image],
     },
   };

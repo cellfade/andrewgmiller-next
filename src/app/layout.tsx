@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fragment_Mono, Inter } from "next/font/google";
+import { canonical, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -16,15 +17,27 @@ const fragmentMono = Fragment_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://andrewgmiller.com"),
+  metadataBase: new URL(siteUrl),
   title: "Andrew Miller - Full-Stack Product Designer & Web Developer",
   description:
     "Andrew Miller is a full-stack product designer and web developer specializing in zero-to-one builds, brand strategy, and AI-native design.",
+  alternates: {
+    canonical: canonical("/"),
+  },
   icons: {
     icon: "/source-assets/O3QipqmJz6dESj0l2XI09paHtI.png",
     apple: "/source-assets/iSTO8VwL7nG0iWXiSCz4haijjGw.png",
   },
   openGraph: {
+    title: "Andrew Miller - Full-Stack Product Designer & Web Developer",
+    description:
+      "Portfolio of Andrew Miller, full-stack product designer, web developer, Framer creator, and AI-native builder.",
+    url: siteUrl,
+    siteName: "Andrew Miller",
+    images: ["/source-assets/vY6PbSXVgtTNrbsEDO3QMhZM.jpeg"],
+  },
+  twitter: {
+    card: "summary_large_image",
     title: "Andrew Miller - Full-Stack Product Designer & Web Developer",
     description:
       "Portfolio of Andrew Miller, full-stack product designer, web developer, Framer creator, and AI-native builder.",

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   AtSign,
   Code2,
@@ -18,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const asset = (name: string) => `/source-assets/${name}`;
+const avatar = asset("fEzXikR9kLZplzAUZ1aSe0gILnI.jpg");
 
 const projectSlugs: Record<string, string> = {
   "My UI Showcase": "my-ui-showcase",
@@ -193,15 +195,17 @@ export function PortfolioHome() {
 }
 
 function SiteHeader() {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <header className="sticky top-0 z-20 border-b border-[#eeeeee] bg-[#f5f5f5]/95 backdrop-blur-xl">
-      <div className="mx-auto flex h-[78px] w-full max-w-[972px] items-center justify-between px-6 md:px-7">
+      <div className="relative mx-auto flex h-[78px] w-full max-w-[972px] items-center justify-between px-6 md:px-7">
         <Link href="/" className="flex items-center gap-3">
           <Image
-            src={asset("O3QipqmJz6dESj0l2XI09paHtI.png")}
+            src={avatar}
             alt="Andrew G Miller"
-            width={36}
-            height={36}
+            width={44}
+            height={44}
             className="rounded-full"
             priority
           />
@@ -210,32 +214,56 @@ function SiteHeader() {
               Andrew G Miller
             </div>
             <div className="mt-1 text-[12px] text-[#7d7f83]">
-              Product Designer
+              Software Designer
             </div>
           </div>
         </Link>
         <div className="flex items-center gap-3">
-          <a
-            href="mailto:hello@andrewgmiller.com"
-            className="hidden h-11 items-center justify-center rounded-[10px] border border-[#2d2d2d] bg-[#0a0909] px-6 text-[13px] font-medium text-white shadow-[0_1px_2px_rgba(10,9,9,0.14)] transition hover:bg-[#262626] md:inline-flex"
+          <Link
+            href="/contact"
+            className="hidden h-12 items-center justify-center rounded-[12px] border border-[#161616] bg-[#161616] px-7 text-[18px] font-medium text-[#e8e3e3] shadow-[0_1px_4px_rgba(1,3,5,0.14),0_3px_9px_rgba(51,47,47,0.18)] transition hover:bg-[#262626] md:inline-flex"
           >
             Get in touch!
-          </a>
+          </Link>
           <Button
+            type="button"
             variant="outline"
             size="icon-lg"
-            aria-label="Navigation menu"
-            className="h-11 w-11 rounded-[10px] border-[#eeeeee] bg-white text-[#7d7f83] hover:bg-[#f5f5f5]"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
+            onClick={() => setIsOpen((open) => !open)}
+            className="h-11 w-11 rounded-[6px] border-[#eeeeee] bg-white text-[#7d7f83] hover:bg-[#f5f5f5]"
           >
-            <Menu className="size-4" />
+            {isOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </Button>
         </div>
+        {isOpen && (
+          <nav className="absolute right-6 top-[66px] z-30 w-[220px] rounded-[12px] border border-[#eeeeee] bg-white p-2 text-[14px] font-medium text-[#161616] shadow-[0_18px_45px_rgba(10,9,9,0.12)] md:right-7">
+            {[
+              ["Projects", "/projects"],
+              ["Resources", "/resources"],
+              ["Stack", "/stack"],
+              ["About", "/about"],
+              ["Contact", "/contact"],
+            ].map(([label, href]) => (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => setIsOpen(false)}
+                className="block rounded-[8px] px-3 py-2 transition hover:bg-[#f5f5f5]"
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+        )}
       </div>
     </header>
   );
 }
 
 function Hero() {
+  const reducedMotion = useReducedMotion();
   return (
     <section className="grid items-center gap-9 md:grid-cols-[1fr_420px] md:gap-14">
       <motion.div
@@ -246,11 +274,11 @@ function Hero() {
         className="order-1"
       >
         <AvailabilityPill />
-        <h1 className="mt-5 max-w-[500px] text-[44px] font-semibold leading-[0.98] tracking-[-0.045em] text-[#0a0909] md:text-[58px]">
+        <h1 className="mt-5 max-w-[540px] text-[44px] font-semibold leading-[0.98] tracking-[-0.045em] text-[#0a0909] md:text-[52px]">
           Hi! I&apos;m Andrew.
           <br />I design{" "}
           <span className="inline-flex text-[#737272]">
-            software.<span className="typing-caret">|</span>
+            <RotatingWord />
           </span>
         </h1>
         <p className="mt-7 max-w-[510px] text-[15px] font-medium leading-6 text-[#161616] md:text-[16px]">
@@ -262,14 +290,14 @@ function Hero() {
         </p>
         <div className="mt-6 flex items-center gap-3">
           <a
-            href="mailto:hello@andrewgmiller.com"
-            className="inline-flex h-11 items-center justify-center rounded-[9px] border border-[#2b2b2b] bg-[#0a0909] px-5 text-[13px] font-medium text-white transition hover:bg-[#262626]"
+            href="/contact"
+            className="inline-flex h-12 items-center justify-center rounded-[10px] border border-[#161616] bg-[#161616] px-6 text-[18px] font-medium text-[#e8e3e3] shadow-[0_1px_4px_rgba(1,3,5,0.14),0_3px_9px_rgba(51,47,47,0.18)] transition hover:bg-[#262626]"
           >
             Get in touch!
           </a>
           <a
             href="mailto:hello@andrewgmiller.com"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-[9px] px-4 text-[13px] font-medium text-[#161616] transition hover:bg-[#f5f5f5]"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] border border-[#eeeeee] bg-white px-6 text-[18px] font-medium text-[#161616] shadow-[0_1px_2px_rgba(10,9,9,0.04)] transition hover:bg-[#f5f5f5]"
           >
             <Mail className="size-4" />
             E-Mail
@@ -279,7 +307,11 @@ function Hero() {
       <motion.div
         initial={{ opacity: 0, scale: 0.98, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+        transition={
+          reducedMotion
+            ? { duration: 0 }
+            : { duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }
+        }
         className="order-2 mx-auto h-[315px] w-full max-w-[390px] md:h-[390px] md:max-w-[420px]"
       >
         <HeroCollage />
@@ -288,9 +320,34 @@ function Hero() {
   );
 }
 
+function RotatingWord() {
+  const reducedMotion = useReducedMotion();
+  const words = ["websites.", "software.", "products."];
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      return;
+    }
+
+    const interval = window.setInterval(() => {
+      setIndex((current) => (current + 1) % words.length);
+    }, 2200);
+
+    return () => window.clearInterval(interval);
+  }, [reducedMotion, words.length]);
+
+  return (
+    <>
+      {reducedMotion ? "websites." : words[index]}
+      <span className="typing-caret">|</span>
+    </>
+  );
+}
+
 function AvailabilityPill() {
   return (
-    <div className="inline-flex h-7 items-center gap-2 rounded-full border border-[#eeeeee] bg-white px-3 text-[13px] font-medium text-[#161616] shadow-[0_1px_2px_rgba(10,9,9,0.04)]">
+    <div className="inline-flex h-9 items-center gap-2 rounded-full border border-[#7d7f83] bg-white px-4 text-[15px] font-medium text-[#161616] shadow-[0_1px_2px_rgba(10,9,9,0.04)]">
       <span className="relative flex size-3 items-center justify-center">
         <span className="absolute size-3 rounded-full bg-[#01ff94]/30" />
         <span className="relative size-1.5 rounded-full bg-[#01ff94] shadow-[0_0_10px_rgba(1,255,148,0.65)]" />
@@ -301,6 +358,8 @@ function AvailabilityPill() {
 }
 
 function HeroCollage() {
+  const reducedMotion = useReducedMotion();
+
   return (
     <div className="relative h-full w-full">
       <Image
@@ -312,7 +371,7 @@ function HeroCollage() {
         priority
       />
       <motion.div
-        animate={{ y: [0, -5, 0] }}
+        animate={reducedMotion ? undefined : { y: [0, -5, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         className="absolute right-[14%] top-[7%] h-[120px] w-[170px] overflow-hidden rounded-[10px] shadow-[0_18px_50px_rgba(30,30,40,0.12)] md:h-[138px] md:w-[195px]"
       >
@@ -326,7 +385,7 @@ function HeroCollage() {
         />
       </motion.div>
       <motion.div
-        animate={{ y: [0, 5, 0] }}
+        animate={reducedMotion ? undefined : { y: [0, 5, 0] }}
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
         className="absolute bottom-[26%] left-[14%] h-[170px] w-[98px] overflow-hidden rounded-[18px] shadow-[0_18px_40px_rgba(10,9,9,0.14)] md:h-[190px] md:w-[112px]"
       >
@@ -340,7 +399,7 @@ function HeroCollage() {
         />
       </motion.div>
       <motion.div
-        animate={{ y: [0, -4, 0] }}
+        animate={reducedMotion ? undefined : { y: [0, -4, 0] }}
         transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
         className="absolute bottom-[17%] right-[5%] h-[116px] w-[202px] overflow-hidden rounded-[10px] bg-white shadow-[0_18px_50px_rgba(30,30,40,0.12)] md:h-[132px] md:w-[230px]"
       >
@@ -472,8 +531,7 @@ function TechStack() {
       </p>
       <div className="mt-6 grid gap-x-8 gap-y-5 md:grid-cols-3">
         {tools.map((tool) => (
-          <a
-            href="#"
+          <div
             key={tool.name}
             className="grid grid-cols-[32px_1fr] items-center gap-3 rounded-[6px] transition hover:opacity-70"
           >
@@ -494,7 +552,7 @@ function TechStack() {
                 {tool.label}
               </span>
             </span>
-          </a>
+          </div>
         ))}
       </div>
       <Link
@@ -515,7 +573,7 @@ function About() {
       </h2>
       <div className="mt-5 flex items-center gap-3">
         <Image
-          src={asset("O3QipqmJz6dESj0l2XI09paHtI.png")}
+          src={avatar}
           alt="Andrew G Miller"
           width={34}
           height={34}
@@ -580,7 +638,7 @@ function Footer() {
             >
               <Network className="size-4" />
             </a>
-            <a aria-label="Contact" href="mailto:hello@andrewgmiller.com">
+            <a aria-label="Bento" href="https://bento.me/cellfade">
               <Sparkle className="size-4" />
             </a>
           </div>
