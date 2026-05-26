@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft,
   AtSign,
@@ -20,7 +21,7 @@ import { Button } from "@/components/ui/button";
 import { siteData, type WorkEntry } from "@/data/site-data";
 import { cn } from "@/lib/utils";
 
-const avatar = "/source-assets/O3QipqmJz6dESj0l2XI09paHtI.png";
+const portrait = "/source-assets/fEzXikR9kLZplzAUZ1aSe0gILnI.jpg";
 
 export function SiteFrame({ children }: { children: React.ReactNode }) {
   return (
@@ -64,8 +65,7 @@ export function StackPage() {
       <section className="mt-9 rounded-[2px] border border-[#eeeeee] bg-white p-5 md:p-6">
         <div className="grid gap-x-8 gap-y-6 md:grid-cols-3">
           {siteData.tools.map((tool) => (
-            <a
-              href="#"
+            <div
               key={tool.name}
               className="grid grid-cols-[38px_1fr] items-center gap-3 rounded-[8px] p-1 transition hover:bg-[#f5f5f5]"
             >
@@ -76,7 +76,7 @@ export function StackPage() {
                 <span className="block text-[14px] font-semibold leading-5">{tool.name}</span>
                 <span className="block text-[13px] leading-5 text-[#7d7f83]">{tool.label}</span>
               </span>
-            </a>
+            </div>
           ))}
         </div>
       </section>
@@ -106,7 +106,7 @@ export function AboutPage() {
         <div className="rounded-[12px] border border-[#eeeeee] bg-white p-4">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-[#f5f5f5]">
             <Image
-              src={page.images[0] || "/source-assets/fEzXikR9kLZplzAUZ1aSe0gILnI.jpg"}
+              src={page.images[0] || portrait}
               alt="Andrew Miller"
               fill
               sizes="360px"
@@ -114,7 +114,7 @@ export function AboutPage() {
             />
           </div>
           <div className="mt-4 flex items-center gap-3">
-            <Image src={avatar} alt="" width={36} height={36} className="rounded-full" />
+            <Image src={portrait} alt="" width={36} height={36} className="rounded-full" />
             <div>
               <p className="text-[13px] font-semibold">Andrew G Miller</p>
               <p className="text-[12px] text-[#7d7f83]">Product Designer</p>
@@ -282,14 +282,16 @@ export function DetailPage({ entry, type }: { entry: WorkEntry; type: "projects"
 }
 
 function Header() {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <header className="sticky top-0 z-20 border-b border-[#eeeeee] bg-[#f5f5f5]/95 backdrop-blur-xl">
-      <div className="mx-auto flex h-[78px] w-full max-w-[972px] items-center justify-between px-6 md:px-7">
+      <div className="relative mx-auto flex h-[78px] w-full max-w-[972px] items-center justify-between px-6 md:px-7">
         <Link href="/" className="flex items-center gap-3">
-          <Image src={avatar} alt="Andrew G Miller" width={36} height={36} className="rounded-full" />
+          <Image src={portrait} alt="Andrew G Miller" width={44} height={44} className="rounded-full" />
           <div className="leading-none">
             <div className="text-[13px] font-semibold tracking-[-0.01em]">Andrew G Miller</div>
-            <div className="mt-1 text-[12px] text-[#7d7f83]">Product Designer</div>
+            <div className="mt-1 text-[12px] text-[#7d7f83]">Software Designer</div>
           </div>
         </Link>
         <nav className="hidden items-center gap-5 text-[13px] font-medium text-[#7d7f83] md:flex">
@@ -299,16 +301,44 @@ function Header() {
           <Link href="/about" className="hover:text-[#161616]">About</Link>
         </nav>
         <div className="flex items-center gap-3">
-          <a
-            href="mailto:hello@andrewgmiller.com"
-            className="hidden h-11 items-center justify-center rounded-[10px] border border-[#2d2d2d] bg-[#0a0909] px-6 text-[13px] font-medium text-white shadow-[0_1px_2px_rgba(10,9,9,0.14)] transition hover:bg-[#262626] md:inline-flex"
+          <Link
+            href="/contact"
+            className="hidden h-12 items-center justify-center rounded-[12px] border border-[#161616] bg-[#161616] px-7 text-[18px] font-medium text-[#e8e3e3] shadow-[0_1px_4px_rgba(1,3,5,0.14),0_3px_9px_rgba(51,47,47,0.18)] transition hover:bg-[#262626] md:inline-flex"
           >
             Get in touch!
-          </a>
-          <Button variant="outline" size="icon-lg" aria-label="Open menu" className="h-11 w-11 rounded-[10px] border-[#eeeeee] bg-white text-[#7d7f83] hover:bg-[#f5f5f5]">
-            <Menu className="size-4" />
+          </Link>
+          <Button
+            type="button"
+            variant="outline"
+            size="icon-lg"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
+            onClick={() => setIsOpen((open) => !open)}
+            className="h-11 w-11 rounded-[6px] border-[#eeeeee] bg-white text-[#7d7f83] hover:bg-[#f5f5f5]"
+          >
+            {isOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </Button>
         </div>
+        {isOpen && (
+          <nav className="absolute right-6 top-[66px] z-30 w-[220px] rounded-[12px] border border-[#eeeeee] bg-white p-2 text-[14px] font-medium text-[#161616] shadow-[0_18px_45px_rgba(10,9,9,0.12)] md:right-7">
+            {[
+              ["Projects", "/projects"],
+              ["Resources", "/resources"],
+              ["Stack", "/stack"],
+              ["About", "/about"],
+              ["Contact", "/contact"],
+            ].map(([label, href]) => (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => setIsOpen(false)}
+                className="block rounded-[8px] px-3 py-2 transition hover:bg-[#f5f5f5]"
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+        )}
       </div>
     </header>
   );
@@ -330,7 +360,7 @@ function Footer() {
             <a aria-label="GitHub" href="https://github.com/cellfade"><Code2 className="size-4" /></a>
             <a aria-label="Contact" href="mailto:hello@andrewgmiller.com"><AtSign className="size-4" /></a>
             <a aria-label="LinkedIn" href="https://www.linkedin.com/in/andrew-miller-288b5059/"><Network className="size-4" /></a>
-            <a aria-label="More" href="#"><Sparkle className="size-4" /></a>
+            <a aria-label="Bento" href="https://bento.me/cellfade"><Sparkle className="size-4" /></a>
           </div>
           <span className="flex items-center gap-1.5">
             <span className="text-[#161616]">Built in</span>
@@ -343,8 +373,14 @@ function Footer() {
 }
 
 function PageHero({ title, intro }: { title: string; intro: string }) {
+  const reducedMotion = useReducedMotion();
+
   return (
-    <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
+    <motion.section
+      initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={reducedMotion ? { duration: 0 } : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+    >
       <h1 className="text-[44px] font-semibold leading-none tracking-[-0.045em] md:text-[64px]">{title}</h1>
       <p className="mt-5 max-w-[610px] text-[17px] font-medium leading-7 text-[#262626]">{intro}</p>
     </motion.section>
@@ -352,8 +388,10 @@ function PageHero({ title, intro }: { title: string; intro: string }) {
 }
 
 function WorkCard({ item, href }: { item: WorkEntry; href: string }) {
+  const reducedMotion = useReducedMotion();
+
   return (
-    <motion.article whileHover={{ y: -2 }} transition={{ duration: 0.2 }} className="group">
+    <motion.article whileHover={reducedMotion ? undefined : { y: -2 }} transition={{ duration: 0.2 }} className="group">
       <Link href={href} className="block">
         <div className="relative aspect-[1.79] overflow-hidden rounded-[10px] bg-[#f5f5f5]">
           <Image
