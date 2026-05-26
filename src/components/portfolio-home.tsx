@@ -12,11 +12,33 @@ import {
   X,
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const asset = (name: string) => `/source-assets/${name}`;
+
+const projectSlugs: Record<string, string> = {
+  "My UI Showcase": "my-ui-showcase",
+  "Creating an AI Chabot EHR Platform":
+    "creating-an-ai-chabot-ehr-platform",
+  "Project 76 - Zero to one with Defi and Tangible Goods creation":
+    "project-76-zero-to-one-with-defi-and-tangible-goods-creation",
+  "4X Conversion - SaaS Unified Consumer Funnel":
+    "4x-conversion-saas-unified-consumer-funnel",
+  "Zero-to-One: Web3 Music Marketplace and Streaming":
+    "zero-to-one-web3-music-marketplace-and-streaming",
+  "EcoBee - Reimagined with Simplicity": "ecobee-reimagined-with-simplicity",
+};
+
+const resourceSlugs: Record<string, string> = {
+  "Animated LED Board Framer Component": "animated-led-board-framer-component",
+  "Glowing Badge Framer Component": "glowing-badge-framer-component",
+  "Gaia Product Concepts: AI/Community": "gaia-product-concepts-ai-community",
+  "Visual AI Workflow - Perplexity advertisment style":
+    "visual-ai-workflow-perplexity-advertisment-style",
+};
 
 const projects = [
   {
@@ -174,7 +196,7 @@ function SiteHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-[#eeeeee] bg-[#f5f5f5]/95 backdrop-blur-xl">
       <div className="mx-auto flex h-[78px] w-full max-w-[972px] items-center justify-between px-6 md:px-7">
-        <a href="#" className="flex items-center gap-3">
+        <Link href="/" className="flex items-center gap-3">
           <Image
             src={asset("O3QipqmJz6dESj0l2XI09paHtI.png")}
             alt="Andrew G Miller"
@@ -191,7 +213,7 @@ function SiteHeader() {
               Product Designer
             </div>
           </div>
-        </a>
+        </Link>
         <div className="flex items-center gap-3">
           <a
             href="mailto:hello@andrewgmiller.com"
@@ -202,7 +224,7 @@ function SiteHeader() {
           <Button
             variant="outline"
             size="icon-lg"
-            aria-label="Open menu"
+            aria-label="Navigation menu"
             className="h-11 w-11 rounded-[10px] border-[#eeeeee] bg-white text-[#7d7f83] hover:bg-[#f5f5f5]"
           >
             <Menu className="size-4" />
@@ -376,12 +398,12 @@ function WorkSection({
           />
         ))}
       </div>
-      <Button
-        variant="ghost"
-        className="mt-8 h-11 w-full rounded-[8px] bg-[#f5f5f5] text-[13px] font-semibold text-[#161616] hover:bg-[#eeeeee]"
+      <Link
+        href={resource ? "/resources" : "/projects"}
+        className="mt-8 inline-flex h-11 w-full items-center justify-center rounded-[8px] bg-[#f5f5f5] text-[13px] font-semibold text-[#161616] transition hover:bg-[#eeeeee]"
       >
         {buttonText}
-      </Button>
+      </Link>
     </section>
   );
 }
@@ -402,7 +424,14 @@ function PortfolioCard({
       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
       className={cn("group", className)}
     >
-      <a href="#" className="block">
+      <Link
+        href={
+          resource
+            ? `/resources/${resourceSlugs[item.title]}`
+            : `/projects/${projectSlugs[item.title]}`
+        }
+        className="block"
+      >
         <div className="relative aspect-[1.79] overflow-hidden rounded-[10px] bg-[#f5f5f5]">
           <Image
             src={asset(item.image)}
@@ -427,7 +456,7 @@ function PortfolioCard({
             {item.tag}
           </span>
         </div>
-      </a>
+      </Link>
     </motion.article>
   );
 }
@@ -468,12 +497,12 @@ function TechStack() {
           </a>
         ))}
       </div>
-      <Button
-        variant="ghost"
-        className="mt-7 h-10 w-full rounded-[8px] bg-[#f5f5f5] text-[13px] font-semibold text-[#161616] hover:bg-[#eeeeee]"
+      <Link
+        href="/stack"
+        className="mt-7 inline-flex h-10 w-full items-center justify-center rounded-[8px] bg-[#f5f5f5] text-[13px] font-semibold text-[#161616] transition hover:bg-[#eeeeee]"
       >
         See All Tools
-      </Button>
+      </Link>
     </section>
   );
 }
@@ -507,12 +536,12 @@ function About() {
         SaaS. I design from the ground up-aligning UX, brand and front-end to
         turn complex systems into clear, usable products.
       </p>
-      <Button
-        variant="ghost"
-        className="mt-6 h-10 w-full rounded-[8px] bg-[#f5f5f5] text-[13px] font-semibold text-[#161616] hover:bg-[#eeeeee]"
+      <Link
+        href="/about"
+        className="mt-6 inline-flex h-10 w-full items-center justify-center rounded-[8px] bg-[#f5f5f5] text-[13px] font-semibold text-[#161616] transition hover:bg-[#eeeeee]"
       >
         Learn More
-      </Button>
+      </Link>
     </section>
   );
 }
@@ -551,7 +580,7 @@ function Footer() {
             >
               <Network className="size-4" />
             </a>
-            <a aria-label="More" href="#">
+            <a aria-label="Contact" href="mailto:hello@andrewgmiller.com">
               <Sparkle className="size-4" />
             </a>
           </div>
