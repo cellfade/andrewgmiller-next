@@ -31,7 +31,7 @@ export const siteData = {
       "paragraphs": [
         "Get Started with Framer",
         "The Animated/Interactive LED Board continues my focus on motion and interface detail in Framer, this time inspired by classic LED signage. It’s built to add a sense of play and texture to modern layouts while keeping everything clean and precise.",
-        "The LED Board is a customizable matrix display with adjustable rows, columns, colors, and animation patterns. It can show scrolling text, run lighting effects, or work as a simple animated accent in your design. Every control—like glow, speed, and brightness—can be adjusted directly in Framer.Here are some of the customization options:",
+        "The LED Board is a customizable matrix display with adjustable rows, columns, colors, and animation patterns. It can show scrolling text, run lighting effects, or work as a simple animated accent in your design. Every control—like glow, speed, and brightness—can be adjusted directly in Framer. Here are some of the customization options:",
         "Custom Grid: Adjustable rows and columns (1–20 × 1–40) for flexible layouts",
         "Dynamic Animations: Choose from patterns like Wave, Pulse, Twinkle, Waterfall, Knight Rider, or scrolling text",
         "Scrolling Text Mode: Type a custom message that scrolls across the LED board, just like a classic marquee",
@@ -82,8 +82,8 @@ export const siteData = {
         "This was my first submitted and approved component for the Framer Marketplace, marking my start as an official Framer Creator. The process reinforced my approach to building components that balance utility, motion, and aesthetic restraint — the small details that make a UI feel alive.",
         "The Glowing Badge is a lightweight, reusable UI element designed to highlight live statuses, activity signals, or key tags within an interface. The component pairs a minimal label with a subtle animated glow — offering motion and depth without visual noise.",
         "Built entirely in Framer, the badge allows full customization of glow color, size, and label text to fit seamlessly into any design system. The design was inspired by the subtle visual energy seen in modern tools like Linear and Notion — where feedback feels calm, precise, and intentional.",
-        "View the Glowing Badge on the Framer Marketplace:https://www.framer.com/marketplace/components/glowing-badge/",
-        "Interested in using Framer? Get started and find out more about my favorite modern web design tool. Use my affiliate link below.https://framer.link/cellmetax",
+        "View the Glowing Badge on the Framer Marketplace: https://www.framer.com/marketplace/components/glowing-badge/",
+        "Interested in using Framer? Get started and find out more about my favorite modern web design tool. Use my affiliate link below: https://framer.link/cellmetax",
         "Porch, RingCentral and others",
         "UX/UI",
         "CareGiver360",
@@ -236,7 +236,7 @@ export const siteData = {
         "Reframed and absorbed into Gaia Oracle",
         "🌀 Sacred Spaces",
         "User-generated community spaces around spiritual niches — evolved into Circles v2 idea",
-        "These aren’t just features. They’re design pathways for transformation. Built for fast validation and long-term resonance, each one reflects Gaia’s values and potential. I’d love to help bring any (or all) of them to life.Thank you for reading and I welcome all feedback!",
+        "These aren’t just features. They’re design pathways for transformation. Built for fast validation and long-term resonance, each one reflects Gaia’s values and potential. I’d love to help bring any (or all) of them to life. Thank you for reading and I welcome all feedback!",
         "Porch, RingCentral and others",
         "UX/UI",
         "CareGiver360",
@@ -248,8 +248,8 @@ export const siteData = {
     {
       "slug": "visual-ai-workflow-perplexity-advertisment-style",
       "path": "/projects/visual-ai-workflow-perplexity-advertisment-style",
-      "title": "Visual AI Workflow - Perplexity advertisment style",
-      "metaTitle": "Visual AI Workflow - Perplexity advertisment style | AGM Product Design",
+      "title": "Visual AI Workflow - Perplexity advertisement style",
+      "metaTitle": "Visual AI Workflow - Perplexity advertisement style | AGM Product Design",
       "description": "In this exploration, I lean into the world of generative AI and cinematic rendering using a range of tools to re-create a famous ad.",
       "summary": "In this exploration, I leaned into the world of generative AI and cinematic rendering to create two dreamy, high-fidelity artworks that blur the line between imagination and photorealism. This use case showcases the output of a new visual workflow I picked up from an inspiring X thread by @BrettFromDJ. The goal? Test the boundaries of storytelling through image—using AI as a visual co-pilot.",
       "client": "AI Workflow",
@@ -299,8 +299,8 @@ export const siteData = {
         "Photoshop – Color grading, contrast, overlays, and final image polish",
         "Lightroom – Additional tonal correction and mood control",
         "Figma – Final composition, typography, layout, branding, and visual effects",
-        "Figma Filehttps://www.figma.com/design/64i8PjFn4yGAgzWy6Zrv6e/Mock-Preplexity-Ads?node-id=0-1&t=sOtOc7puuQui8S99-1",
-        "My logo chrome and with a reflection of each image. Very cool!One shot prompt with ChatGPT and adding my chrome logo then the landscape image and this prompt:\"Apply the image of the object in the left image to the reflection on chrome object on a right image. Maintain the exact shape and form of the object in the right image. Solid black background #000000. 8k resolution.\"To easily change the reflection image, I then add this prompt and upload the next image in the same ChatGPT chat.\"Now change the image reflecting on the chrome to be this one I am uploading now\"Viola!",
+        "Figma File: https://www.figma.com/design/64i8PjFn4yGAgzWy6Zrv6e/Mock-Preplexity-Ads?node-id=0-1&t=sOtOc7puuQui8S99-1",
+        "My logo chrome and with a reflection of each image. Very cool! One-shot prompt with ChatGPT and adding my chrome logo then the landscape image and this prompt:\"Apply the image of the object in the left image to the reflection on chrome object on a right image. Maintain the exact shape and form of the object in the right image. Solid black background #000000. 8k resolution.\"To easily change the reflection image, I then add this prompt and upload the next image in the same ChatGPT chat.\"Now change the image reflecting on the chrome to be this one I am uploading now\"Viola!",
         "Porch, RingCentral and others",
         "UX/UI",
         "CareGiver360",
@@ -315,7 +315,7 @@ export const siteData = {
       "title": "Motion/Video Works, Collection 1",
       "metaTitle": "Motion/Video Works, Collection 1 | AGM Product Design",
       "description": "Andrew Miller is a full-stack product designer & web developer specializing in zero-to-one builds, brand strategy, and AI-native design.",
-      "summary": "Beyond UX and product design, I have a deep foundation in motion design, video production, and 3D animation — crafting work that connects visually and emotionally. This is actually where my journey started as a professional artist and digital creative!The projects featured below are a small representation and collection of work, past and present. This is intended to represent the breadth and depth of my skills in video, motion effects, AI LLM and 3d animation production.",
+      "summary": "Beyond UX and product design, I have a deep foundation in motion design, video production, and 3D animation — crafting work that connects visually and emotionally. This is actually where my journey started as a professional artist and digital creative! The projects featured below are a small representation and collection of work, past and present. This is intended to represent the breadth and depth of my skills in video, motion effects, AI LLM and 3d animation production.",
       "client": "Motion Experiments",
       "tag": "Motion",
       "image": "/source-assets/B6ov3fbwh0xbbYmil3EttfbmY.png",
@@ -342,7 +342,7 @@ export const siteData = {
       "h5": [],
       "h6": [],
       "paragraphs": [
-        "Beyond UX and product design, I have a deep foundation in motion design, video production, and 3D animation — crafting work that connects visually and emotionally. This is actually where my journey started as a professional artist and digital creative!The projects featured below are a small representation and collection of work, past and present. This is intended to represent the breadth and depth of my skills in video, motion effects, AI LLM and 3d animation production.",
+        "Beyond UX and product design, I have a deep foundation in motion design, video production, and 3D animation — crafting work that connects visually and emotionally. This is actually where my journey started as a professional artist and digital creative! The projects featured below are a small representation and collection of work, past and present. This is intended to represent the breadth and depth of my skills in video, motion effects, AI LLM and 3d animation production.",
         "Type: Video, compositing and motion graphics",
         "Tools: After Effects, Photoshop, 3DS Max, Premiere Pro, and filming/lighting equipment",
         "Overview:",
@@ -352,7 +352,7 @@ export const siteData = {
         "Tools: After Effects, Photoshop, Capcut, Runway, Midjourney, Pika and other AI LLM Tools",
         "Friends of Disclosure is a multimedia motion series inspired by the Disclosure movement and the research of Dr. Steven Greer and his research. Drawing from themes of hidden technologies, suppressed knowledge, and human consciousness expansion, I combined motion graphics, AI-assisted visuals, custom dialogue and 3D animation to craft an immersive, cinematic narrative.",
         "Built primarily with CapCut and AI LLM tools, the project layers symbolic imagery and kinetic transitions to explore speculative truths in a visually rich, emotionally resonant way. The work aims to create awareness and spark curiosity, blending art and activism into a multimedia storytelling experience.",
-        "The first episode has been created (with some final touches needed) and will be an ongoing series or evolve into something else. Stay tuned for a complete polish for the brand to launch fully!Credit to Steven Greer and his research archive for all information regarding DUMBS: https://drstevengreer.com/Episode 01 below:",
+        "The first episode has been created (with some final touches needed) and will be an ongoing series or evolve into something else. Stay tuned for a complete polish for the brand to launch fully! Credit to Steven Greer and his research archive for all information regarding DUMBS: https://drstevengreer.com/Episode 01 below:",
         "Type: Motion graphics, AI and 3D animation",
         "Tools: After Effects, Spline, Photoshop, Illustrator, Figma, AI LLM Tools",
         "Site: project76.io/",
@@ -361,7 +361,7 @@ export const siteData = {
         "Type: Motion graphics and animation",
         "Tools: After Effects, Premiere Pro, Photoshop, Cinema 4D, Illustrator, AI LLM Tools",
         "Site: see all work at Objkt.com",
-        "The Cellfade/Decay series explores the intersection of motion, abstraction, early AI tools, sacred geometry and digital atmospheres. Each piece experiments with layered textures, dynamic transitions, and ambient storytelling.This where originally created on the Tezos blockchain in 2021 and are still available via the Objkt marketplace. See them all there!",
+        "The Cellfade/Decay series explores the intersection of motion, abstraction, early AI tools, sacred geometry and digital atmospheres. Each piece experiments with layered textures, dynamic transitions, and ambient storytelling. These were originally created on the Tezos blockchain in 2021 and are still available via the Objkt marketplace. See them all there!",
         "Tools: After Effects, Photoshop, Midjourney, and other AI LLM Tools",
         "The Bridgette Gas Pump Animation was created in close collaboration with the client to bring a nostalgic, stylized brand vision to life. Using AI tools like Midjourney to generate custom graphic elements, I designed a series of surreal, vintage-inspired scenes that were then animated and composited in After Effects to create a dynamic, engaging short-form piece.",
         "The project highlights the creative fusion of AI-generated imagery with traditional motion design techniques, resulting in a visually distinct and highly polished brand asset. Careful layering, atmospheric effects, and smooth object animations helped amplify the storytelling and deliver a unique, memorable brand moment tailored for digital marketing use.",
@@ -510,8 +510,8 @@ export const siteData = {
     {
       "slug": "creating-an-ai-chabot-ehr-platform",
       "path": "/projects/creating-an-ai-chabot-ehr-platform",
-      "title": "Creating an AI Chabot EHR Platform",
-      "metaTitle": "Creating an AI Chabot EHR Platform | AGM Product Design",
+      "title": "Creating an AI Chatbot EHR Platform",
+      "metaTitle": "Creating an AI Chatbot EHR Platform | AGM Product Design",
       "description": "Andrew Miller is a full-stack product designer & web developer specializing in zero-to-one builds, brand strategy, and AI-native design.",
       "summary": "Led end-to-end design of Caregiver 360, a revolutionary Electronic Health Record (EHR) platform focusing on both quantitative and qualitative patient care data. As lead designer, I developed an intuitive interface that helped caregivers document patient progress, set goals, and track meaningful outcomes for individuals with intellectual and developmental disabilities. Conducted extensive research on AI implementation, specifically designing a sophisticated RAG (Retrieval-Augmented Generation) LLM chatbot interface tailored for specialized IDD care contexts.",
       "client": "CareGiver360",
@@ -1252,7 +1252,7 @@ export const siteData = {
       "title": "Zero to One with a $2.5MM Fitness Tech Start-up",
       "metaTitle": "Zero to One with a $2.5MM Fitness Tech Start-up | AGM Product Design",
       "description": "Andrew Miller is a full-stack product designer & web developer specializing in zero-to-one builds, brand strategy, and AI-native design.",
-      "summary": "BaziFIT is a revolutionary system so therefore, the app must be revolutionary as well. We conducted through user research and user testing, and applied our findings towards the BaziFIT V2 App. As you can see, the branding is now well-informed and the strength of the UI is increased because of our research. We jumped on the dark UI band-wagon because it fits our modern branding, no nonsense ethos, and into gym settings quite well. The user experience is refined thanks to through testing guided by real user experience and feedback. This process lasted several months time with moonlighting usually on the weeknights or weekends, but the final results were worth it. Once users finish setting up through the on-boarding process, it only takes 3 taps to get your workout tracking started.",
+      "summary": "BaziFIT is a revolutionary system so therefore, the app must be revolutionary as well. We conducted thorough user research and user testing, and applied our findings towards the BaziFIT V2 App. As you can see, the branding is now well-informed and the strength of the UI is increased because of our research. We jumped on the dark UI band-wagon because it fits our modern branding, no nonsense ethos, and into gym settings quite well. The user experience is refined thanks to thorough testing guided by real user experience and feedback. This process lasted several months time with moonlighting usually on the weeknights or weekends, but the final results were worth it. Once users finish setting up through the on-boarding process, it only takes 3 taps to get your workout tracking started.",
       "client": "BaziFit",
       "tag": "Product Design",
       "image": "/source-assets/Jg7LQrPEouP8UxsVsDBukEjQ.png",
@@ -1278,7 +1278,7 @@ export const siteData = {
       "h5": [],
       "h6": [],
       "paragraphs": [
-        "BaziFIT is a revolutionary system so therefore, the app must be revolutionary as well. We conducted through user research and user testing, and applied our findings towards the BaziFIT V2 App. As you can see, the branding is now well-informed and the strength of the UI is increased because of our research. We jumped on the dark UI band-wagon because it fits our modern branding, no nonsense ethos, and into gym settings quite well. The user experience is refined thanks to through testing guided by real user experience and feedback. This process lasted several months time with moonlighting usually on the weeknights or weekends, but the final results were worth it. Once users finish setting up through the on-boarding process, it only takes 3 taps to get your workout tracking started.",
+        "BaziFIT is a revolutionary system so therefore, the app must be revolutionary as well. We conducted thorough user research and user testing, and applied our findings towards the BaziFIT V2 App. As you can see, the branding is now well-informed and the strength of the UI is increased because of our research. We jumped on the dark UI band-wagon because it fits our modern branding, no nonsense ethos, and into gym settings quite well. The user experience is refined thanks to thorough testing guided by real user experience and feedback. This process lasted several months time with moonlighting usually on the weeknights or weekends, but the final results were worth it. Once users finish setting up through the on-boarding process, it only takes 3 taps to get your workout tracking started.",
         "Photoshop",
         "Sketch",
         "Illustrator",
@@ -1287,7 +1287,7 @@ export const siteData = {
         "UX/UI",
         "Product Design",
         "Branding",
-        "Web Development (HTML/CSS,JavaScript)",
+        "Web Development (HTML/CSS, JavaScript)",
         "Creative Direction",
         "Marketing Strategy",
         "Take the InVision.com prototype for a spin!",
@@ -1330,7 +1330,7 @@ export const siteData = {
       "h6": [],
       "paragraphs": [
         "The Animated/Interactive LED Board continues my focus on motion and interface detail in Framer, this time inspired by classic LED signage. It’s built to add a sense of play and texture to modern layouts while keeping everything clean and precise.",
-        "The LED Board is a customizable matrix display with adjustable rows, columns, colors, and animation patterns. It can show scrolling text, run lighting effects, or work as a simple animated accent in your design. Every control—like glow, speed, and brightness—can be adjusted directly in Framer.Here are some of the customization options:",
+        "The LED Board is a customizable matrix display with adjustable rows, columns, colors, and animation patterns. It can show scrolling text, run lighting effects, or work as a simple animated accent in your design. Every control—like glow, speed, and brightness—can be adjusted directly in Framer. Here are some of the customization options:",
         "Custom Grid: Adjustable rows and columns (1–20 × 1–40) for flexible layouts",
         "Dynamic Animations: Choose from patterns like Wave, Pulse, Twinkle, Waterfall, Knight Rider, or scrolling text",
         "Scrolling Text Mode: Type a custom message that scrolls across the LED board, just like a classic marquee",
@@ -1375,8 +1375,8 @@ export const siteData = {
         "This was my first submitted and approved component for the Framer Marketplace, marking my start as an official Framer Creator. The process reinforced my approach to building components that balance utility, motion, and aesthetic restraint — the small details that make a UI feel alive.",
         "The Glowing Badge is a lightweight, reusable UI element designed to highlight live statuses, activity signals, or key tags within an interface. The component pairs a minimal label with a subtle animated glow — offering motion and depth without visual noise.",
         "Built entirely in Framer, the badge allows full customization of glow color, size, and label text to fit seamlessly into any design system. The design was inspired by the subtle visual energy seen in modern tools like Linear and Notion — where feedback feels calm, precise, and intentional.",
-        "View the Glowing Badge on the Framer Marketplace:https://www.framer.com/marketplace/components/glowing-badge/",
-        "Interested in using Framer? Get started and find out more about my favorite modern web design tool. Use my affiliate link below.https://framer.link/cellmetax",
+        "View the Glowing Badge on the Framer Marketplace: https://www.framer.com/marketplace/components/glowing-badge/",
+        "Interested in using Framer? Get started and find out more about my favorite modern web design tool. Use my affiliate link below: https://framer.link/cellmetax",
         "Learn More About Framer"
       ]
     },
@@ -1524,14 +1524,14 @@ export const siteData = {
         "Reframed and absorbed into Gaia Oracle",
         "🌀 Sacred Spaces",
         "User-generated community spaces around spiritual niches — evolved into Circles v2 idea",
-        "These aren’t just features. They’re design pathways for transformation. Built for fast validation and long-term resonance, each one reflects Gaia’s values and potential. I’d love to help bring any (or all) of them to life.Thank you for reading and I welcome all feedback!"
+        "These aren’t just features. They’re design pathways for transformation. Built for fast validation and long-term resonance, each one reflects Gaia’s values and potential. I’d love to help bring any (or all) of them to life. Thank you for reading and I welcome all feedback!"
       ]
     },
     {
       "slug": "visual-ai-workflow-perplexity-advertisment-style",
       "path": "/resources/visual-ai-workflow-perplexity-advertisment-style",
-      "title": "Visual AI Workflow - Perplexity advertisment style",
-      "metaTitle": "Visual AI Workflow - Perplexity advertisment style | AGM Product Design",
+      "title": "Visual AI Workflow - Perplexity advertisement style",
+      "metaTitle": "Visual AI Workflow - Perplexity advertisement style | AGM Product Design",
       "description": "In this exploration, I lean into the world of generative AI and cinematic rendering using a range of tools to re-create a famous ad.",
       "summary": "In this exploration, I leaned into the world of generative AI and cinematic rendering to create two dreamy, high-fidelity artworks that blur the line between imagination and photorealism. This use case showcases the output of a new visual workflow I picked up from an inspiring X thread by @BrettFromDJ. The goal? Test the boundaries of storytelling through image—using AI as a visual co-pilot.",
       "client": "AI Workflow",
@@ -1581,8 +1581,8 @@ export const siteData = {
         "Photoshop – Color grading, contrast, overlays, and final image polish",
         "Lightroom – Additional tonal correction and mood control",
         "Figma – Final composition, typography, layout, branding, and visual effects",
-        "Figma Filehttps://www.figma.com/design/64i8PjFn4yGAgzWy6Zrv6e/Mock-Preplexity-Ads?node-id=0-1&t=sOtOc7puuQui8S99-1",
-        "My logo chrome and with a reflection of each image. Very cool!One shot prompt with ChatGPT and adding my chrome logo then the landscape image and this prompt:\"Apply the image of the object in the left image to the reflection on chrome object on a right image. Maintain the exact shape and form of the object in the right image. Solid black background #000000. 8k resolution.\"To easily change the reflection image, I then add this prompt and upload the next image in the same ChatGPT chat.\"Now change the image reflecting on the chrome to be this one I am uploading now\"Viola!"
+        "Figma File: https://www.figma.com/design/64i8PjFn4yGAgzWy6Zrv6e/Mock-Preplexity-Ads?node-id=0-1&t=sOtOc7puuQui8S99-1",
+        "My logo chrome and with a reflection of each image. Very cool! One-shot prompt with ChatGPT and adding my chrome logo then the landscape image and this prompt:\"Apply the image of the object in the left image to the reflection on chrome object on a right image. Maintain the exact shape and form of the object in the right image. Solid black background #000000. 8k resolution.\"To easily change the reflection image, I then add this prompt and upload the next image in the same ChatGPT chat.\"Now change the image reflecting on the chrome to be this one I am uploading now\"Viola!"
       ]
     },
     {
@@ -1591,7 +1591,7 @@ export const siteData = {
       "title": "Motion/Video Works, Collection 1",
       "metaTitle": "Motion/Video Works, Collection 1 | AGM Product Design",
       "description": "Andrew Miller is a full-stack product designer & web developer specializing in zero-to-one builds, brand strategy, and AI-native design.",
-      "summary": "Beyond UX and product design, I have a deep foundation in motion design, video production, and 3D animation — crafting work that connects visually and emotionally. This is actually where my journey started as a professional artist and digital creative!The projects featured below are a small representation and collection of work, past and present. This is intended to represent the breadth and depth of my skills in video, motion effects, AI LLM and 3d animation production.",
+      "summary": "Beyond UX and product design, I have a deep foundation in motion design, video production, and 3D animation — crafting work that connects visually and emotionally. This is actually where my journey started as a professional artist and digital creative! The projects featured below are a small representation and collection of work, past and present. This is intended to represent the breadth and depth of my skills in video, motion effects, AI LLM and 3d animation production.",
       "client": "Motion Experiments",
       "tag": "Motion",
       "image": "/source-assets/B6ov3fbwh0xbbYmil3EttfbmY.png",
@@ -1619,7 +1619,7 @@ export const siteData = {
       "h5": [],
       "h6": [],
       "paragraphs": [
-        "Beyond UX and product design, I have a deep foundation in motion design, video production, and 3D animation — crafting work that connects visually and emotionally. This is actually where my journey started as a professional artist and digital creative!The projects featured below are a small representation and collection of work, past and present. This is intended to represent the breadth and depth of my skills in video, motion effects, AI LLM and 3d animation production.",
+        "Beyond UX and product design, I have a deep foundation in motion design, video production, and 3D animation — crafting work that connects visually and emotionally. This is actually where my journey started as a professional artist and digital creative! The projects featured below are a small representation and collection of work, past and present. This is intended to represent the breadth and depth of my skills in video, motion effects, AI LLM and 3d animation production.",
         "Type: Video, compositing and motion graphics",
         "Tools: After Effects, Photoshop, 3DS Max, Premiere Pro, and filming/lighting equipment",
         "Overview:",
@@ -1629,7 +1629,7 @@ export const siteData = {
         "Tools: After Effects, Photoshop, Capcut, Runway, Midjourney, Pika and other AI LLM Tools",
         "Friends of Disclosure is a multimedia motion series inspired by the Disclosure movement and the research of Dr. Steven Greer and his research. Drawing from themes of hidden technologies, suppressed knowledge, and human consciousness expansion, I combined motion graphics, AI-assisted visuals, custom dialogue and 3D animation to craft an immersive, cinematic narrative.",
         "Built primarily with CapCut and AI LLM tools, the project layers symbolic imagery and kinetic transitions to explore speculative truths in a visually rich, emotionally resonant way. The work aims to create awareness and spark curiosity, blending art and activism into a multimedia storytelling experience.",
-        "The first episode has been created (with some final touches needed) and will be an ongoing series or evolve into something else. Stay tuned for a complete polish for the brand to launch fully!Credit to Steven Greer and his research archive for all information regarding DUMBS: https://drstevengreer.com/Episode 01 below:",
+        "The first episode has been created (with some final touches needed) and will be an ongoing series or evolve into something else. Stay tuned for a complete polish for the brand to launch fully! Credit to Steven Greer and his research archive for all information regarding DUMBS: https://drstevengreer.com/Episode 01 below:",
         "Type: Motion graphics, AI and 3D animation",
         "Tools: After Effects, Spline, Photoshop, Illustrator, Figma, AI LLM Tools",
         "Site: project76.io/",
@@ -1638,7 +1638,7 @@ export const siteData = {
         "Type: Motion graphics and animation",
         "Tools: After Effects, Premiere Pro, Photoshop, Cinema 4D, Illustrator, AI LLM Tools",
         "Site: see all work at Objkt.com",
-        "The Cellfade/Decay series explores the intersection of motion, abstraction, early AI tools, sacred geometry and digital atmospheres. Each piece experiments with layered textures, dynamic transitions, and ambient storytelling.This where originally created on the Tezos blockchain in 2021 and are still available via the Objkt marketplace. See them all there!",
+        "The Cellfade/Decay series explores the intersection of motion, abstraction, early AI tools, sacred geometry and digital atmospheres. Each piece experiments with layered textures, dynamic transitions, and ambient storytelling. These were originally created on the Tezos blockchain in 2021 and are still available via the Objkt marketplace. See them all there!",
         "Tools: After Effects, Photoshop, Midjourney, and other AI LLM Tools",
         "The Bridgette Gas Pump Animation was created in close collaboration with the client to bring a nostalgic, stylized brand vision to life. Using AI tools like Midjourney to generate custom graphic elements, I designed a series of surreal, vintage-inspired scenes that were then animated and composited in After Effects to create a dynamic, engaging short-form piece.",
         "The project highlights the creative fusion of AI-generated imagery with traditional motion design techniques, resulting in a visually distinct and highly polished brand asset. Careful layering, atmospheric effects, and smooth object animations helped amplify the storytelling and deliver a unique, memorable brand moment tailored for digital marketing use.",
@@ -1769,8 +1769,8 @@ export const siteData = {
     {
       "slug": "creating-an-ai-chabot-ehr-platform",
       "path": "/resources/creating-an-ai-chabot-ehr-platform",
-      "title": "Creating an AI Chabot EHR Platform",
-      "metaTitle": "Creating an AI Chabot EHR Platform | AGM Product Design",
+      "title": "Creating an AI Chatbot EHR Platform",
+      "metaTitle": "Creating an AI Chatbot EHR Platform | AGM Product Design",
       "description": "Andrew Miller is a full-stack product designer & web developer specializing in zero-to-one builds, brand strategy, and AI-native design.",
       "summary": "Led end-to-end design of Caregiver 360, a revolutionary Electronic Health Record (EHR) platform focusing on both quantitative and qualitative patient care data. As lead designer, I developed an intuitive interface that helped caregivers document patient progress, set goals, and track meaningful outcomes for individuals with intellectual and developmental disabilities. Conducted extensive research on AI implementation, specifically designing a sophisticated RAG (Retrieval-Augmented Generation) LLM chatbot interface tailored for specialized IDD care contexts.",
       "client": "CareGiver360",
@@ -2453,7 +2453,7 @@ export const siteData = {
       "title": "Zero to One with a $2.5MM Fitness Tech Start-up",
       "metaTitle": "Zero to One with a $2.5MM Fitness Tech Start-up | AGM Product Design",
       "description": "Andrew Miller is a full-stack product designer & web developer specializing in zero-to-one builds, brand strategy, and AI-native design.",
-      "summary": "BaziFIT is a revolutionary system so therefore, the app must be revolutionary as well. We conducted through user research and user testing, and applied our findings towards the BaziFIT V2 App. As you can see, the branding is now well-informed and the strength of the UI is increased because of our research. We jumped on the dark UI band-wagon because it fits our modern branding, no nonsense ethos, and into gym settings quite well. The user experience is refined thanks to through testing guided by real user experience and feedback. This process lasted several months time with moonlighting usually on the weeknights or weekends, but the final results were worth it. Once users finish setting up through the on-boarding process, it only takes 3 taps to get your workout tracking started.",
+      "summary": "BaziFIT is a revolutionary system so therefore, the app must be revolutionary as well. We conducted thorough user research and user testing, and applied our findings towards the BaziFIT V2 App. As you can see, the branding is now well-informed and the strength of the UI is increased because of our research. We jumped on the dark UI band-wagon because it fits our modern branding, no nonsense ethos, and into gym settings quite well. The user experience is refined thanks to thorough testing guided by real user experience and feedback. This process lasted several months time with moonlighting usually on the weeknights or weekends, but the final results were worth it. Once users finish setting up through the on-boarding process, it only takes 3 taps to get your workout tracking started.",
       "client": "BaziFit",
       "tag": "Product Design",
       "image": "/source-assets/Jg7LQrPEouP8UxsVsDBukEjQ.png",
@@ -2480,7 +2480,7 @@ export const siteData = {
       "h5": [],
       "h6": [],
       "paragraphs": [
-        "BaziFIT is a revolutionary system so therefore, the app must be revolutionary as well. We conducted through user research and user testing, and applied our findings towards the BaziFIT V2 App. As you can see, the branding is now well-informed and the strength of the UI is increased because of our research. We jumped on the dark UI band-wagon because it fits our modern branding, no nonsense ethos, and into gym settings quite well. The user experience is refined thanks to through testing guided by real user experience and feedback. This process lasted several months time with moonlighting usually on the weeknights or weekends, but the final results were worth it. Once users finish setting up through the on-boarding process, it only takes 3 taps to get your workout tracking started.",
+        "BaziFIT is a revolutionary system so therefore, the app must be revolutionary as well. We conducted thorough user research and user testing, and applied our findings towards the BaziFIT V2 App. As you can see, the branding is now well-informed and the strength of the UI is increased because of our research. We jumped on the dark UI band-wagon because it fits our modern branding, no nonsense ethos, and into gym settings quite well. The user experience is refined thanks to thorough testing guided by real user experience and feedback. This process lasted several months time with moonlighting usually on the weeknights or weekends, but the final results were worth it. Once users finish setting up through the on-boarding process, it only takes 3 taps to get your workout tracking started.",
         "Photoshop",
         "Sketch",
         "Illustrator",
@@ -2489,7 +2489,7 @@ export const siteData = {
         "UX/UI",
         "Product Design",
         "Branding",
-        "Web Development (HTML/CSS,JavaScript)",
+        "Web Development (HTML/CSS, JavaScript)",
         "Creative Direction",
         "Marketing Strategy",
         "Take the InVision.com prototype for a spin!",
@@ -2528,7 +2528,7 @@ export const siteData = {
       "h6": [],
       "paragraphs": [
         "The Animated/Interactive LED Board continues my focus on motion and interface detail in Framer, this time inspired by classic LED signage. It’s built to add a sense of play and texture to modern layouts while keeping everything clean and precise.",
-        "The LED Board is a customizable matrix display with adjustable rows, columns, colors, and animation patterns. It can show scrolling text, run lighting effects, or work as a simple animated accent in your design. Every control—like glow, speed, and brightness—can be adjusted directly in Framer.Here are some of the customization options:",
+        "The LED Board is a customizable matrix display with adjustable rows, columns, colors, and animation patterns. It can show scrolling text, run lighting effects, or work as a simple animated accent in your design. Every control—like glow, speed, and brightness—can be adjusted directly in Framer. Here are some of the customization options:",
         "Custom Grid: Adjustable rows and columns (1–20 × 1–40) for flexible layouts",
         "Dynamic Animations: Choose from patterns like Wave, Pulse, Twinkle, Waterfall, Knight Rider, or scrolling text",
         "Scrolling Text Mode: Type a custom message that scrolls across the LED board, just like a classic marquee",
@@ -2573,8 +2573,8 @@ export const siteData = {
         "This was my first submitted and approved component for the Framer Marketplace, marking my start as an official Framer Creator. The process reinforced my approach to building components that balance utility, motion, and aesthetic restraint — the small details that make a UI feel alive.",
         "The Glowing Badge is a lightweight, reusable UI element designed to highlight live statuses, activity signals, or key tags within an interface. The component pairs a minimal label with a subtle animated glow — offering motion and depth without visual noise.",
         "Built entirely in Framer, the badge allows full customization of glow color, size, and label text to fit seamlessly into any design system. The design was inspired by the subtle visual energy seen in modern tools like Linear and Notion — where feedback feels calm, precise, and intentional.",
-        "View the Glowing Badge on the Framer Marketplace:https://www.framer.com/marketplace/components/glowing-badge/",
-        "Interested in using Framer? Get started and find out more about my favorite modern web design tool. Use my affiliate link below.https://framer.link/cellmetax",
+        "View the Glowing Badge on the Framer Marketplace: https://www.framer.com/marketplace/components/glowing-badge/",
+        "Interested in using Framer? Get started and find out more about my favorite modern web design tool. Use my affiliate link below: https://framer.link/cellmetax",
         "Learn More About Framer"
       ]
     },
@@ -2722,14 +2722,14 @@ export const siteData = {
         "Reframed and absorbed into Gaia Oracle",
         "🌀 Sacred Spaces",
         "User-generated community spaces around spiritual niches — evolved into Circles v2 idea",
-        "These aren’t just features. They’re design pathways for transformation. Built for fast validation and long-term resonance, each one reflects Gaia’s values and potential. I’d love to help bring any (or all) of them to life.Thank you for reading and I welcome all feedback!"
+        "These aren’t just features. They’re design pathways for transformation. Built for fast validation and long-term resonance, each one reflects Gaia’s values and potential. I’d love to help bring any (or all) of them to life. Thank you for reading and I welcome all feedback!"
       ]
     },
     {
       "slug": "visual-ai-workflow-perplexity-advertisment-style",
       "path": "/resources/visual-ai-workflow-perplexity-advertisment-style",
-      "title": "Visual AI Workflow - Perplexity advertisment style",
-      "metaTitle": "Visual AI Workflow - Perplexity advertisment style | AGM Product Design",
+      "title": "Visual AI Workflow - Perplexity advertisement style",
+      "metaTitle": "Visual AI Workflow - Perplexity advertisement style | AGM Product Design",
       "description": "In this exploration, I lean into the world of generative AI and cinematic rendering using a range of tools to re-create a famous ad.",
       "summary": "In this exploration, I leaned into the world of generative AI and cinematic rendering to create two dreamy, high-fidelity artworks that blur the line between imagination and photorealism. This use case showcases the output of a new visual workflow I picked up from an inspiring X thread by @BrettFromDJ. The goal? Test the boundaries of storytelling through image—using AI as a visual co-pilot.",
       "client": "AI Workflow",
@@ -2779,8 +2779,8 @@ export const siteData = {
         "Photoshop – Color grading, contrast, overlays, and final image polish",
         "Lightroom – Additional tonal correction and mood control",
         "Figma – Final composition, typography, layout, branding, and visual effects",
-        "Figma Filehttps://www.figma.com/design/64i8PjFn4yGAgzWy6Zrv6e/Mock-Preplexity-Ads?node-id=0-1&t=sOtOc7puuQui8S99-1",
-        "My logo chrome and with a reflection of each image. Very cool!One shot prompt with ChatGPT and adding my chrome logo then the landscape image and this prompt:\"Apply the image of the object in the left image to the reflection on chrome object on a right image. Maintain the exact shape and form of the object in the right image. Solid black background #000000. 8k resolution.\"To easily change the reflection image, I then add this prompt and upload the next image in the same ChatGPT chat.\"Now change the image reflecting on the chrome to be this one I am uploading now\"Viola!"
+        "Figma File: https://www.figma.com/design/64i8PjFn4yGAgzWy6Zrv6e/Mock-Preplexity-Ads?node-id=0-1&t=sOtOc7puuQui8S99-1",
+        "My logo chrome and with a reflection of each image. Very cool! One-shot prompt with ChatGPT and adding my chrome logo then the landscape image and this prompt:\"Apply the image of the object in the left image to the reflection on chrome object on a right image. Maintain the exact shape and form of the object in the right image. Solid black background #000000. 8k resolution.\"To easily change the reflection image, I then add this prompt and upload the next image in the same ChatGPT chat.\"Now change the image reflecting on the chrome to be this one I am uploading now\"Viola!"
       ]
     },
     {
@@ -2851,7 +2851,7 @@ export const siteData = {
       "icon": "/source-assets/8mXbOuK4TBvcr0yHTMS2fQCPU4.png"
     },
     {
-      "name": "Vervel V0",
+      "name": "Vercel v0",
       "label": "LLM and Coding",
       "icon": "/source-assets/2fSH7Y6aXwmYTCy28Z6Znbz90.jpg"
     },
@@ -2887,11 +2887,11 @@ export const siteData = {
     },
     {
       "name": "Linear",
-      "label": "Project Mangement",
+      "label": "Project Management",
       "icon": "/source-assets/0S1nOS3JUWJHTYBVRpb8oL5hRLw.png"
     },
     {
-      "name": "Visutal Studio Code",
+      "name": "Visual Studio Code",
       "label": "Coding IDE",
       "icon": "/source-assets/8q5xmZQTAnyVEAWbMzhoW6h6g8E.jpeg"
     },
@@ -2948,7 +2948,7 @@ export const siteData = {
       "h3": [
         "Projects and Design Work",
         "My UI Showcase",
-        "Creating an AI Chabot EHR Platform",
+        "Creating an AI Chatbot EHR Platform",
         "Project 76 - Zero to one with Defi and Tangible Goods creation",
         "4X Conversion - SaaS Unified Consumer Funnel",
         "Zero-to-One: Web3 Music Marketplace and Streaming",
@@ -2957,7 +2957,7 @@ export const siteData = {
         "Animated LED Board Framer Component",
         "Glowing Badge Framer Component",
         "Gaia Product Concepts: AI/Community",
-        "Visual AI Workflow - Perplexity advertisment style",
+        "Visual AI Workflow - Perplexity advertisement style",
         "Tech Stack",
         "Figma",
         "Claude",
@@ -3032,7 +3032,7 @@ export const siteData = {
       ],
       "h3": [
         "My UI Showcase",
-        "Creating an AI Chabot EHR Platform",
+        "Creating an AI Chatbot EHR Platform",
         "Project 76 - Zero to one with Defi and Tangible Goods creation",
         "4X Conversion - SaaS Unified Consumer Funnel",
         "Zero-to-One: Web3 Music Marketplace and Streaming",
@@ -3093,7 +3093,7 @@ export const siteData = {
         "Animated LED Board Framer Component",
         "Glowing Badge Framer Component",
         "Gaia Product Concepts: AI/Community",
-        "Visual AI Workflow - Perplexity advertisment style",
+        "Visual AI Workflow - Perplexity advertisement style",
         "Design Handoff Checklist Next JS App"
       ],
       "paragraphs": [
@@ -3126,7 +3126,7 @@ export const siteData = {
         "Cursor",
         "Framer",
         "Chat GPT",
-        "Vervel V0",
+        "Vercel v0",
         "Adobe Creative Suite",
         "FLORA",
         "Sketch",
@@ -3134,7 +3134,7 @@ export const siteData = {
         "Midjourney",
         "Replit",
         "Linear",
-        "Visutal Studio Code",
+        "Visual Studio Code",
         "Notion",
         "JIRA",
         "Lottie",
@@ -3151,7 +3151,7 @@ export const siteData = {
         "LLM Design Tool",
         "Design Tool",
         "LLM and Code Tool",
-        "Project Mangement",
+        "Project Management",
         "Coding IDE",
         "Project Management",
         "Design/Animation",
