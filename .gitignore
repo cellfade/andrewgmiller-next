@@ -34,6 +34,28 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# private prompt/workshop captures
+/prompt/
+/prompts/
+/prompt-logs/
+/prompt-history/
+/prompt-output/
+/prompt-outputs/
+/prompt-captures/
+/prompt-drafts/
+/ai-prompts/
+/llm-prompts/
+**/prompt/
+**/prompts/
+**/prompt-logs/
+**/prompt-history/
+**/prompt-output/
+**/prompt-outputs/
+**/prompt-captures/
+**/prompt-drafts/
+**/ai-prompts/
+**/llm-prompts/
+
 # vercel
 .vercel
 
