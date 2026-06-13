@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Fragment_Mono, Inter } from "next/font/google";
 import { canonical, siteUrl } from "@/lib/seo";
 import "./globals.css";
@@ -55,7 +56,10 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${fragmentMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#fdfdfc] text-[#161616]">{children}</body>
+      <body className="min-h-full bg-[#fdfdfc] text-[#161616]">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
