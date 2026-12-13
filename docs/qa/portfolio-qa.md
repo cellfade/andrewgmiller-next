@@ -86,3 +86,11 @@ Optional third argument: a reviewed JSON object of exact old-path-to-new-path ma
 `npm run qa:experience -- http://127.0.0.1:3000` is repeatable **simulated UAT**. It checks desktop/mobile OS theme and explicit choices, themes across routes, preference persistence, reduced-motion behavior, dropdown Escape/focus return, 404 recovery, the RingCentral case summary and the LED resource’s opt-in original. It samples transfer before scrolling on a cold Chromium context, with a 1 MiB ceiling for initial homepage images. It is not a field Core Web Vitals measurement.
 
 Imagery and art direction is a separately scored desktop and mobile practice. Compare the published framing, source identity, full native evidence ratio, dark/light edge treatment, no-load-before-intent behavior and reserved layout. Representative screenshots plus a source inventory are required; parity alone does not prove that task-relevant pixels are legible.
+
+### Hosted failures: gallery assets and reduced-motion menu
+
+[The hosted Chromium run](https://github.com/cellfade/andrewgmiller-next/actions/runs/49149227285) found a broken recording reference and a transient transform on mobile with reduced motion. The LED Board keeps one static cover and one opt-in animated demo; the existing GIF is not loaded until requested. Check the gallery manifest and resolve both derivatives for every listed recording.
+
+The menu's reduced-motion contract is no transition and no transform in either state. The global reduced-motion fallback shortens transitions but does not eliminate the initial frame, so the menu explicitly opts out. Keep the normal pointer transition and assert immediate visibility, focus access and dismissal in the protected build.
+
+The hosted suite reports independent checks even when one fails; any failure still fails automation. Hosted Chromium evidence does not replace the separate physical-device and human acceptance records.

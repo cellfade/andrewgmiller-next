@@ -60,6 +60,15 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  /* The site-wide reduced-motion fallback still gives transitionable
+     properties a token duration. This control needs literal zero motion. */
+  .panel,
+  .mark > span { transition: none !important; }
+  .panel,
+  .panel[data-menu-open] { transform: none; }
+}
+
 /* Physical strokes remain visible in forced-colors mode. */
 @media (forced-colors: active) {
   .mark > span { forced-color-adjust: none; background: ButtonText; }

@@ -21,6 +21,7 @@ jobs:
       - run: npm run qa:test
       - run: npx playwright install --with-deps chromium
       - run: npm run build
+        id: build
         env:
           PORTFOLIO_NOINDEX: "1"
           PORTFOLIO_ANALYTICS: "0"
@@ -35,18 +36,31 @@ jobs:
             sleep 1
           done
           grep -Eq '^Disallow: /[[:space:]]*$' /tmp/portfolio-robots.txt
-          npm run qa:smoke -- http://127.0.0.1:3000
-          npm run qa:reflow -- http://127.0.0.1:3000
-          npm run qa:experience -- http://127.0.0.1:3000
-          node scripts/check-hero-motion.mjs http://127.0.0.1:3000
-          node scripts/check-header-motion.mjs http://127.0.0.1:3000
-          node scripts/check-case-media.mjs http://127.0.0.1:3000
-          node scripts/check-framer-imagery.mjs http://127.0.0.1:3000
-          node scripts/check-contact-copy.mjs http://127.0.0.1:3000
+          failed=0
+          check() {
+            name=$1
+            shift
+            if "$@"; then
+              printf 'PASS: %s\n' "$name"
+            else
+              printf '::error title=Portfolio check failed::%s\n' "$name"
+              failed=1
+            fi
+          }
+          check "Public routes and HTTP 404" npm run qa:smoke -- http://127.0.0.1:3000
+          check "Responsive reflow" npm run qa:reflow -- http://127.0.0.1:3000
+          check "Theme and recovery journeys" npm run qa:experience -- http://127.0.0.1:3000
+          check "Hero motion" node scripts/check-hero-motion.mjs http://127.0.0.1:3000
+          check "Navigation motion" node scripts/check-header-motion.mjs http://127.0.0.1:3000
+          check "Case study inspection" node scripts/check-case-media.mjs http://127.0.0.1:3000
+          check "Framer imagery" node scripts/check-framer-imagery.mjs http://127.0.0.1:3000
+          check "Contact copy" node scripts/check-contact-copy.mjs http://127.0.0.1:3000
+          exit "$failed"
         env:
           PORTFOLIO_NOINDEX: "1"
           PORTFOLIO_ANALYTICS: "0"
       - name: Check protected concept build and production exclusion
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
           set -eu
           VERCEL_ENV=preview npm run start -- --hostname 127.0.0.1 --port 3001 > /tmp/portfolio-concepts.log 2>&1 &

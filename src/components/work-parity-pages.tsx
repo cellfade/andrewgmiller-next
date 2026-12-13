@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
-import { CaseEvidence } from "@/components/case-evidence";
+import { AnimatedResourceLink, CaseEvidence } from "@/components/case-evidence";
 import { FramerCaseImagery } from "@/components/framer-case-imagery";
 import { SiteFrame } from "@/components/site-pages";
 import { designEngineeringEntries, workEntries, type WorkStory } from "@/data/work-parity";
@@ -106,6 +106,7 @@ export function WorkArticle({ entry }: { entry: WorkStory }) {
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         )}
+        <AnimatedResourceLink slug={entry.slug} />
         <section className="mt-8 max-w-[68ch]" aria-labelledby="project-details">
           <h2 id="project-details" className="port-section-title">Project details</h2>
           <div className="mt-4 space-y-4 wrap-anywhere text-base leading-7 text-foreground">

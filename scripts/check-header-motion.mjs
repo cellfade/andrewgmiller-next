@@ -85,8 +85,31 @@ try {
     await toggle(phone).tap();
     await state(phone, true);
     if (motion === "reduce") {
-      assert.equal(await activeMotion(mobilePanel), false);
-      assert.equal(await mobilePanel.evaluate((el) => getComputedStyle(el).transform), "none");
+      const assertStatic = async (open) => {
+        const snapshot = await mobilePanel.evaluate((el) => {
+          const style = getComputedStyle(el);
+          return {
+            transform: style.transform,
+            transition: style.transitionProperty,
+            visibility: style.visibility,
+            opacity: style.opacity,
+            inert: el.inert,
+            animations: el.getAnimations().length,
+          };
+        });
+        assert.deepEqual(snapshot, {
+          transform: "none", transition: "none",
+          visibility: open ? "visible" : "hidden", opacity: open ? "1" : "0",
+          inert: !open, animations: 0,
+        }, "Reduced motion must not start a transition, even for a single frame");
+      };
+      await assertStatic(true);
+      await toggle(phone).tap();
+      await state(phone, false);
+      await assertStatic(false);
+      await toggle(phone).tap();
+      await state(phone, true);
+      await assertStatic(true);
     }
     const dimensions = await mobilePanel.evaluate((el) => {
       const rect = el.getBoundingClientRect();
