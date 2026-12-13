@@ -29,22 +29,20 @@ try {
       }
       if (slug !== "ivr-orchestrator-ivr-o") continue;
 
-      // Exercise real keyboard activation without contacting or mutating the
-      // vendor. Redirect the intercepted destination to a local fixture.
+      // Exercise real keyboard activation without contacting the vendor.
+      // Use one intercepted response: subsequent redirect hops are not
+      // reliably routed across Playwright engines.
       const [name, href] = links[0];
-      const local = new URL("/__work-link-test", base).href;
-      await page.route(href, (route) => route.fulfill({
-        status: 302,
-        headers: { location: local },
-      }));
-      await page.route(local, (route) => route.fulfill({
-        contentType: "text/html",
-        body: "<h1>Work link fixture</h1>",
-      }));
+      let interceptions = 0;
+      await page.route(href, async (route) => {
+        interceptions++;
+        await route.fulfill({ contentType: "text/html", body: "<h1>Work link fixture</h1>" });
+      });
       await page.getByRole("link", { name, exact: true }).focus();
       await page.keyboard.press("Enter");
-      await page.waitForURL(local);
+      await page.waitForURL(href);
       await page.getByRole("heading", { name: "Work link fixture" }).waitFor();
+      assert.equal(interceptions, 1, "Keyboard opens exactly the expected public destination");
     }
     await page.close();
   }
