@@ -37,13 +37,20 @@ try {
     await reduced.close();
   }
 
-  for (const width of [320, 1440]) {
+  for (const width of [320, 1280, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 950 }, reducedMotion: "no-preference" });
     await page.goto(base.href, { waitUntil: "domcontentloaded" });
     await page.evaluate(() => document.fonts.ready);
     await getPlayControl(page, "Pause").waitFor();
     assert.deepEqual(await frame(page), { word: "software.", visible: 9 });
     const initial = await geometry(page);
+    if (width >= 1280) {
+      const oneLine = await page.locator("[data-hero-motion-heading] h1 [aria-hidden=true]").evaluate((heading) => {
+        const [intro, design] = heading.children;
+        return design.getBoundingClientRect().height <= intro.getBoundingClientRect().height * 1.1;
+      });
+      assert.equal(oneLine, true, "The rotating phrase stays on one line on desktop");
+    }
     await page.waitForFunction((empty) => {
       const shown = document.querySelector('[data-hero-word="software."][data-active]')?.querySelectorAll("[data-shown]").length;
       return empty ? shown === 0 : shown > 0 && shown < 9;

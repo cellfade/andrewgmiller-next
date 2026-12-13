@@ -32,6 +32,14 @@ async function scheme(page, appearance) {
   }, appearance);
 }
 
+async function assertAppearance(page, appearance, message) {
+  const control = theme(page);
+  // The prepaint script restores the color before the controlled select
+  // hydrates. Wait for the option while preserving the value assertion.
+  await control.filter({ has: page.locator(`option[value="${appearance}"]:checked`) }).waitFor({ state: "attached" });
+  assert.equal(await control.inputValue(), appearance, message);
+}
+
 try {
   for (const [layout, width] of [["desktop", 1440], ["mobile", 390]]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: "dark", reducedMotion: "reduce", hasTouch: layout === "mobile", isMobile: layout === "mobile", deviceScaleFactor: layout === "mobile" ? 2 : 1 });
@@ -62,20 +70,20 @@ try {
     assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
     await page.reload({ waitUntil: "domcontentloaded" });
     await scheme(page, "light");
-    assert.equal(await theme(page).inputValue(), "light", "Manual choice persists on reload");
+    await assertAppearance(page, "light", "Manual choice persists on reload");
 
     for (const [path, status] of routes) {
       await open(page, path, status);
       await scheme(page, "light");
       assert.equal(await page.getByRole("heading", { level: 1 }).count(), 1, `${path} has one route H1`);
-      assert.equal(await theme(page).inputValue(), "light", `${path} honors the saved light choice`);
+      await assertAppearance(page, "light", `${path} honors the saved light choice`);
     }
     await theme(page).selectOption("dark");
     await scheme(page, "dark");
     for (const [path, status] of routes) {
       await open(page, path, status);
       await scheme(page, "dark");
-      assert.equal(await theme(page).inputValue(), "dark", `${path} honors the saved dark choice`);
+      await assertAppearance(page, "dark", `${path} honors the saved dark choice`);
       const longMotion = await page.evaluate(() => document.getAnimations().filter((animation) =>
         animation.playState === "running" && Number(animation.effect?.getComputedTiming().endTime ?? 0) > 150).length);
       assert.equal(longMotion, 0, `${path} runs no long animation in reduced-motion mode`);
