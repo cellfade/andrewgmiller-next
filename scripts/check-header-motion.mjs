@@ -128,7 +128,27 @@ try {
     assert.equal(await menu(phone).getByRole("link", { name: "Work", exact: true }).getAttribute("aria-current"), "page");
     await phone.close();
   }
-  console.log("Header: source-aligned toggle, immediate keyboard and reduced motion, reversible pointer transitions, focus recovery, theme access and 320px navigation.");
+  for (const [width, height] of [[320, 480], [768, 720], [1440, 900]]) {
+    const skipPage = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
+    await skipPage.goto(new URL("/contact", base).href);
+    const skipLink = skipPage.getByRole("link", { name: "Skip to content" });
+    await skipPage.keyboard.press("Tab");
+    assert.equal(await skipLink.evaluate((el) => el === document.activeElement), true, "Skip link is the first focus stop");
+    await skipPage.keyboard.press("Enter");
+    await skipPage.waitForURL(new URL("/contact#main-content", base).href);
+    const landing = await skipPage.locator("#main-content").evaluate((main) => ({
+      focused: main === document.activeElement,
+      headerBottom: main.previousElementSibling.getBoundingClientRect().bottom,
+      mainTop: main.getBoundingClientRect().top,
+      headingTop: main.querySelector("h1").getBoundingClientRect().top,
+    }));
+    assert.equal(landing.focused, true, "Native skip link moves focus to the main landmark");
+    assert(landing.mainTop >= landing.headerBottom - 1 && landing.headingTop >= landing.headerBottom,
+      `Skip target must clear the sticky header at ${width}px: ${JSON.stringify(landing)}`);
+    await skipPage.close();
+  }
+
+  console.log("Header: source-aligned toggle, immediate keyboard and reduced motion, reversible pointer transitions, focus recovery, visible skip landing, theme access and 320px navigation.");
 } finally {
   await browser.close();
 }

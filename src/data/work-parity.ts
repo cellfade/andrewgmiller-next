@@ -17,6 +17,24 @@ export type WorkStory = {
   readonly date?: string;
 };
 
+// Keep these direct, public targets in sync with the corresponding Framer
+// article bodies. Do not republish inspect files or indirect tracking URLs.
+const publishedProjectLinks: Readonly<Record<string, readonly WorkLink[]>> = {
+  "ivr-orchestrator-ivr-o": [
+    { label: "View IVR Orchestrator in the RingCentral App Gallery", href: "https://www.ringcentral.com/apps/ivr-orchestrator" },
+  ],
+  "design-handoff-checklist-next-js-app": [
+    { label: "Open the Design Handoff Checklist", href: "https://design-handoff-checklist.vercel.app/" },
+    { label: "View the Checklist source on GitHub", href: "https://github.com/cellfade/design-handoff-checklist" },
+  ],
+  "animated-led-board-framer-component": [
+    { label: "View Animated LED Board on Framer Marketplace", href: "https://www.framer.com/marketplace/components/animated-led-board/" },
+  ],
+  "glowing-badge-framer-component": [
+    { label: "View Glowing Badge on Framer Marketplace", href: "https://www.framer.com/marketplace/components/glowing-badge/" },
+  ],
+};
+
 const legacyStories = new Map<string, WorkStory>(siteData.projects.map((entry) => [
   entry.slug,
   {
@@ -25,7 +43,7 @@ const legacyStories = new Map<string, WorkStory>(siteData.projects.map((entry) =
     image: entry.slug === "design-handoff-checklist-next-js-app"
       ? "/source-assets/yII9MP8RObWzhdRSVzbQpSZdjOw.png"
       : entry.image,
-    links: [],
+    links: publishedProjectLinks[entry.slug] ?? [],
   },
 ]));
 

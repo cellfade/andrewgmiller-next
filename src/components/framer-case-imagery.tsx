@@ -4,14 +4,14 @@ import { ArrowUpRight } from "lucide-react";
 
 import { CaseStudyMedia } from "@/components/case-study-media";
 import { inspectableCaseVisual } from "@/components/case-study-media-selection";
+import { caseMediaEditorial, type EditorialMedia } from "@/data/case-media-editorial";
 import manifest from "@/data/framer-media.json";
 import showcase from "@/data/showcase-imagery.json";
 
 type SourceImage = { width: number; height: number; alt?: string; caption?: string };
-type ArtDescription = { alt: string; caption?: string; recording?: string };
 export const showcaseSlug = showcase.slug;
 export const showcaseIntro = showcase.intro;
-const showcaseDescriptions: Readonly<Record<string, ArtDescription | undefined>> = showcase.media;
+const showcaseDescriptions: Readonly<Partial<Record<string, EditorialMedia>>> = showcase.media;
 const sizes = "(min-width: 972px) 916px, (min-width: 768px) calc(100vw - 56px), calc(100vw - 48px)";
 const media = manifest.media as Readonly<Record<string, SourceImage | undefined>>;
 const galleries = manifest.galleries as Readonly<Record<string, readonly string[] | undefined>>;
@@ -32,10 +32,11 @@ export function FramerCaseImagery({
     ? published.map((name) => `${localSource}${name}`)
     : [...new Set(legacyImages)].filter((image) => image !== banner);
   if (!sources.length) return null;
+  const editorialMedia = slug === showcaseSlug ? showcaseDescriptions : caseMediaEditorial[slug];
   const figures = sources.map((src, index) => {
     const name = src.slice(localSource.length);
     const original = media[name];
-    const description = slug === showcaseSlug ? showcaseDescriptions[name] : undefined;
+    const description = editorialMedia?.[name];
     const caption = description?.caption ?? original?.caption;
     const dimensions = legacy[name];
     const intrinsic = original ?? (dimensions ? { width: dimensions[0], height: dimensions[1] } : null);

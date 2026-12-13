@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
-import { AnimatedResourceLink, CaseEvidence } from "@/components/case-evidence";
+import { AnimatedResourceLink, CaseDecision, CaseEvidence, CaseScreens, caseStory } from "@/components/case-evidence";
 import { FramerCaseImagery, showcaseIntro, showcaseSlug } from "@/components/framer-case-imagery";
 import { SiteFrame } from "@/components/site-pages";
 import { designEngineeringEntries, workEntries, type WorkStory } from "@/data/work-parity";
@@ -30,7 +30,7 @@ function WorkCard({ entry, heading: Heading = "h2" }: { entry: WorkStory; headin
         </Heading>
         <ArrowUpRight aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
       </div>
-      <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{entry.description}</p>
+      <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{caseStory(entry.slug)?.intro ?? entry.description}</p>
       <p className="mt-2 text-xs font-medium text-muted-foreground">{entry.client || entry.tag}</p>
     </Link>
   );
@@ -64,6 +64,8 @@ export function WorkListing({
 }
 
 export function WorkArticle({ entry }: { entry: WorkStory }) {
+  const story = caseStory(entry.slug);
+  const imagery = <FramerCaseImagery slug={entry.slug} banner={entry.image} legacyImages={entry.gallery} />;
   const relatedPool = designEngineeringEntries.some((story) => story.slug === entry.slug)
     ? designEngineeringEntries
     : workEntries;
@@ -83,10 +85,10 @@ export function WorkArticle({ entry }: { entry: WorkStory }) {
           <h1 className="mt-3 max-w-4xl port-page-title">
             {entry.title}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">{entry.slug === showcaseSlug ? showcaseIntro : entry.description}</p>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">{story?.intro ?? (entry.slug === showcaseSlug ? showcaseIntro : entry.description)}</p>
           {entry.date && <p className="mt-3 text-sm text-muted-foreground">{entry.date}</p>}
         </div>
-        <CaseEvidence slug={entry.slug} />
+        {story && <CaseEvidence story={story} />}
         <div className="relative mt-8 h-60 overflow-hidden rounded-[12px] bg-[var(--port-media)] min-[810px]:h-[360px] min-[1200px]:h-[480px]">
           <Image
             src={entry.image}
@@ -107,7 +109,7 @@ export function WorkArticle({ entry }: { entry: WorkStory }) {
           </a>
         )}
         <AnimatedResourceLink slug={entry.slug} />
-        {entry.slug !== showcaseSlug && (
+        {story ? <CaseDecision story={story} /> : entry.slug !== showcaseSlug && (
           <section className="mt-8 max-w-[68ch]" aria-labelledby="project-details">
             <h2 id="project-details" className="port-section-title">Project details</h2>
             <div className="mt-4 space-y-4 wrap-anywhere text-base leading-7 text-foreground">
@@ -128,7 +130,7 @@ export function WorkArticle({ entry }: { entry: WorkStory }) {
             ))}
           </div>
         )}
-        <FramerCaseImagery slug={entry.slug} banner={entry.image} legacyImages={entry.gallery} />
+        {story ? <CaseScreens>{imagery}</CaseScreens> : imagery}
       </article>
       <section className="mt-16" aria-labelledby="related-work">
         <h2 id="related-work" className="mb-5 port-section-title">Discover more</h2>

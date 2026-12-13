@@ -2,7 +2,7 @@ import { ArrowLeft, Mail, Network } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { AnimatedResourceLink, CaseEvidence } from "@/components/case-evidence";
+import { AnimatedResourceLink, CaseDecision, CaseEvidence, CaseScreens, caseStory } from "@/components/case-evidence";
 import { FramerCaseImagery, showcaseIntro, showcaseSlug } from "@/components/framer-case-imagery";
 import { PortfolioFooter } from "@/components/portfolio-footer";
 import { PortfolioHeader } from "@/components/portfolio-header";
@@ -147,6 +147,8 @@ export function ContactPage({ children }: { children: React.ReactNode }) {
 }
 
 export function DetailPage({ entry, type }: { entry: WorkEntry; type: "projects" | "resources" }) {
+  const story = caseStory(entry.slug);
+  const imagery = <FramerCaseImagery slug={entry.slug} banner={entry.image} legacyImages={entry.gallery} />;
   const related = (type === "projects" ? siteData.projects : siteData.resourceIndex).filter(
     (item) => item.slug !== entry.slug,
   ).slice(0, 4);
@@ -170,7 +172,7 @@ export function DetailPage({ entry, type }: { entry: WorkEntry; type: "projects"
               {entry.title}
             </h1>
             <p className="mt-5 max-w-[680px] text-[17px] font-medium leading-7 text-foreground">
-              {entry.slug === showcaseSlug ? showcaseIntro : entry.description}
+              {story?.intro ?? (entry.slug === showcaseSlug ? showcaseIntro : entry.description)}
             </p>
           </div>
           <div className="rounded-[2px] border border-border bg-card p-4 text-[13px] leading-5">
@@ -181,7 +183,7 @@ export function DetailPage({ entry, type }: { entry: WorkEntry; type: "projects"
           </div>
         </div>
 
-        <CaseEvidence slug={entry.slug} />
+        {story && <CaseEvidence story={story} />}
         <div className="relative mt-9 aspect-[2] overflow-hidden rounded-[12px] bg-muted">
           <Image
             src={entry.image}
@@ -195,7 +197,7 @@ export function DetailPage({ entry, type }: { entry: WorkEntry; type: "projects"
         </div>
 
         <AnimatedResourceLink slug={entry.slug} />
-        {entry.slug !== showcaseSlug && (
+        {story ? <CaseDecision story={story} /> : entry.slug !== showcaseSlug && (
           <section className="mt-10 max-w-[68ch]" aria-labelledby="article-details">
             <h2 id="article-details" className="port-section-title">{type === "projects" ? "Project details" : "About this resource"}</h2>
             <div className="mt-5 min-w-0 space-y-5 wrap-anywhere text-base leading-7 text-foreground">
@@ -204,7 +206,7 @@ export function DetailPage({ entry, type }: { entry: WorkEntry; type: "projects"
           </section>
         )}
 
-        <FramerCaseImagery slug={entry.slug} banner={entry.image} legacyImages={entry.gallery} />
+        {story ? <CaseScreens>{imagery}</CaseScreens> : imagery}
       </article>
 
       <section className="mt-16">
