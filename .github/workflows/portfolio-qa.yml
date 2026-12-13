@@ -52,6 +52,7 @@ jobs:
           check "Theme and recovery journeys" npm run qa:experience -- http://127.0.0.1:3000
           check "Hero motion" node scripts/check-hero-motion.mjs http://127.0.0.1:3000
           check "Navigation motion" node scripts/check-header-motion.mjs http://127.0.0.1:3000
+          check "Compact keyboard focus visibility" node scripts/check-compact-focus.mjs http://127.0.0.1:3000
           check "Case narrative and contact handoff" node scripts/check-case-stories.mjs http://127.0.0.1:3000
           check "Published project destinations" node scripts/check-published-work-links.mjs http://127.0.0.1:3000
           check "Case study inspection" node scripts/check-case-media.mjs http://127.0.0.1:3000

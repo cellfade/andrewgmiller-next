@@ -34,3 +34,11 @@ At 320×320 CSS pixels with reduced motion on, keyboard traversal to Contact scr
 ### Human evidence: proposed follow-up, not a rubric change
 
 An independent gate review found that both evaluators accept a checked “critical tasks passed” box even when the attached text says too few participants completed the tasks. The current files still require the reviewer to inspect the outcomes. For a separate rubric proposal, use anonymous, independently evaluated success counts per task, validated against the recorded cohort size. For five readers, require at least four independently finding the featured proof and describing Andrew's role and decision, and at least four finding a contact route. The concept protocol also requires a 45-second time box for the proof task. Make the minimum cohort and thresholds explicit for each protocol before sessions; fail missing, out-of-range or below-threshold results. Keep agent UAT out of the cohort and review the rubric change separately. This draft does not change the 9/10 floor or certify participants.
+
+## Pass 4: keep the evidence in frame
+
+Baseline: `32d862f1df0f3567b07174628f1e1a5a1541cd76`.
+
+- **Conductor:** The desktop and phone capture showed an unrelated author bio above the case and a phone crop that cut off the Conductor name. The published article describes an internal RingCentral migration tool and Andrew's UX and UI role; use that to write a concise case intro, apply it to all three URLs and their metadata, and show the original 1920×1080 artwork without cropping. Existing published title and body remain unchanged. The imagery suite checks copy, metadata, original source and 16:9 containment on each route at 320 and 1440 CSS pixels.
+- **Keyboard:** Reverse Tab put 404 Back to home, Home Get in touch and the RingCentral screenshot inspector entirely behind the 79px sticky navigation on compact viewports. Share the existing header height token with a focus-only scroll inset; preserve the native Skip to content offset and dialog behavior. The Chromium check exercises the actual keyboard traversal at 320×320 and 320×480 and verifies each focused target clears the header.
+- **Retention:** Inspect temporary screenshots and decoded recordings; retain text observations and delete the captures. No automated result supplies a formal 9/10 or human acceptance rating.

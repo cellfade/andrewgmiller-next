@@ -102,6 +102,25 @@ try {
     const errors = [];
     page.on("request", request => { if (/\.mp4(?:$|\?)/.test(request.url())) clips.push(request.url()); });
     page.on("pageerror", error => errors.push(error.message));
+    if (width === 320 || width === 1440) {
+      for (const prefix of ["work", "projects", "resources"]) {
+        const response = await page.goto(new URL(`/${prefix}/conductor-reducing-enterprise-onboarding-time-by-40`, origin).href);
+        assert.equal(response.status(), 200);
+        const article = page.getByRole("article").first();
+        assert.equal(await article.getByRole("heading", { level: 1 }).innerText(), "Conductor - Reducing enterprise onboarding time by 40%");
+        assert.equal(await article.getByText(/I led UX and UI for Conductor, RingCentral’s internal tool/).count(), 1);
+        assert.match(await page.locator('meta[name="description"]').getAttribute("content"), /I led UX and UI for Conductor/);
+        const cover = article.getByRole("img", { name: /Conductor workspace and data collection screen collage/ });
+        const geometry = await cover.evaluate(async (img) => {
+          await img.decode();
+          const rect = img.getBoundingClientRect();
+          return { ratio: rect.width / rect.height, fit: getComputedStyle(img).objectFit, src: img.currentSrc };
+        });
+        assert(Math.abs(geometry.ratio - 16 / 9) < .005, JSON.stringify(geometry));
+        assert.equal(geometry.fit, "contain");
+        assert.match(geometry.src, /ntQ8GF5y3pw5vOOUMTFl8b7Rvls/);
+      }
+    }
     await page.goto(new URL("/", origin).href);
     const hero = page.getByRole("link", { name: "View Project 76" }).locator("img");
     assert.equal(await hero.evaluate(img => getComputedStyle(img).objectPosition), "50% 0%");

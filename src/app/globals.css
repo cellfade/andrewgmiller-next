@@ -49,6 +49,7 @@
 
 /* Warm neutral chrome surrounds authored media; never recolor screenshots. */
 :root {
+  --port-sticky-header-height: 79px;
   color-scheme: light dark;
   --background: light-dark(#fdfdfc, #151616);
   --foreground: light-dark(#161616, #f2f2ef);
@@ -117,6 +118,12 @@
   html {
     @apply font-sans;
   }
+
+  /* During keyboard traversal, keep public content below its sticky header.
+     Named anchor offsets and overlays keep their own scrolling behavior. */
+  #main-content :where(a[href], button, input, select, textarea, summary):focus-visible:not(:where(dialog *)) {
+    scroll-margin-block-start: calc(var(--port-sticky-header-height) + 8px);
+  }
 }
 
 ::selection {
@@ -130,7 +137,7 @@ body {
 
 /* The native skip link must land below the 78px header and its border. */
 #main-content {
-  scroll-margin-block-start: 79px;
+  scroll-margin-block-start: var(--port-sticky-header-height);
 }
 
 /* Roles, not route-specific point sizes. Rem keeps browser zoom useful. */

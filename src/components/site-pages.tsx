@@ -8,7 +8,7 @@ import { PortfolioFooter } from "@/components/portfolio-footer";
 import { PortfolioHeader } from "@/components/portfolio-header";
 import { ToolList } from "@/components/tool-list";
 import { allTools, toolGroups } from "@/data/portfolio-tools";
-import { siteData, type WorkEntry } from "@/data/site-data";
+import { conductorCoverAlt, conductorSlug, siteData, type WorkEntry } from "@/data/site-data";
 
 const portrait = "/source-assets/fEzXikR9kLZplzAUZ1aSe0gILnI.jpg";
 
@@ -148,6 +148,7 @@ export function ContactPage({ children }: { children: React.ReactNode }) {
 
 export function DetailPage({ entry, type }: { entry: WorkEntry; type: "projects" | "resources" }) {
   const story = caseStory(entry.slug);
+  const nativeCover = entry.slug === conductorSlug;
   const imagery = <FramerCaseImagery slug={entry.slug} banner={entry.image} legacyImages={entry.gallery} />;
   const related = (type === "projects" ? siteData.projects : siteData.resourceIndex).filter(
     (item) => item.slug !== entry.slug,
@@ -184,14 +185,14 @@ export function DetailPage({ entry, type }: { entry: WorkEntry; type: "projects"
         </div>
 
         {story && <CaseEvidence story={story} />}
-        <div className="relative mt-9 aspect-[2] overflow-hidden rounded-[12px] bg-muted">
+        <div className={`relative mt-9 overflow-hidden rounded-[12px] bg-muted ${nativeCover ? "aspect-video" : "aspect-[2]"}`}>
           <Image
             src={entry.image}
-            alt={entry.title}
+            alt={nativeCover ? conductorCoverAlt : entry.title}
             fill
             priority
             sizes="(min-width: 768px) 916px, calc(100vw - 48px)"
-            className="object-cover"
+            className={nativeCover ? "object-contain" : "object-cover"}
             unoptimized={entry.image.endsWith(".gif")}
           />
         </div>

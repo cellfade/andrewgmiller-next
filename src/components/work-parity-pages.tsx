@@ -1,3 +1,4 @@
+import { conductorCoverAlt, conductorSlug } from "@/data/site-data";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -65,6 +66,7 @@ export function WorkListing({
 
 export function WorkArticle({ entry }: { entry: WorkStory }) {
   const story = caseStory(entry.slug);
+  const nativeCover = entry.slug === conductorSlug;
   const imagery = <FramerCaseImagery slug={entry.slug} banner={entry.image} legacyImages={entry.gallery} />;
   const relatedPool = designEngineeringEntries.some((story) => story.slug === entry.slug)
     ? designEngineeringEntries
@@ -89,15 +91,15 @@ export function WorkArticle({ entry }: { entry: WorkStory }) {
           {entry.date && <p className="mt-3 text-sm text-muted-foreground">{entry.date}</p>}
         </div>
         {story && <CaseEvidence story={story} />}
-        <div className="relative mt-8 h-60 overflow-hidden rounded-[12px] bg-[var(--port-media)] min-[810px]:h-[360px] min-[1200px]:h-[480px]">
+        <div className={`relative mt-8 overflow-hidden rounded-[12px] bg-[var(--port-media)] ${nativeCover ? "aspect-video" : "h-60 min-[810px]:h-[360px] min-[1200px]:h-[480px]"}`}>
           <Image
             src={entry.image}
-            alt={entry.title}
+            alt={nativeCover ? conductorCoverAlt : entry.title}
             fill
             priority
             unoptimized={entry.image.endsWith(".gif")}
             sizes="(min-width: 972px) 916px, calc(100vw - 48px)"
-            className="object-cover"
+            className={nativeCover ? "object-contain" : "object-cover"}
             style={entry.slug === "aperture-shader-studio" ? { objectPosition: "19.4% 2.8%" } : undefined}
           />
         </div>

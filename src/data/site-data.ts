@@ -1,3 +1,7 @@
+export const conductorSlug = "conductor-reducing-enterprise-onboarding-time-by-40";
+export const conductorIntro = "I led UX and UI for Conductor, RingCentral’s internal tool for moving large enterprise accounts onto its phone platform. It brought number porting, user validation and role-based access into one onboarding workflow.";
+export const conductorCoverAlt = "Conductor workspace and data collection screen collage, showing account setup and number porting views.";
+
 /* Generated from the live Framer site crawl. Keep human edits in components unless changing source content. */
 
 export const siteData = {
@@ -1181,7 +1185,7 @@ export const siteData = {
       "path": "/projects/conductor-reducing-enterprise-onboarding-time-by-40",
       "title": "Conductor - Reducing enterprise onboarding time by 40%",
       "metaTitle": "Conductor - Reducing enterprise onboarding time by 40% | AGM Product Design",
-      "description": "Andrew Miller is a full-stack product designer & web developer specializing in zero-to-one builds, brand strategy, and AI-native design.",
+      "description": conductorIntro,
       "summary": "Led the end-to-end UX and UI development of Conductor (later known as PSO), an internal enterprise onboarding tool used to streamline complex telephony migrations at RingCentral. Designed to accelerate the setup of large enterprise accounts (100+ seats, multi-site), Conductor addressed the technical challenges of number porting, user validation, and RBAC for high-scale deployments. The platform automated previously manual tasks, dramatically reducing onboarding time while improving accuracy and visibility for internal stakeholders such as IT admins, engineers, and customer success managers.",
       "client": "RingCentral",
       "tag": "Product Design",
@@ -2387,7 +2391,7 @@ export const siteData = {
       "path": "/resources/conductor-reducing-enterprise-onboarding-time-by-40",
       "title": "Conductor - Reducing enterprise onboarding time by 40%",
       "metaTitle": "Conductor - Reducing enterprise onboarding time by 40% | AGM Product Design",
-      "description": "Andrew Miller is a full-stack product designer & web developer specializing in zero-to-one builds, brand strategy, and AI-native design.",
+      "description": conductorIntro,
       "summary": "Led the end-to-end UX and UI development of Conductor (later known as PSO), an internal enterprise onboarding tool used to streamline complex telephony migrations at RingCentral. Designed to accelerate the setup of large enterprise accounts (100+ seats, multi-site), Conductor addressed the technical challenges of number porting, user validation, and RBAC for high-scale deployments. The platform automated previously manual tasks, dramatically reducing onboarding time while improving accuracy and visibility for internal stakeholders such as IT admins, engineers, and customer success managers.",
       "client": "RingCentral",
       "tag": "Product Design",
