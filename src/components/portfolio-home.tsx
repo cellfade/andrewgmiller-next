@@ -2,9 +2,11 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { HeroMotionHeading } from "@/components/hero-motion-heading";
 import { PortfolioFooter } from "@/components/portfolio-footer";
 import { PortfolioHeader } from "@/components/portfolio-header";
 import { cn } from "@/lib/utils";
+import heroMotion from "./portfolio-hero-motion.module.css";
 
 const asset = (name: string) => `/source-assets/${name}`;
 const avatar = asset("fEzXikR9kLZplzAUZ1aSe0gILnI.jpg");
@@ -182,12 +184,8 @@ function Hero() {
     <section className="grid items-center gap-9 md:grid-cols-[1fr_420px] md:gap-14">
       <div className="order-1 min-w-0">
         <AvailabilityPill />
-        <h1 className="mt-5 max-w-[540px] port-page-title">
-          Hi! I&apos;m Andrew.
-          <br />I design{" "}
-          <span className="text-muted-foreground">products.</span>
-        </h1>
-        <p className="mt-7 max-w-[510px] text-[15px] font-medium leading-6 text-foreground md:text-[16px]">
+        <HeroMotionHeading />
+        <p className="mt-2 max-w-[510px] text-[15px] font-medium leading-6 text-foreground md:text-[16px]">
           AI-native Product Designer and Web Developer specializing in
           zero-to-one product design and brand strategy.
         </p>
@@ -240,37 +238,43 @@ function HeroCollage() {
         className="object-contain opacity-80"
       />
       <div
-        className="absolute right-[14%] top-[7%] h-[120px] w-[170px] overflow-hidden rounded-[10px] shadow-[0_18px_50px_rgba(30,30,40,0.12)] md:h-[138px] md:w-[195px]"
+        className={`absolute right-[14%] top-[7%] h-[120px] w-[170px] rounded-[10px] shadow-[0_18px_50px_rgba(30,30,40,0.12)] md:h-[138px] md:w-[195px] ${heroMotion.collageCard} ${heroMotion.collageTop}`}
       >
-        <Image
-          src={asset("lfyU6DrbEygAreMvCUcLFWl48.png")}
-          alt="Project 76 interface"
-          fill
-          sizes="220px"
-          className="object-cover"
-        />
+        <Link href="/projects/project-76-zero-to-one-with-defi-and-tangible-goods-creation" aria-label="View Project 76" className={`port-focus ${heroMotion.previewLink}`}>
+          <Image
+            src={asset("lfyU6DrbEygAreMvCUcLFWl48.png")}
+            alt="Project 76 interface"
+            fill
+            sizes="220px"
+            className="object-cover"
+          />
+        </Link>
       </div>
       <div
-        className="absolute bottom-[26%] left-[14%] h-[170px] w-[98px] overflow-hidden rounded-[18px] shadow-[0_18px_40px_rgba(10,9,9,0.14)] md:h-[190px] md:w-[112px]"
+        className={`absolute bottom-[26%] left-[14%] h-[170px] w-[98px] rounded-[18px] shadow-[0_18px_40px_rgba(10,9,9,0.14)] md:h-[190px] md:w-[112px] ${heroMotion.collageCard} ${heroMotion.collageLeft}`}
       >
-        <Image
-          src={asset("z6keYG71dAJD3NxiSPna5YsbnQ.png")}
-          alt="EcoBee mobile interface"
-          fill
-          sizes="120px"
-          className="object-cover object-center"
-        />
+        <Link href="/projects/ecobee-reimagined-with-simplicity" aria-label="View EcoBee" className={`port-focus ${heroMotion.previewLink}`}>
+          <Image
+            src={asset("z6keYG71dAJD3NxiSPna5YsbnQ.png")}
+            alt="EcoBee mobile interface"
+            fill
+            sizes="120px"
+            className="object-cover object-center"
+          />
+        </Link>
       </div>
       <div
-        className="absolute bottom-[17%] right-[5%] h-[116px] w-[202px] overflow-hidden rounded-[10px] bg-card shadow-[0_18px_50px_rgba(30,30,40,0.12)] md:h-[132px] md:w-[230px]"
+        className={`absolute bottom-[17%] right-[5%] h-[116px] w-[min(202px,60%)] rounded-[10px] bg-card shadow-[0_18px_50px_rgba(30,30,40,0.12)] md:h-[132px] md:w-[230px] ${heroMotion.collageCard} ${heroMotion.collageRight}`}
       >
-        <Image
-          src={asset("MArfhJHtfdcq6JSSeNAOMy6IaQ.png")}
-          alt="CareGiver360 interface"
-          fill
-          sizes="250px"
-          className="object-cover"
-        />
+        <Link href="/projects/creating-an-ai-chabot-ehr-platform" aria-label="View CareGiver360" className={`port-focus ${heroMotion.previewLink}`}>
+          <Image
+            src={asset("MArfhJHtfdcq6JSSeNAOMy6IaQ.png")}
+            alt="CareGiver360 interface"
+            fill
+            sizes="250px"
+            className="object-cover"
+          />
+        </Link>
       </div>
     </div>
   );

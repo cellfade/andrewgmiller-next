@@ -1,0 +1,86 @@
+.motionTitle { margin-block-start: 1.25rem; max-inline-size: 33.75rem; }
+.visibleTitle, .intro, .secondaryLine { display: block; }
+.intro { text-wrap: balance; }
+.prefix { white-space: nowrap; }
+.wordSlot {
+  display: inline-grid;
+  grid-template-columns: minmax(0, max-content);
+  max-inline-size: 100%;
+  padding-inline-end: .14em;
+  vertical-align: baseline;
+  color: var(--muted-foreground);
+}
+.word, .staticWord { position: relative; grid-area: 1 / 1; justify-self: start; align-self: start; }
+.word, .glyph { opacity: 0; }
+.word[data-active], .word[data-active] .glyph[data-shown] { opacity: 1; }
+.staticWord { opacity: 0; }
+.glyph { position: relative; }
+.wordSlot[data-playing] [data-empty]::before,
+.wordSlot[data-playing] [data-cursor]::after {
+  content: "";
+  position: absolute;
+  inline-size: .045em;
+  block-size: .76em;
+  inset-block-start: .2em;
+  inset-inline-start: 100%;
+  background: currentColor;
+  opacity: .55;
+  pointer-events: none;
+}
+.wordSlot[data-playing] [data-empty]::before { inset-inline-start: 0; }
+
+.pauseArea {
+  inline-size: 100%;
+  display: flex;
+  justify-content: start;
+  min-block-size: 2.75rem;
+  align-items: center;
+}
+.pauseArea:not([data-ready]) { visibility: hidden; }
+.pause {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding-inline: .55rem;
+  min-inline-size: 8.65rem;
+  block-size: 2.75rem;
+  font-size: .8rem;
+  font-weight: 580;
+  white-space: nowrap;
+  margin-inline-start: -.55rem;
+  border-radius: .45rem;
+  color: var(--muted-foreground);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pause:hover { background: var(--muted); color: var(--foreground); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .word { opacity: 0 !important; }
+  .staticWord { opacity: 1; }
+  .pauseArea { display: none; }
+}
+
+/* Source directions are left/top/right. Shorter offsets and entry windows
+   keep the existing imagery visible sooner without moving content or links. */
+.collageCard { --entry-x: 0px; --entry-y: 0px; }
+.collageLeft { --entry-x: -36px; --entry-delay: 55ms; }
+.collageTop { --entry-y: -34px; --entry-delay: 105ms; }
+.collageRight { --entry-x: 36px; --entry-delay: 155ms; }
+.previewLink { position: relative; display: block; inline-size: 100%; block-size: 100%; overflow: hidden; border-radius: inherit; }
+@keyframes collage-arrive {
+  from { opacity: .24; transform: translate3d(var(--entry-x), var(--entry-y), 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .collageCard {
+    animation: collage-arrive 590ms cubic-bezier(.23, 1, .32, 1) var(--entry-delay) both;
+  }
+  .collageCard:focus-within { animation: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 47.999rem) {
+  .collageCard { --entry-x: 0px; --entry-y: 0px; animation-duration: 300ms; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .previewLink { transition: transform 170ms cubic-bezier(.23, 1, .32, 1); }
+  .previewLink:hover:not(:focus-visible) { transform: scale(1.025); }
+}

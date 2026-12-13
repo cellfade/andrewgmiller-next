@@ -19,7 +19,7 @@ function WorkCard({ entry, heading: Heading = "h2" }: { entry: WorkStory; headin
           fill
           unoptimized={entry.image.endsWith(".gif")}
           sizes="(min-width: 972px) 448px, (min-width: 768px) 46vw, calc(100vw - 48px)"
-          className="object-cover"
+          className="object-cover port-card-image"
         />
       </div>
       <div className="mt-3 flex items-start justify-between gap-4">
