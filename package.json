@@ -9,7 +9,8 @@
     "lint": "eslint",
     "qa:test": "node --experimental-strip-types --test tests/*.test.mjs",
     "qa:smoke": "node scripts/smoke-portfolio.mjs",
-    "qa:release": "node scripts/portfolio-qa.mjs"
+    "qa:release": "node scripts/portfolio-qa.mjs",
+    "qa:reflow": "node scripts/check-responsive.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -33,6 +34,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.5.1",
+    "playwright": "1.66.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

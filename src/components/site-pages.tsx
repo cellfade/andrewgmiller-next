@@ -175,12 +175,12 @@ export function DetailPage({ entry, type }: { entry: WorkEntry; type: "projects"
         {type === "projects" ? "More Projects" : "More Resources"}
       </Link>
       <article className="mt-7">
-        <div className="grid gap-7 md:grid-cols-[1fr_270px] md:gap-10">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-[minmax(0,1fr)_270px] md:gap-10">
           <div>
             <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-[#7d7f83]">
               {entry.tag}
             </p>
-            <h1 className="mt-3 max-w-[760px] text-[40px] font-semibold leading-[1.02] tracking-[-0.045em] md:text-[58px]">
+            <h1 className="mt-3 max-w-[760px] wrap-anywhere text-[40px] font-semibold leading-[1.02] tracking-[-0.045em] md:text-[58px]">
               {entry.title}
             </h1>
             <p className="mt-5 max-w-[680px] text-[17px] font-medium leading-7 text-[#262626]">
@@ -207,7 +207,7 @@ export function DetailPage({ entry, type }: { entry: WorkEntry; type: "projects"
           />
         </div>
 
-        <div className="mt-10 grid gap-8 md:grid-cols-[220px_1fr] md:gap-12">
+        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-[220px_minmax(0,1fr)] md:gap-12">
           <aside className="space-y-3">
             {[...entry.h4, ...entry.h5].slice(0, 10).map((heading) => (
               <div
@@ -218,7 +218,7 @@ export function DetailPage({ entry, type }: { entry: WorkEntry; type: "projects"
               </div>
             ))}
           </aside>
-          <div className="space-y-5 text-[15px] leading-7 text-[#262626] md:text-[16px]">
+          <div className="min-w-0 space-y-5 wrap-anywhere text-[15px] leading-7 text-[#262626] md:text-[16px]">
             {entry.paragraphs.slice(0, 26).map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}

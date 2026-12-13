@@ -66,3 +66,5 @@ node scripts/check-framer-inventory.mjs /tmp/portfolio-framer-sitemap.xml http:/
 ```
 
 Optional third argument: a reviewed JSON object of exact old-path-to-new-path mappings. An explicit redirect passes only as a single permanent hop to a known non-home candidate path that returns 200. The sitemap comparison does not cover unpublished legacy links; add only independently verified routes from historic links or analytics. Use the [Studio restore rehearsal](../cms/backup-restore.md) for the backup part of the manual gate.
+
+`npm run qa:reflow -- http://127.0.0.1:3000` checks eight representative routes at 320, 390, 768 and 1440 CSS pixels in Chromium. Run `npx playwright install chromium` once, or set `PORTFOLIO_CHROMIUM_PATH` to a compatible installed Chromium for local testing. This caught a resource article forcing a horizontal scrollbar at phone and tablet widths. A no-overflow check does not replace reading-order, contrast or keyboard review.
