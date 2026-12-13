@@ -1,3 +1,5 @@
+const bazifitIntro = "I worked on BaziFIT’s second-generation workout tracker. We used research and testing to refine the experience and chose a dark interface for gym settings.";
+
 export const conductorSlug = "conductor-reducing-enterprise-onboarding-time-by-40";
 export const conductorIntro = "I led UX and UI for Conductor, RingCentral’s internal tool for moving large enterprise accounts onto its phone platform. It brought number porting, user validation and role-based access into one onboarding workflow.";
 export const conductorCoverAlt = "Conductor workspace and data collection screen collage, showing account setup and number porting views.";
@@ -1255,7 +1257,7 @@ export const siteData = {
       "path": "/projects/zero-to-one-with-a-2-5mm-fitness-tech-start-up",
       "title": "Zero to One with a $2.5MM Fitness Tech Start-up",
       "metaTitle": "Zero to One with a $2.5MM Fitness Tech Start-up | AGM Product Design",
-      "description": "Andrew Miller is a full-stack product designer & web developer specializing in zero-to-one builds, brand strategy, and AI-native design.",
+      "description": bazifitIntro,
       "summary": "BaziFIT is a revolutionary system so therefore, the app must be revolutionary as well. We conducted thorough user research and user testing, and applied our findings towards the BaziFIT V2 App. As you can see, the branding is now well-informed and the strength of the UI is increased because of our research. We jumped on the dark UI band-wagon because it fits our modern branding, no nonsense ethos, and into gym settings quite well. The user experience is refined thanks to thorough testing guided by real user experience and feedback. This process lasted several months time with moonlighting usually on the weeknights or weekends, but the final results were worth it. Once users finish setting up through the on-boarding process, it only takes 3 taps to get your workout tracking started.",
       "client": "BaziFit",
       "tag": "Product Design",
@@ -2456,7 +2458,7 @@ export const siteData = {
       "path": "/resources/zero-to-one-with-a-2-5mm-fitness-tech-start-up",
       "title": "Zero to One with a $2.5MM Fitness Tech Start-up",
       "metaTitle": "Zero to One with a $2.5MM Fitness Tech Start-up | AGM Product Design",
-      "description": "Andrew Miller is a full-stack product designer & web developer specializing in zero-to-one builds, brand strategy, and AI-native design.",
+      "description": bazifitIntro,
       "summary": "BaziFIT is a revolutionary system so therefore, the app must be revolutionary as well. We conducted thorough user research and user testing, and applied our findings towards the BaziFIT V2 App. As you can see, the branding is now well-informed and the strength of the UI is increased because of our research. We jumped on the dark UI band-wagon because it fits our modern branding, no nonsense ethos, and into gym settings quite well. The user experience is refined thanks to thorough testing guided by real user experience and feedback. This process lasted several months time with moonlighting usually on the weeknights or weekends, but the final results were worth it. Once users finish setting up through the on-boarding process, it only takes 3 taps to get your workout tracking started.",
       "client": "BaziFit",
       "tag": "Product Design",
