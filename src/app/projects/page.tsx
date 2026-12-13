@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 
+import { CmsCards } from "@/components/cms-public";
+import { publishedFor } from "@/lib/cms/public";
 import { ListingPage } from "@/components/site-pages";
+import { framerProjectIndex } from "@/data/framer-index";
 import { siteData } from "@/data/site-data";
 import { canonical } from "@/lib/seo";
 
@@ -12,13 +15,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const published = await publishedFor("projects");
   return (
     <ListingPage
       title="Projects"
       intro="Partnered with inspiring collaborators, innovators and brands."
-      items={siteData.projects.slice(5)}
+      items={framerProjectIndex}
       type="projects"
-    />
+    >
+      <CmsCards entries={published} />
+    </ListingPage>
   );
 }

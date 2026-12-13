@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { CmsArticle } from "@/components/cms-public";
+import { entryMetadata, publishedAt } from "@/lib/cms/public";
 import { DetailPage } from "@/components/site-pages";
 import { siteData } from "@/data/site-data";
 import { canonical } from "@/lib/seo";
@@ -18,7 +20,8 @@ export async function generateMetadata({
   const entry = siteData.projects.find((item) => item.slug === slug);
 
   if (!entry) {
-    return {};
+    const published = await publishedAt("projects", slug);
+    return published ? entryMetadata(published) : {};
   }
 
   return {
@@ -45,7 +48,9 @@ export default async function ProjectDetailRoute({
   const entry = siteData.projects.find((item) => item.slug === slug);
 
   if (!entry) {
-    notFound();
+    const published = await publishedAt("projects", slug);
+    if (!published) notFound();
+    return <CmsArticle section="projects" content={published.content} />;
   }
 
   return <DetailPage entry={entry} type="projects" />;

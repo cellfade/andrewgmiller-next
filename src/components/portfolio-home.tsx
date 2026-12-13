@@ -16,6 +16,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
+import { portfolioNavigation } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
 const asset = (name: string) => `/source-assets/${name}`;
@@ -23,7 +24,7 @@ const avatar = asset("fEzXikR9kLZplzAUZ1aSe0gILnI.jpg");
 
 const projectSlugs: Record<string, string> = {
   "My UI Showcase": "my-ui-showcase",
-  "Creating an AI Chabot EHR Platform":
+  "Creating an AI Chatbot EHR Platform":
     "creating-an-ai-chabot-ehr-platform",
   "Project 76 - Zero to one with Defi and Tangible Goods creation":
     "project-76-zero-to-one-with-defi-and-tangible-goods-creation",
@@ -50,7 +51,7 @@ const projects = [
     image: "OAXddahYAKVHnQkMvWTW2sQqXaU.png",
   },
   {
-    title: "Creating an AI Chabot EHR Platform",
+    title: "Creating an AI Chatbot EHR Platform",
     client: "CareGiver360",
     tag: "Product Design",
     image: "tKHB7lacq6UOu5yGsnhTJzrapQ.png",
@@ -238,19 +239,13 @@ function SiteHeader() {
           </Button>
         </div>
         {isOpen && (
-          <nav className="absolute right-6 top-[66px] z-30 w-[220px] rounded-[12px] border border-[#eeeeee] bg-white p-2 text-[14px] font-medium text-[#161616] shadow-[0_18px_45px_rgba(10,9,9,0.12)] md:right-7">
-            {[
-              ["Projects", "/projects"],
-              ["Resources", "/resources"],
-              ["Stack", "/stack"],
-              ["About", "/about"],
-              ["Contact", "/contact"],
-            ].map(([label, href]) => (
+          <nav aria-label="Portfolio navigation" className="absolute right-6 top-[66px] z-30 w-[220px] rounded-[12px] border border-[#eeeeee] bg-white p-2 text-[14px] font-medium text-[#161616] shadow-[0_18px_45px_rgba(10,9,9,0.12)] md:right-7">
+            {portfolioNavigation.map(({ label, href }) => (
               <Link
                 key={href}
                 href={href}
                 onClick={() => setIsOpen(false)}
-                className="block rounded-[8px] px-3 py-2 transition hover:bg-[#f5f5f5]"
+                className="flex min-h-11 items-center rounded-[8px] px-3 py-2 hover:bg-[#f5f5f5] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#161616]"
               >
                 {label}
               </Link>

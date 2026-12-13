@@ -18,6 +18,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
+import { portfolioNavigation } from "@/data/navigation";
 import { siteData, type WorkEntry } from "@/data/site-data";
 import { cn } from "@/lib/utils";
 
@@ -40,15 +41,18 @@ export function ListingPage({
   intro,
   items,
   type,
+  children,
 }: {
   title: string;
   intro: string;
   items: readonly WorkEntry[];
   type: "projects" | "resources";
+  children?: React.ReactNode;
 }) {
   return (
     <SiteFrame>
       <PageHero title={title} intro={intro} />
+      {children}
       <div className="mt-9 grid gap-x-5 gap-y-10 md:grid-cols-2">
         {items.map((item) => (
           <WorkCard key={`${type}-${item.slug}`} item={item} href={`/${type}/${item.slug}`} />
@@ -294,8 +298,9 @@ function Header() {
             <div className="mt-1 text-[12px] text-[#7d7f83]">Software Designer</div>
           </div>
         </Link>
-        <nav className="hidden items-center gap-5 text-[13px] font-medium text-[#7d7f83] md:flex">
-          <Link href="/projects" className="hover:text-[#161616]">Projects</Link>
+        <nav aria-label="Primary" className="hidden items-center gap-5 text-[13px] font-medium text-[#626468] lg:flex">
+          <Link href="/work" className="hover:text-[#161616]">Work</Link>
+          <Link href="/design-engineering" className="hover:text-[#161616]">Engineering</Link>
           <Link href="/resources" className="hover:text-[#161616]">Resources</Link>
           <Link href="/stack" className="hover:text-[#161616]">Stack</Link>
           <Link href="/about" className="hover:text-[#161616]">About</Link>
@@ -320,19 +325,13 @@ function Header() {
           </Button>
         </div>
         {isOpen && (
-          <nav className="absolute right-6 top-[66px] z-30 w-[220px] rounded-[12px] border border-[#eeeeee] bg-white p-2 text-[14px] font-medium text-[#161616] shadow-[0_18px_45px_rgba(10,9,9,0.12)] md:right-7">
-            {[
-              ["Projects", "/projects"],
-              ["Resources", "/resources"],
-              ["Stack", "/stack"],
-              ["About", "/about"],
-              ["Contact", "/contact"],
-            ].map(([label, href]) => (
+          <nav aria-label="Portfolio navigation" className="absolute right-6 top-[66px] z-30 w-[220px] rounded-[12px] border border-[#eeeeee] bg-white p-2 text-[14px] font-medium text-[#161616] shadow-[0_18px_45px_rgba(10,9,9,0.12)] md:right-7">
+            {portfolioNavigation.map(({ label, href }) => (
               <Link
                 key={href}
                 href={href}
                 onClick={() => setIsOpen(false)}
-                className="block rounded-[8px] px-3 py-2 transition hover:bg-[#f5f5f5]"
+                className="flex min-h-11 items-center rounded-[8px] px-3 py-2 hover:bg-[#f5f5f5] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#161616]"
               >
                 {label}
               </Link>
