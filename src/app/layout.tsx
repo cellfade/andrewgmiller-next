@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
+import type { Metadata, Viewport } from "next";
+import { PublicAnalytics } from "@/components/public-analytics";
 import { Fragment_Mono, Inter } from "next/font/google";
 import { canonical, siteUrl } from "@/lib/seo";
 import "./globals.css";
@@ -16,6 +16,8 @@ const fragmentMono = Fragment_Mono({
   weight: "400",
   display: "swap",
 });
+
+export const viewport: Viewport = { colorScheme: "light dark" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -54,11 +56,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${fragmentMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#fdfdfc] text-[#161616]">
+      <head>
+        {/* eslint-disable-next-line @next/next/no-sync-scripts -- Apply saved appearance before the first paint. */}
+        <script src="/portfolio-theme.js" />
+      </head>
+      <body className="min-h-full bg-background text-foreground">
         {children}
-        <Analytics />
+        {process.env.VERCEL_ENV === "production" && process.env.PORTFOLIO_ANALYTICS !== "0" && <PublicAnalytics />}
       </body>
     </html>
   );

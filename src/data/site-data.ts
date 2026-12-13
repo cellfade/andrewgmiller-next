@@ -11,9 +11,9 @@ export const siteData = {
       "summary": "A retro-inspired LED display for Framer with adjustable grid size, glowing motion, and marquee text.",
       "client": "Framer Marketplace",
       "tag": "Tool",
-      "image": "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+      "image": "/source-assets/animated-led-board-poster.webp",
       "gallery": [
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/BITPAIfgQ5TTXWwoJaFJtSLce8w.png",
         "/source-assets/OAXddahYAKVHnQkMvWTW2sQqXaU.png",
         "/source-assets/tKHB7lacq6UOu5yGsnhTJzrapQ.png",
@@ -1311,9 +1311,9 @@ export const siteData = {
       "summary": "The Animated/Interactive LED Board continues my focus on motion and interface detail in Framer, this time inspired by classic LED signage. It’s built to add a sense of play and texture to modern layouts while keeping everything clean and precise.",
       "client": "Framer Marketplace",
       "tag": "Tool",
-      "image": "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+      "image": "/source-assets/animated-led-board-poster.webp",
       "gallery": [
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/BITPAIfgQ5TTXWwoJaFJtSLce8w.png",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
         "/source-assets/Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png",
@@ -1358,7 +1358,7 @@ export const siteData = {
         "/source-assets/mkptRSn8QGgZYg9V9b3IFvoQcIM.png",
         "/source-assets/quqafW9OPbFR3RFttSDL3wKI.png",
         "/source-assets/blUbSaEmfuLcpkeAXKxYQcr5e20.png",
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png",
         "/source-assets/nLJszxppNPYirXsYOuatlyWFU.png"
       ],
@@ -1399,7 +1399,7 @@ export const siteData = {
         "/source-assets/k8z5XVKwLjOiQCGNW7LAg1LPUY.png",
         "/source-assets/LW8wugcPHaJKSEQ89angAYYUWw.png",
         "/source-assets/O9WIGtMvP49d7sFCWXm0VktYc0.png",
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
         "/source-assets/nLJszxppNPYirXsYOuatlyWFU.png"
       ],
@@ -1597,7 +1597,7 @@ export const siteData = {
       "image": "/source-assets/B6ov3fbwh0xbbYmil3EttfbmY.png",
       "gallery": [
         "/source-assets/B6ov3fbwh0xbbYmil3EttfbmY.png",
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
         "/source-assets/Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png",
         "/source-assets/nLJszxppNPYirXsYOuatlyWFU.png"
@@ -1783,7 +1783,7 @@ export const siteData = {
         "/source-assets/VAw7sjC5PRE3KDvxQlLUPBPzw.png",
         "/source-assets/7juRjfEtzErMoAH3Y19PlZFu9qc.png",
         "/source-assets/iScyBhZdqw4nMlGHIFxDko71w.png",
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
         "/source-assets/Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png",
         "/source-assets/nLJszxppNPYirXsYOuatlyWFU.png"
@@ -1850,7 +1850,7 @@ export const siteData = {
         "/source-assets/Ma5evWt48mguVelDHAb8qollZ8U.png",
         "/source-assets/P4ThA5ijBPFm9EXBbE1jAGvCo.png",
         "/source-assets/VdsPW2KoeE97AFJsaGAfA0hld8M.png",
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg"
       ],
       "h2": [
@@ -1893,7 +1893,7 @@ export const siteData = {
       "image": "/source-assets/bT92QKAo6SmlDxQXtLOf7EymWA.png",
       "gallery": [
         "/source-assets/bT92QKAo6SmlDxQXtLOf7EymWA.png",
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
         "/source-assets/Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png",
         "/source-assets/nLJszxppNPYirXsYOuatlyWFU.png"
@@ -1936,7 +1936,7 @@ export const siteData = {
         "/source-assets/ehMaBKCXd9yY0002z59jCfh6DHM.png",
         "/source-assets/bePXzZGrbBMLc7VEzvKyAOXVOo8.png",
         "/source-assets/9Q8kZm1jsXo2Dmk7VH4bhlSnCU.png",
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
         "/source-assets/Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png",
         "/source-assets/nLJszxppNPYirXsYOuatlyWFU.png"
@@ -1986,7 +1986,7 @@ export const siteData = {
         "/source-assets/aGFtdpnewpdzP0IZZYKfqlG7Tc.png",
         "/source-assets/qcRCxdp524HTsJQZXQJDU1no.png",
         "/source-assets/4YrZQ6JCSewTjteIqfX71aFuV8.png",
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
         "/source-assets/Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png",
         "/source-assets/nLJszxppNPYirXsYOuatlyWFU.png"
@@ -2034,7 +2034,7 @@ export const siteData = {
         "/source-assets/2memqyXfkPBz24O3lpNItm1cS70.png",
         "/source-assets/edu521CLHwRGIWpWYrJIBghedo.png",
         "/source-assets/gFJYacymGCIbMEbmK7jLo1dWNTA.png",
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
         "/source-assets/Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png",
         "/source-assets/nLJszxppNPYirXsYOuatlyWFU.png"
@@ -2069,7 +2069,7 @@ export const siteData = {
         "/source-assets/at5zYYWSQmInsZMJnyUbxFkhgk.png",
         "/source-assets/FMumgEjc8eRB27ZkMhjc3QhGE.png",
         "/source-assets/I4SIwW12UCco1rsjyuccfqf7dg.png",
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
         "/source-assets/Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png",
         "/source-assets/nLJszxppNPYirXsYOuatlyWFU.png"
@@ -2124,7 +2124,7 @@ export const siteData = {
         "/source-assets/7qYd8dbNH5FLFhRXCQRXQADqTWw.jpg",
         "/source-assets/Kn1xnrzMJckrrsCHm7y0k6LI4.jpg",
         "/source-assets/okXD2tRMcJeGwgF7exCBAwedG8U.jpg",
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
         "/source-assets/Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png",
         "/source-assets/nLJszxppNPYirXsYOuatlyWFU.png"
@@ -2210,7 +2210,7 @@ export const siteData = {
         "/source-assets/em44Y7m7C7Jmk5CI64PMgaaTaI.jpg",
         "/source-assets/UvDsy9oFvj6JmtXulBK0Tx2QH0k.jpg",
         "/source-assets/7TGKLwSfZ9FL9VRJBEMOzBoqI.jpg",
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
         "/source-assets/Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png"
       ],
@@ -2400,7 +2400,7 @@ export const siteData = {
         "/source-assets/cuwLNn5htKQz0XLCVU7rBHzUw.png",
         "/source-assets/Og1wU4dy6622Yk0rKobes5lk.jpg",
         "/source-assets/5sTyboaLUx5lGRKfTvj3PzNhzE.png",
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
         "/source-assets/Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png",
         "/source-assets/nLJszxppNPYirXsYOuatlyWFU.png"
@@ -2465,7 +2465,7 @@ export const siteData = {
         "/source-assets/4y8rwcM75MFfHDPcPLv4MRNs6Fo.png",
         "/source-assets/DnJHnZF0qItUWLpbZTvJ8C8DbtI.jpg",
         "/source-assets/YYBudSsse6xs2xVn5ZQ3fNWHKw.jpg",
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
         "/source-assets/Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png",
         "/source-assets/nLJszxppNPYirXsYOuatlyWFU.png"
@@ -2509,9 +2509,9 @@ export const siteData = {
       "summary": "The Animated/Interactive LED Board continues my focus on motion and interface detail in Framer, this time inspired by classic LED signage. It’s built to add a sense of play and texture to modern layouts while keeping everything clean and precise.",
       "client": "Framer Marketplace",
       "tag": "Tool",
-      "image": "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+      "image": "/source-assets/animated-led-board-poster.webp",
       "gallery": [
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/BITPAIfgQ5TTXWwoJaFJtSLce8w.png",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
         "/source-assets/Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png",
@@ -2556,7 +2556,7 @@ export const siteData = {
         "/source-assets/mkptRSn8QGgZYg9V9b3IFvoQcIM.png",
         "/source-assets/quqafW9OPbFR3RFttSDL3wKI.png",
         "/source-assets/blUbSaEmfuLcpkeAXKxYQcr5e20.png",
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png",
         "/source-assets/nLJszxppNPYirXsYOuatlyWFU.png"
       ],
@@ -2597,7 +2597,7 @@ export const siteData = {
         "/source-assets/k8z5XVKwLjOiQCGNW7LAg1LPUY.png",
         "/source-assets/LW8wugcPHaJKSEQ89angAYYUWw.png",
         "/source-assets/O9WIGtMvP49d7sFCWXm0VktYc0.png",
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
         "/source-assets/nLJszxppNPYirXsYOuatlyWFU.png"
       ],
@@ -2795,7 +2795,7 @@ export const siteData = {
       "image": "/source-assets/bT92QKAo6SmlDxQXtLOf7EymWA.png",
       "gallery": [
         "/source-assets/bT92QKAo6SmlDxQXtLOf7EymWA.png",
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
         "/source-assets/Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png",
         "/source-assets/nLJszxppNPYirXsYOuatlyWFU.png"
@@ -3004,7 +3004,7 @@ export const siteData = {
         "/source-assets/GqFiCcK2RbYxQuKGdWs5isVYz70.png",
         "/source-assets/z5yQX0aZ1sDbYMm1K4ImEZUOlc.jpeg",
         "/source-assets/JCePZA8JCpkpMhd6nNtJnlvAVIA.png",
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
         "/source-assets/Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png",
         "/source-assets/nLJszxppNPYirXsYOuatlyWFU.png",
@@ -3103,7 +3103,7 @@ export const siteData = {
         "Process"
       ],
       "images": [
-        "/source-assets/IxPxsWllEWHZYPEiAwBwCLPx8.gif",
+        "/source-assets/animated-led-board-poster.webp",
         "/source-assets/YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
         "/source-assets/Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png",
         "/source-assets/nLJszxppNPYirXsYOuatlyWFU.png"

@@ -1,0 +1,83 @@
+"use client";
+
+import { Menu, X } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+
+import { ThemeControl } from "@/components/theme-control";
+import { portfolioNavigation } from "@/data/navigation";
+
+const desktopNavigation = portfolioNavigation.filter(({ href }) => href !== "/projects" && href !== "/contact");
+
+export function PortfolioHeader() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
+  const panel = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      trigger.current?.focus();
+    }
+    function dismissOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !panel.current?.contains(event.target)) setOpen(false);
+    }
+    document.addEventListener("keydown", dismiss);
+    document.addEventListener("pointerdown", dismissOutside);
+    return () => {
+      document.removeEventListener("keydown", dismiss);
+      document.removeEventListener("pointerdown", dismissOutside);
+    };
+  }, [open]);
+
+  return (
+    <header className="sticky top-0 z-20 border-b border-border bg-muted/95 backdrop-blur-xl">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-40 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-md focus:bg-primary focus:px-4 focus:text-primary-foreground port-focus">
+        Skip to content
+      </a>
+      <div className="relative mx-auto flex h-[78px] w-full max-w-[972px] items-center justify-between gap-2 px-6 md:px-7">
+        <Link href="/" className="flex min-w-0 items-center gap-2.5 rounded-md port-focus">
+          <Image src="/source-assets/fEzXikR9kLZplzAUZ1aSe0gILnI.jpg"
+            alt="" width={44} height={44} className="size-11 shrink-0 rounded-full" />
+          <div className="min-w-0 leading-none">
+            <div className="text-[13px] font-semibold tracking-[-0.01em]">Andrew G Miller</div>
+            <div className="mt-1 text-xs leading-tight text-muted-foreground">Software Designer</div>
+          </div>
+        </Link>
+        <nav aria-label="Primary" className="hidden items-center gap-1 text-sm font-medium text-muted-foreground lg:flex">
+          {desktopNavigation.map(({ label, href }) => (
+            <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} className="port-focus inline-flex min-h-11 items-center rounded-md px-2 hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:underline aria-[current=page]:underline-offset-4">
+              {href === "/design-engineering" ? "Engineering" : label}
+            </Link>
+          ))}
+        </nav>
+        <div ref={panel} className="flex shrink-0 items-center gap-1.5 md:gap-2">
+          <Link href="/contact" className="port-focus hidden h-11 items-center justify-center rounded-[10px] bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-[var(--primary-hover)] md:inline-flex">
+            Get in touch!
+          </Link>
+          <ThemeControl />
+          <button ref={trigger} type="button" aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open} aria-controls={menuId} onClick={() => setOpen((value) => !value)}
+            className="port-focus inline-grid size-11 place-items-center rounded-md border border-border bg-card text-foreground hover:bg-accent">
+            {open ? <X aria-hidden="true" className="size-4" /> : <Menu aria-hidden="true" className="size-4" />}
+          </button>
+          <nav id={menuId} hidden={!open} aria-label="Portfolio navigation"
+            className="absolute right-6 top-[66px] z-30 w-[min(220px,calc(100vw-48px))] rounded-xl border border-border bg-popover p-2 text-sm font-medium text-popover-foreground shadow-[var(--port-popover-shadow)] md:right-7">
+            {portfolioNavigation.map(({ label, href }) => (
+              <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}
+                className="port-focus flex min-h-11 items-center rounded-md px-3 py-2 hover:bg-accent aria-[current=page]:bg-accent">
+                {label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </header>
+  );
+}
