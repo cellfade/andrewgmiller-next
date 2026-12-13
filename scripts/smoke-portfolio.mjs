@@ -31,6 +31,13 @@ for (let start = 0; start < paths.length; start += 5) {
   );
 }
 
+const retiredRingCentral = await request("/projects/ivr-orchestrator-ringcentral-krispy-kreme");
+assert.equal(retiredRingCentral.status, 308, "Retired RingCentral case URL redirects");
+assert.equal(retiredRingCentral.headers.get("location"), "/work/ivr-orchestrator-ivr-o");
+const ringCentral = await request(retiredRingCentral.headers.get("location"));
+assert.equal(ringCentral.status, 200, "RingCentral redirect lands on a readable case study");
+await ringCentral.text();
+
 const missing = await request("/__portfolio-smoke-missing__");
 assert.equal(missing.status, 404, "Unrecognized URL must return HTTP 404");
 const body = await missing.text();

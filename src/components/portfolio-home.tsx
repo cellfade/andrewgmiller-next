@@ -195,13 +195,13 @@ function Hero() {
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link
             href="/work"
-            className="inline-flex min-h-12 items-center justify-center rounded-[10px] border border-primary bg-primary px-4 text-base font-medium text-primary-foreground shadow-[0_1px_4px_rgba(1,3,5,0.14),0_3px_9px_rgba(51,47,47,0.18)] transition hover:bg-[var(--primary-hover)]"
+            className="inline-flex min-h-12 items-center justify-center rounded-[10px] border border-primary bg-primary px-4 text-base font-medium text-primary-foreground shadow-[0_1px_4px_rgba(1,3,5,0.14),0_3px_9px_rgba(51,47,47,0.18)] transition-colors hover:bg-[var(--primary-hover)]"
           >
             Explore work <ArrowRight aria-hidden="true" className="ml-2 size-4" />
           </Link>
           <Link
             href="/contact"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-border bg-card px-4 text-base font-medium text-foreground shadow-[0_1px_2px_rgba(10,9,9,0.04)] transition hover:bg-muted"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-border bg-card px-4 text-base font-medium text-foreground shadow-[0_1px_2px_rgba(10,9,9,0.04)] transition-colors hover:bg-muted"
           >
             Get in touch
           </Link>
@@ -323,7 +323,7 @@ function WorkSection({
       </div>
       <Link
         href={resource ? "/resources" : "/projects"}
-        className="mt-8 inline-flex h-11 w-full items-center justify-center rounded-[8px] bg-muted text-[13px] font-semibold text-foreground transition hover:bg-accent"
+        className="mt-8 inline-flex h-11 w-full items-center justify-center rounded-[8px] bg-muted text-[13px] font-semibold text-foreground transition-colors hover:bg-accent"
       >
         {buttonText}
       </Link>
@@ -392,7 +392,7 @@ function TechStack() {
         {tools.map((tool) => (
           <div
             key={tool.name}
-            className="grid grid-cols-[32px_1fr] items-center gap-3 rounded-[6px] transition hover:opacity-70"
+            className="grid grid-cols-[32px_1fr] items-center gap-3 rounded-[6px]"
           >
             <span className="relative flex size-8 items-center justify-center overflow-hidden rounded-[7px] bg-muted">
               <Image
@@ -416,7 +416,7 @@ function TechStack() {
       </div>
       <Link
         href="/stack"
-        className="mt-7 inline-flex h-10 w-full items-center justify-center rounded-[8px] bg-muted text-[13px] font-semibold text-foreground transition hover:bg-accent"
+        className="mt-7 inline-flex h-11 w-full items-center justify-center rounded-[8px] bg-muted text-[13px] font-semibold text-foreground transition-colors hover:bg-accent"
       >
         See All Tools
       </Link>
@@ -455,7 +455,7 @@ function About() {
       </p>
       <Link
         href="/about"
-        className="mt-6 inline-flex h-10 w-full items-center justify-center rounded-[8px] bg-muted text-[13px] font-semibold text-foreground transition hover:bg-accent"
+        className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-[8px] bg-muted text-[13px] font-semibold text-foreground transition-colors hover:bg-accent"
       >
         Learn More
       </Link>

@@ -39,6 +39,9 @@ jobs:
           npm run qa:reflow -- http://127.0.0.1:3000
           npm run qa:experience -- http://127.0.0.1:3000
           node scripts/check-hero-motion.mjs http://127.0.0.1:3000
+          node scripts/check-header-motion.mjs http://127.0.0.1:3000
+          node scripts/check-case-media.mjs http://127.0.0.1:3000
+          node scripts/check-contact-copy.mjs http://127.0.0.1:3000
         env:
           PORTFOLIO_NOINDEX: "1"
           PORTFOLIO_ANALYTICS: "0"

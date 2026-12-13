@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { CaseEvidence } from "@/components/case-evidence";
+import { CaseStudyMedia } from "@/components/case-study-media";
+import { inspectableCaseVisual } from "@/components/case-study-media-selection";
 import { SiteFrame } from "@/components/site-pages";
 import { designEngineeringEntries, workEntries, type WorkStory } from "@/data/work-parity";
 
@@ -117,8 +119,11 @@ export function WorkArticle({ entry }: { entry: WorkStory }) {
         )}
         {entry.gallery.length > 1 && (
           <div className={`mt-10 ${gridClass}`}>
-            {entry.gallery.filter((image) => image !== entry.image).map((image, index) => (
-              <div key={`${image}-${index}`} className="relative aspect-[1.45] overflow-hidden rounded-[12px] bg-[var(--port-media)]">
+            {entry.gallery.filter((image) => image !== entry.image).map((image, index) => {
+              const visual = inspectableCaseVisual(entry.slug, image);
+              if (visual) return <CaseStudyMedia key={`${image}-${index}`} src={image} visual={visual}
+                sizes="(min-width: 972px) 448px, (min-width: 768px) 46vw, calc(100vw - 48px)" />;
+              return <div key={`${image}-${index}`} className="relative aspect-[1.45] overflow-hidden rounded-[12px] bg-[var(--port-media)]">
                 <Image
                   src={image}
                   alt=""
@@ -127,8 +132,8 @@ export function WorkArticle({ entry }: { entry: WorkStory }) {
                   sizes="(min-width: 972px) 448px, (min-width: 768px) 46vw, calc(100vw - 48px)"
                   className="object-contain"
                 />
-              </div>
-            ))}
+              </div>;
+            })}
           </div>
         )}
       </article>

@@ -6,6 +6,15 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   agentRules: false,
   experimental: { agentUpgrade: false },
+  async redirects() {
+    return [
+      {
+        source: "/projects/ivr-orchestrator-ringcentral-krispy-kreme",
+        destination: "/work/ivr-orchestrator-ivr-o",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
