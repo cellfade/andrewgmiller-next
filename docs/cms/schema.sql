@@ -27,3 +27,17 @@ create index if not exists portfolio_studio_login_limits_expires_idx
 
 -- Run daily via an operator or DB job using a separate maintenance role:
 -- delete from portfolio_studio_login_limits where expires_at < now();
+
+
+-- Create as the schema/migration owner. Only the owner can read the base table
+-- through this view; callers need SELECT on just the projected public data.
+create or replace view public.portfolio_published_entries
+  with (security_barrier = true, security_invoker = false)
+  as
+  select id, section, slug, published, published_at
+  from public.portfolio_entries
+  where published is not null;
+
+revoke all on public.portfolio_published_entries from public;
+-- Grant SELECT on the view to a dedicated public reader with no other membership.
+-- Do not grant this role privileges on portfolio_entries or Studio infrastructure.

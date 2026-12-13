@@ -5,7 +5,7 @@ import { readFileSync, realpathSync, statSync } from "node:fs";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-export const RUBRIC_VERSION = "1.0.1";
+export const RUBRIC_VERSION = "1.1.0";
 export const PASS_SCORE = 8;
 
 export const CRITERIA = Object.freeze({
@@ -26,12 +26,23 @@ export const JOURNEYS = Object.freeze({
   "content-management": ["unauthorized-write-rejected", "create-edit-publish-unpublish", "preview-and-export-or-restore", "keyboard-focus", "no-horizontal-scroll"],
 });
 
+export const DESIGN_PRACTICES = Object.freeze([
+  "visual-system-and-typography",
+  "light-theme",
+  "dark-theme",
+  "interaction-and-motion",
+  "prototype-and-acceptance",
+]);
+export const SHARED_JOURNEY_CHECKS = Object.freeze(["light-theme", "dark-theme", "reduced-motion", "typography-and-reflow"]);
+
 export const RELEASE_CHECKS = [
   "url-inventory-and-redirects",
   "metadata-and-indexing",
   "asset-and-content-parity",
   "analytics-and-privacy",
   "rollback-rehearsal",
+  "hosted-security-and-delivery",
+  "performance-review",
 ];
 
 const VIEWPORTS = ["desktop", "mobile"];
@@ -80,7 +91,12 @@ export function evaluateAudit(audit, { expectedCommit, verifyArtifact } = {}) {
   if (!validCommit(audit.commit) || audit.commit !== expectedCommit) error("audit.commit must match the candidate commit");
   if (!Number.isFinite(Date.parse(audit.observedAt))) error("audit.observedAt must contain a valid date and time");
   if (!plausibleText(audit.reviewer, 2)) error("audit.reviewer must identify who ran the checks");
-  if (typeof audit.candidate !== "string" || !/^https?:\/\//.test(audit.candidate)) error("audit.candidate must identify the tested HTTP(S) URL");
+  try {
+    const candidate = new URL(audit.candidate);
+    if (!["http:", "https:"].includes(candidate.protocol) || candidate.username || candidate.password || candidate.search || candidate.hash) throw new Error();
+  } catch {
+    error("audit.candidate must identify a stable HTTP(S) URL without credentials, query or fragment");
+  }
 
   const artifacts = new Map();
   for (const artifact of list(audit.artifacts)) {
@@ -148,7 +164,7 @@ export function evaluateAudit(audit, { expectedCommit, verifyArtifact } = {}) {
       }
 
       const checks = isRecord(result.checks) ? result.checks : {};
-      for (const check of mandatoryChecks) {
+      for (const check of [...mandatoryChecks, ...SHARED_JOURNEY_CHECKS]) {
         const observation = own(checks, check) ? checks[check] : undefined;
         verifyObservation(observation, `${label}/${check}`);
         if (observation?.status !== "pass") error(`${label}/${check}: hard check must pass`);
@@ -159,6 +175,28 @@ export function evaluateAudit(audit, { expectedCommit, verifyArtifact } = {}) {
       }
     }
   }
+
+  const designPractices = isRecord(audit.designPractices) ? audit.designPractices : {};
+  const designScores = [];
+  for (const practice of DESIGN_PRACTICES) {
+    const observation = own(designPractices, practice) ? designPractices[practice] : undefined;
+    const label = `design/${practice}`;
+    verifyObservation(observation, label);
+    if (!Number.isInteger(observation?.score) || observation.score < 0 || observation.score > 10) {
+      error(`${label}: score must be a measured integer from 0 to 10`);
+    } else {
+      if (observation.score < PASS_SCORE) error(`${label}: ${observation.score}/10 is below ${PASS_SCORE}`);
+      designScores.push({ practice, score: observation.score });
+    }
+  }
+
+  const study = audit.participantStudy;
+  verifyObservation(study, "participant-study");
+  if (study?.mode !== "moderated-human" || !Number.isInteger(study?.participantCount) || study.participantCount < 3) {
+    error("participant-study: provide moderated results from at least three people; agent walkthroughs are UAT only");
+  }
+  if (study?.consentConfirmed !== true) error("participant-study: participation and evidence handling must be consented");
+  if (study?.criticalTasksPassed !== true) error("participant-study: critical tasks must pass the predeclared study acceptance criteria");
 
   const releaseChecks = isRecord(audit.releaseChecks) ? audit.releaseChecks : {};
   for (const check of RELEASE_CHECKS) {
@@ -181,7 +219,7 @@ export function evaluateAudit(audit, { expectedCommit, verifyArtifact } = {}) {
     }
   }
 
-  return { passed: errors.length === 0, errors, scores };
+  return { passed: errors.length === 0, errors, scores, designScores };
 }
 
 export function auditTemplate() {
@@ -197,10 +235,12 @@ export function auditTemplate() {
         environment: "",
         steps: "",
         criteria: Object.fromEntries(Object.keys(CRITERIA).map((key) => [key, { score: null, observed: "", evidence: [] }])),
-        checks: Object.fromEntries(checks.map((key) => [key, { status: "not-run", observed: "", evidence: [] }])),
+        checks: Object.fromEntries([...checks, ...SHARED_JOURNEY_CHECKS].map((key) => [key, { status: "not-run", observed: "", evidence: [] }])),
       });
       return { id, desktop: emptyViewport(), mobile: emptyViewport() };
     }),
+    designPractices: Object.fromEntries(DESIGN_PRACTICES.map((key) => [key, { score: null, observed: "", evidence: [] }])),
+    participantStudy: { mode: "not-run", participantCount: 0, consentConfirmed: false, criticalTasksPassed: false, observed: "", evidence: [] },
     releaseChecks: Object.fromEntries(RELEASE_CHECKS.map((key) => [key, { status: "not-run", observed: "", evidence: [] }])),
     findings: [],
   };
@@ -225,6 +265,7 @@ function main(args) {
       verifyArtifact: (artifact) => checkEvidenceFile(dirname(resolve(auditPath)), artifact),
     });
     for (const { journey, viewport, score } of result.scores) console.log(`${journey}/${viewport}: ${score.toFixed(2)}/10`);
+    for (const { practice, score } of result.designScores ?? []) console.log(`design/${practice}: ${score}/10`);
     for (const error of result.errors) console.error(`FAIL ${error}`);
     console.log(result.passed ? "PASS: portfolio QA evidence gate" : "FAIL: portfolio QA evidence gate");
     return result.passed ? 0 : 1;

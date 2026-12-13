@@ -7,3 +7,7 @@ create table if not exists portfolio_contact_limits (
 
 create index if not exists portfolio_contact_limits_window_idx
   on portfolio_contact_limits (window_start);
+
+
+-- Run daily as a separate maintenance role (not the web runtime):
+-- delete from portfolio_contact_limits where window_start < now() - interval '48 hours';

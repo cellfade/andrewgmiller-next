@@ -5,10 +5,10 @@ import { cache } from "react";
 import { canonical } from "@/lib/seo";
 
 import { pathFor, slugPattern, type Section } from "./model";
-import { findPublishedEntry, listPublishedEntries, storeConfigured, type PublishedEntry } from "./store";
+import { findPublishedEntry, listPublishedEntries, publicStoreConfigured, type PublishedEntry } from "./store";
 
 export async function publishedFor(section?: Section) {
-  if (!storeConfigured()) return [];
+  if (!publicStoreConfigured()) return [];
   await connection();
   try {
     return await listPublishedEntries(section);
@@ -20,7 +20,7 @@ export async function publishedFor(section?: Section) {
 }
 
 export const publishedAt = cache(async (section: Section, slug: string) => {
-  if (!storeConfigured() || slug.length > 80 || !slugPattern.test(slug)) return null;
+  if (!publicStoreConfigured() || slug.length > 80 || !slugPattern.test(slug)) return null;
   await connection();
   return findPublishedEntry(section, slug);
 });

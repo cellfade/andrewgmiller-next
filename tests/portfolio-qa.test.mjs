@@ -29,6 +29,8 @@ function fixture() {
       for (const check of Object.keys(result.checks)) result.checks[check] = { status: "pass", ...evidenced };
     }
   }
+  for (const practice of Object.keys(audit.designPractices)) audit.designPractices[practice] = { score: 8, ...evidenced };
+  audit.participantStudy = { mode: "moderated-human", participantCount: 3, consentConfirmed: true, criticalTasksPassed: true, ...evidenced };
   for (const check of Object.keys(audit.releaseChecks)) audit.releaseChecks[check] = { status: "pass", ...evidenced };
   return audit;
 }
@@ -72,6 +74,16 @@ test("missing viewports, missing evidence, bad score, and another build fail clo
   for (const expected of [/candidate commit/, /home-navigation\/mobile: missing/, /hierarchy: reference verified evidence files/, /targeting: score must be a measured integer/, /missing critical journey: content-management/]) {
     assert.match(errors, expected);
   }
+});
+
+test("low design skill scores, missing theme checks, and simulated UAT cannot pass", () => {
+  const audit = fixture();
+  audit.designPractices["dark-theme"].score = 7;
+  audit.journeys[0].mobile.checks["reduced-motion"].status = "not-run";
+  audit.participantStudy.mode = "agent-simulation";
+  audit.candidate = "https://portfolio-candidate.example/?secret=value";
+  const errors = run(audit).errors.join("\n");
+  for (const expected of [/design\/dark-theme: 7\/10 is below 8/, /mobile\/reduced-motion/, /agent walkthroughs are UAT only/, /without credentials, query or fragment/]) assert.match(errors, expected);
 });
 
 test("empty generated audit is not evidence", () => {

@@ -17,7 +17,7 @@ description: Design, build and verify Andrew Miller’s Next.js portfolio and ed
 - Frame the user task first. Use a real on-site reference and the smallest change that makes the next step clearer.
 - Prototype distinct interactions only when a decision needs comparison. For UI polish, use targeted refinements. Motion must communicate where an item came from, what changed, or that an action registered; respect reduced motion.
 - Verify entry, normal path, error and recovery with real browser interactions at mobile and desktop widths. Treat unavailable routes, credentials or infrastructure as unverified, never as a pass.
-- Use the versioned QA harness in `docs/qa`. Minimum is 8/10 per required journey and viewport, with no hard blockers. Do not compensate for broken accessibility, publishing, contact delivery, or cutover readiness with visual points.
+- Use the versioned QA harness in `docs/qa`. Minimum is 8/10 per required journey/viewport and per design practice (typography, both themes, interaction/motion and prototype/UAT), with no hard blockers. Use a separate design critique, browser tester and defensive reviewer where independent checks add value. Feed reproducible issues into the build, retest on the same exact candidate and keep simulated UAT separate from consenting participant observations. Do not compensate for broken accessibility, publishing, contact delivery, or cutover readiness with visual points.
 
 ## Improve this workflow deliberately
 

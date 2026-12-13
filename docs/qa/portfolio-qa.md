@@ -1,6 +1,6 @@
 # Portfolio migration QA gate
 
-**Rubric 1.0.1.** Every critical journey must score **at least 8/10 independently on desktop and mobile**, with passing hard checks and reviewable evidence from the exact candidate commit. A high score in one journey never offsets a weaker one. Missing, inconclusive or unrun checks fail. This gate records a human review; passing does not authorize a Framer cutover, a domain change or the publication of evidence.
+**Rubric 1.1.0.** Every critical journey must score **at least 8/10 independently on desktop and mobile**, with passing hard checks and reviewable evidence from the exact candidate commit. Each design practice must also score at least 8/10 independently. A high score in one journey never offsets a weaker one. Missing, inconclusive or unrun checks fail. This gate records a human review; passing does not authorize a Framer cutover, a domain change or the publication of evidence.
 
 ## Run it
 
@@ -35,6 +35,20 @@ Record integers from 0 to 10 per lens. **0–3**: task is blocked, misleading or
 
 A broken critical flow, unauthorized access/write, lost submitted or published content, keyboard trap, unreadable content, inaccessible core action, known privacy leak or unmitigated SEO/redirect regression is a blocker regardless of numbers. The evaluator checks structured attestations and actual artifact files, not the imagery or truth of a human observation; a reviewer must inspect the evidence.
 
+## Design-practice and research gates
+
+| Practice | Evidence required |
+| --- | --- |
+| Visual system and typography | Side-by-side reading hierarchy across Home, case study, Resources and Studio. Compare semantic heading order, consistent role-based sizes, 200% reflow and long labels. |
+| Light theme | Capture system default and explicit Light, including forms, focus, status colors, external media and contrast measurements. |
+| Dark theme | Capture system Dark and explicit Dark, persistent preference, no light flash on navigation, native field legibility and contrast against the actual surface. |
+| Interaction and motion | Show ordinary and reduced-motion behavior. Grade affordance, responsiveness and reset/recovery. Check keyboard, touch and focus return rather than treating animation as a requirement. |
+| Prototype and acceptance | Show the hypothesis and test tasks separately from agent UAT and participant evidence. Report what changed because of a finding. |
+
+Add both theme checks, reduced-motion and typography/reflow evidence to every viewport entry. Do not average a 7 in dark mode with a 9 in light. Grade the observed experience, not whether a design skill was loaded. Use the [Nielsen heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) for consistency, status, control and recovery. Use [WCAG 2.2](https://www.w3.org/TR/WCAG22/) for the applicable accessibility checks. This is not a conformance claim.
+
+The participant-study section requires at least three consenting people, ideally five portfolio readers representative of intended hiring/client audiences, plus the recorded acceptance criteria and aggregated outcomes. For a five-person pass, predeclare at least four finding the featured evidence and correctly describing role/decision without prompting, and four finding a contact route. Keep the private baseline comparison and evidence outside the repo. No mock submissions to a real inbox and no personal identifiers in the research record. Simulated personas, automated browser QA and independent agent walkthroughs never count as participants.
+
 ## Journeys and release checks
 
 - **Home/navigation:** Start at a fresh URL. Find Projects, Resources and Contact. Try mobile menu, keyboard focus and Back.
@@ -44,7 +58,7 @@ A broken critical flow, unauthorized access/write, lost submitted or published c
 - **404:** Request a genuinely unknown URL and an unknown catalog slug; verify the custom page, HTTP 404 and noindex. Use Home, Projects or Resources to recover and verify the destination. Known paths that moved should preserve the proper redirect, not land here.
 - **CMS:** Verify role boundaries with a test identity. Demonstrate create/edit, draft preview, publish, unpublish and export or restore on seeded content. Confirm changes appear on the intended public route without exposing drafts.
 
-Release checks cover the legacy URL inventory and redirect chains, titles/canonicals/robots/sitemap/OG data, media and copy parity, analytics and privacy behavior, and a staged rollback rehearsal. Check desktop and mobile on the same commit and verify the cutover plan separately. If a feature does not exist yet, leave its checks unrun. Do not turn “not applicable” into a pass.
+Release checks cover the legacy URL inventory and redirect chains, titles/canonicals/robots/sitemap/OG data, media and copy parity, analytics and privacy behavior, actual hosted security and receipt, performance under a repeatable profile and a staged rollback rehearsal. Check desktop and mobile on the same commit and verify the cutover plan separately. If a feature does not exist yet, leave its checks unrun. Do not turn “not applicable” into a pass.
 
 ## Improve the workflow
 
@@ -68,3 +82,5 @@ node scripts/check-framer-inventory.mjs /tmp/portfolio-framer-sitemap.xml http:/
 Optional third argument: a reviewed JSON object of exact old-path-to-new-path mappings. An explicit redirect passes only as a single permanent hop to a known non-home candidate path that returns 200. The sitemap comparison does not cover unpublished legacy links; add only independently verified routes from historic links or analytics. Use the [Studio restore rehearsal](../cms/backup-restore.md) for the backup part of the manual gate.
 
 `npm run qa:reflow -- http://127.0.0.1:3000` checks eight representative routes at 320, 390, 768 and 1440 CSS pixels in Chromium. Run `npx playwright install chromium` once, or set `PORTFOLIO_CHROMIUM_PATH` to a compatible installed Chromium for local testing. This caught a resource article forcing a horizontal scrollbar at phone and tablet widths. A no-overflow check does not replace reading-order, contrast or keyboard review.
+
+`npm run qa:experience -- http://127.0.0.1:3000` is repeatable **simulated UAT**. It checks desktop/mobile OS theme and explicit choices, themes across routes, preference persistence, reduced-motion behavior, dropdown Escape/focus return, 404 recovery, the RingCentral case summary and the LED resource’s opt-in original. It samples transfer before scrolling on a cold Chromium context, with a 1 MiB ceiling for initial homepage images. It is not a field Core Web Vitals measurement.

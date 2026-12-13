@@ -1,6 +1,7 @@
 import { createHmac } from "node:crypto";
-import { isIP } from "node:net";
-import postgres, { type Sql } from "postgres";
+import { clientNetworkPrefix } from "../server/client-network";
+import type { Sql } from "postgres";
+import { portfolioPostgres } from "../server/postgres";
 
 import type { ContactInput } from "./model";
 
@@ -13,12 +14,15 @@ export function contactConfiguration() {
   const token = process.env.CONTACT_WEBHOOK_TOKEN;
   const databaseUrl = process.env.CONTACT_RATE_DATABASE_URL;
   const development = process.env.NODE_ENV === "development";
-  if (!webhook || !token || token.length < 24 || token.length > 512 || /[\r\n]/.test(token) || (!databaseUrl && !development)) return null;
+  const bucketKey = process.env.CONTACT_BUCKET_KEY ?? (development ? token : undefined);
+  if (!webhook || !token || token.length < 24 || token.length > 512 || /[\r\n]/.test(token) ||
+      !bucketKey || bucketKey.length < 32 || (!databaseUrl && !development) ||
+      (!development && bucketKey === token)) return null;
   try {
     const url = new URL(webhook);
     const localWebhook = development && url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
     if ((!localWebhook && url.protocol !== "https:") || url.username || url.password || url.hash || url.search) return null;
-    return { url, token, databaseUrl };
+    return { url, token, bucketKey, databaseUrl };
   } catch {
     return null;
   }
@@ -31,11 +35,11 @@ function anonymousBucket(token: string, group: string, identifier: string) {
 }
 
 export async function allowContact(cfg: Configuration, email: string, forwardedFor: string | null) {
-  const ip = process.env.VERCEL === "1" ? forwardedFor?.split(",")[0]?.trim() : undefined;
+  const ip = process.env.VERCEL === "1" ? clientNetworkPrefix(forwardedFor) : null;
   const limits = [
     { key: "global", max: 15 },
-    { key: anonymousBucket(cfg.token, "email", email.toLowerCase()), max: 3 },
-    ...(ip && isIP(ip) ? [{ key: anonymousBucket(cfg.token, "ip", ip), max: 5 }] : []),
+    { key: anonymousBucket(cfg.bucketKey, "email", email.toLowerCase()), max: 3 },
+    ...(ip ? [{ key: anonymousBucket(cfg.bucketKey, "ip", ip), max: 5 }] : []),
   ];
   const windowStart = Math.floor(Date.now() / limitWindowMs) * limitWindowMs;
   if (!cfg.databaseUrl) {
@@ -46,9 +50,8 @@ export async function allowContact(cfg: Configuration, email: string, forwardedF
     return true;
   }
 
-  const sql = database ??= postgres(cfg.databaseUrl, { max: 2, prepare: false, idle_timeout: 20, connect_timeout: 5 });
+  const sql = database ??= portfolioPostgres(cfg.databaseUrl, 2);
   const window = new Date(windowStart);
-  const expired = new Date(windowStart - 48 * 60 * 60 * 1000);
   class Limited extends Error {}
   try {
     await sql.begin(async (tx) => {
@@ -63,7 +66,6 @@ export async function allowContact(cfg: Configuration, email: string, forwardedF
         `;
         if (!reserved.length) throw new Limited();
       }
-      await tx`delete from portfolio_contact_limits where window_start < ${expired}`;
     });
     return true;
   } catch (error) {

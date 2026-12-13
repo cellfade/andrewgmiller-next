@@ -10,7 +10,8 @@
     "qa:test": "node --experimental-strip-types --test tests/*.test.mjs",
     "qa:smoke": "node scripts/smoke-portfolio.mjs",
     "qa:release": "node scripts/portfolio-qa.mjs",
-    "qa:reflow": "node scripts/check-responsive.mjs"
+    "qa:reflow": "node scripts/check-responsive.mjs",
+    "qa:experience": "node scripts/check-experience.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",

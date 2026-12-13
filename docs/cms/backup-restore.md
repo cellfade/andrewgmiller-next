@@ -27,7 +27,7 @@ Studio stores each public snapshot separately from its current draft. The backup
      portfolio-content.dump
    ```
 
-5. Run the same app commit privately with the restored database and a separate owner key. Apply both runtime schemas and scoped role grants before attempting UI sign-in. Check that the original public headline, newer private draft, URL, revision and timestamp survive. Confirm signed-out preview remains inaccessible. Record the test commit, backup checksum, elapsed time and result. Do not upload the dump as QA evidence.
+5. Run the same app commit privately with the restored database and a separate owner key. Apply both runtime schemas and scoped role grants, including the read-only public-view role, before attempting UI sign-in. Check that the original public headline, newer private draft, URL, revision and timestamp survive. Confirm signed-out preview remains inaccessible. Record the test commit, backup checksum, elapsed time and result. Do not upload the dump as QA evidence.
 6. Rehearse app rollback separately: restore the prior **preview** build or restart it with the same compatible preview database. Verify the content and public paths again. Before any DNS cutover, record the original apex and www targets plus the time and procedure to restore them. Preserve email records. Keep Framer running until the owner signs off.
 
 For a real incident, stop and identify whether code, DNS or content is at fault before selecting a rollback. Restore data to a clean database first. Review divergence and get owner approval before replacing the live runtime connection; the backup may not include newer writes.

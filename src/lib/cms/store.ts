@@ -1,7 +1,8 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { randomUUID } from "node:crypto";
-import postgres, { type Sql } from "postgres";
+import type { Sql } from "postgres";
+import { portfolioPostgres } from "../server/postgres";
 
 import { CmsValidationError, type CmsEntry, type EntryContent, type Section } from "./model";
 
@@ -14,11 +15,13 @@ type Update = {
   mode: "draft" | "publish" | "unpublish";
 };
 
-let sql: Sql | undefined;
+let studioSql: Sql | undefined;
+let publicSql: Sql | undefined;
 let localQueue: Promise<unknown> = Promise.resolve();
 
-function config() {
-  if (process.env.CMS_DATABASE_URL) return { mode: "postgres" as const, url: process.env.CMS_DATABASE_URL };
+function config(scope: "studio" | "public" = "studio") {
+  const url = scope === "public" ? process.env.CMS_PUBLIC_DATABASE_URL : process.env.CMS_DATABASE_URL;
+  if (url) return { mode: "postgres" as const, url };
   if (process.env.NODE_ENV === "development" && process.env.CMS_LOCAL_FILE) {
     return { mode: "file" as const, path: resolve(process.env.CMS_LOCAL_FILE) };
   }
@@ -26,11 +29,16 @@ function config() {
 }
 
 export function storeConfigured() {
-  return Boolean(config());
+  return Boolean(config() && config("public"));
 }
 
-function client(url: string) {
-  return sql ??= postgres(url, { max: 2, prepare: false, idle_timeout: 20, connect_timeout: 5 });
+export function publicStoreConfigured() {
+  return Boolean(config("public"));
+}
+
+function client(url: string, scope: "studio" | "public" = "studio") {
+  const connect = () => portfolioPostgres(url, 2);
+  return scope === "public" ? (publicSql ??= connect()) : (studioSql ??= connect());
 }
 
 type Row = {
@@ -102,7 +110,7 @@ export async function findStudioEntry(id: string): Promise<CmsEntry | null> {
 }
 
 export async function listPublishedEntries(section?: Section): Promise<PublishedEntry[]> {
-  const cfg = config();
+  const cfg = config("public");
   if (!cfg) return [];
   if (cfg.mode === "file") {
     return (await localEntries(cfg.path))
@@ -111,22 +119,22 @@ export async function listPublishedEntries(section?: Section): Promise<Published
         : [])
       .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   }
-  const db = client(cfg.url);
+  const db = client(cfg.url, "public");
   const rows = section
-    ? await db<PublishedRow[]>`select id, section, slug, published, published_at from portfolio_entries where published is not null and section = ${section} order by published_at desc`
-    : await db<PublishedRow[]>`select id, section, slug, published, published_at from portfolio_entries where published is not null order by published_at desc`;
+    ? await db<PublishedRow[]>`select id, section, slug, published, published_at from portfolio_published_entries where section = ${section} order by published_at desc`
+    : await db<PublishedRow[]>`select id, section, slug, published, published_at from portfolio_published_entries order by published_at desc`;
   return rows.map(publishedFromRow);
 }
 
 export async function findPublishedEntry(section: Section, slug: string): Promise<PublishedEntry | null> {
-  const cfg = config();
+  const cfg = config("public");
   if (!cfg) return null;
   if (cfg.mode === "file") {
     return (await listPublishedEntries(section)).find((entry) => entry.slug === slug) ?? null;
   }
-  const [row] = await client(cfg.url)<PublishedRow[]>`
-    select id, section, slug, published, published_at from portfolio_entries
-    where section = ${section} and slug = ${slug} and published is not null
+  const [row] = await client(cfg.url, "public")<PublishedRow[]>`
+    select id, section, slug, published, published_at from portfolio_published_entries
+    where section = ${section} and slug = ${slug}
   `;
   return row ? publishedFromRow(row) : null;
 }

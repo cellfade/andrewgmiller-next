@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ThemeControl } from "@/components/theme-control";
 
 import { authConfigured, hasStudioSession } from "@/lib/cms/auth";
 import { isSection, pathFor, sectionLabels, uuidPattern, type CmsEntry } from "@/lib/cms/model";
@@ -62,6 +63,7 @@ export default async function StudioPage({
           <h1 className={styles.title}>Portfolio Studio</h1>
         </div>
         <div className={styles.actions}>
+          <ThemeControl />
           <Link href="/" className={styles.button}>View site</Link>
           {allowed && <form action={logout}><button className={styles.button}>Sign out</button></form>}
         </div>

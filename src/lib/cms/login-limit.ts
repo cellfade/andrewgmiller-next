@@ -1,6 +1,7 @@
 import { createHmac } from "node:crypto";
-import { isIP } from "node:net";
-import postgres, { type Sql } from "postgres";
+import { clientNetworkPrefix } from "../server/client-network.ts";
+import type { Sql } from "postgres";
+import { portfolioPostgres } from "../server/postgres.ts";
 
 export const studioLoginMaxAttempts = 5;
 export const studioLoginWindowMs = 15 * 60 * 1000;
@@ -10,26 +11,7 @@ type Decision = "allowed" | "limited" | "unavailable";
 let sql: Sql | undefined;
 let development: { expiresAt: number; attempts: number } | undefined;
 
-export function studioClientPrefix(header: string | null) {
-  if (!header || header.length > 45 || !/^[\da-f:.]+$/i.test(header)) return null;
-  if (isIP(header) === 4) return header;
-  if (isIP(header) !== 6) return null;
-
-  // WHATWG canonicalizes equivalent IPv6 and embedded IPv4 spellings.
-  const address = new URL(`http://[${header}]/`).hostname.slice(1, -1);
-  const mapped = /^::ffff:([\da-f]+):([\da-f]+)$/i.exec(address);
-  if (mapped) {
-    const words = mapped.slice(1).map((word) => parseInt(word, 16));
-    return words.flatMap((word) => [word >> 8, word & 255]).join(".");
-  }
-  const [left, right] = address.split("::");
-  const start = left ? left.split(":") : [];
-  const end = right ? right.split(":") : [];
-  const expanded = right === undefined
-    ? start
-    : [...start, ...Array.from({ length: 8 - start.length - end.length }, () => "0"), ...end];
-  return `${expanded.slice(0, 4).map((word) => parseInt(word, 16).toString(16)).join(":")}::/64`;
-}
+export const studioClientPrefix = clientNetworkPrefix;
 
 export function studioLoginBucket(prefix: string, secret: string) {
   return createHmac("sha256", secret).update(`agm-studio-login-rate-v1:${prefix}`).digest("hex");
@@ -55,7 +37,7 @@ export async function consumeStudioLoginAttempt(trustedHeader: string | null): P
   const bucket = studioLoginBucket(prefix, key);
 
   try {
-    const db = sql ??= postgres(dbUrl, { max: 1, prepare: false, idle_timeout: 20, connect_timeout: 5 });
+    const db = sql ??= portfolioPostgres(dbUrl, 1);
     const [row] = await db<{ attempts: number }[]>`
       insert into portfolio_studio_login_limits (bucket, attempts, expires_at)
       values (${bucket}, 1, now() + (${studioLoginWindowMs}::integer * interval '1 millisecond'))
