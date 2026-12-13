@@ -42,19 +42,32 @@ try {
   await page.goForward();await page.waitForURL(url("/review?version=a"));
 
   await page.setViewportSize({width,height:620});
-  await page.evaluate(()=>window.scrollTo({top:330,behavior:"instant"}));
-  const previousPosition=await page.evaluate(()=>window.scrollY);
+  const activeLink = (version) => page.getByRole("link", { name: new RegExp(`^Version ${version}:`) });
+  const waitActive = async (version) => {
+    await page.waitForFunction((version) =>
+      document.querySelector('[aria-label="Portfolio versions"] a[aria-current="page"]')?.getAttribute("href") === `/review?version=${version}`,version);
+  };
+  const waitAt = (top) => page.waitForFunction((top) => Math.abs(window.scrollY - top) <= 2, top);
+  await waitActive("a");
+  await page.evaluate(() => document.fonts.ready);
+  const evidenceTab = activeLink("B");
+  const previousPosition = await evidenceTab.evaluate((link) => {
+    window.scrollTo({ top:330, behavior:"instant" });
+    link.focus({ preventScroll:true });
+    return window.scrollY;
+  });
   assert(previousPosition>120,"start a selection well below the introduction");
-  const evidenceTab=page.getByRole("link",{name:"Version B: Evidence first"});
-  await evidenceTab.focus();
   await page.keyboard.press("Enter");
   await page.waitForURL(url("/review?version=b"));
-  await page.waitForFunction(()=>window.scrollY<=1);
+  await waitActive("b");
+  await waitAt(0);
   assert.equal(await evidenceTab.evaluate(el=>el===document.activeElement),true,"retain focus on scrolled selection");
   await page.goBack();await page.waitForURL(url("/review?version=a"));
-  await page.waitForFunction(previous=>Math.abs(window.scrollY-previous)<10,previousPosition);
+  await waitActive("a");
+  await waitAt(previousPosition);
   await page.goForward();await page.waitForURL(url("/review?version=b"));
-  await page.waitForFunction(()=>window.scrollY<=1);
+  await waitActive("b");
+  await waitAt(0);
   await page.getByRole("link",{name:"Contact Andrew"}).click();await page.waitForURL(url("/contact"));
   await page.getByRole("heading",{level:1,name:"Contact"}).waitFor({state:"visible"});
   assert.deepEqual(errors,[]);

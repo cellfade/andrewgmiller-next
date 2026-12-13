@@ -74,8 +74,10 @@ jobs:
           done
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' 'http://127.0.0.1:3002/review?version=b')" = 404
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3002/review/search)" = 404
-          node scripts/check-review-journeys.mjs http://127.0.0.1:3001
-          node scripts/check-review-search.mjs http://127.0.0.1:3001
+          failed=0
+          node scripts/check-review-journeys.mjs http://127.0.0.1:3001 || failed=1
+          node scripts/check-review-search.mjs http://127.0.0.1:3001 || failed=1
+          exit "$failed"
         env:
           PORTFOLIO_NOINDEX: "1"
           PORTFOLIO_ANALYTICS: "0"

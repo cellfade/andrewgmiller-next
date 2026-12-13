@@ -38,12 +38,21 @@ try {
       link.scrollIntoView({ block: "center", behavior: "instant" });
       // Touch automation or a late layout adjustment can scroll before the
       // actual click. Measure the viewport where the visitor activated it.
-      link.addEventListener("click", () => { link.dataset.activationScroll = String(window.scrollY); }, { capture: true, once: true });
+      link.addEventListener("click", () => {
+        const rect = link.getBoundingClientRect();
+        const visualTop = window.visualViewport?.offsetTop ?? 0;
+        link.dataset.activationAnchor = JSON.stringify({
+          scroll: window.scrollY,
+          top: rect.top - visualTop,
+          bottom: rect.bottom - visualTop,
+          pageHeight: document.documentElement.scrollHeight,
+        });
+      }, { capture: true, once: true });
     });
     await trigger();
-    const activation = await opener.getAttribute("data-activation-scroll");
+    const activation = await opener.getAttribute("data-activation-anchor");
     assert.notEqual(activation, null);
-    const scrollBefore = Number(activation);
+    const before = JSON.parse(activation);
     const dialog = page.getByRole("dialog", { name: title, exact: true });
     const image = dialog.getByRole("img");
     await image.evaluate((element) => element.decode());
@@ -77,8 +86,26 @@ try {
     if (touch) await close.tap();
     else await page.keyboard.press("Escape");
     await dialog.waitFor({ state: "hidden" });
-    await page.waitForFunction((name) => document.activeElement?.getAttribute("aria-label") === name, label);
-    assert.equal(await page.evaluate(() => scrollY), scrollBefore, `Restore the activation scroll offset at ${width}×${height}`);
+    await page.waitForFunction((link) => document.activeElement === link, await opener.elementHandle());
+    const after = await opener.evaluate((link) => {
+      const rect = link.getBoundingClientRect();
+      const visualTop = window.visualViewport?.offsetTop ?? 0;
+      return {
+        scroll: window.scrollY,
+        top: rect.top - visualTop,
+        bottom: rect.bottom - visualTop,
+        pageHeight: document.documentElement.scrollHeight,
+        viewportHeight: window.visualViewport?.height ?? window.innerHeight,
+      };
+    });
+    // CSS-pixel rounding and late layout can shift scroll anchoring by 1px in
+    // landscape. Check both document scroll and the actual visible link.
+    const tolerance = 2;
+    const geometry = `${width}×${height}: ${JSON.stringify(before)} → ${JSON.stringify(after)}`;
+    assert(Math.abs(after.scroll - before.scroll) <= tolerance, `Page scroll moved beyond ${tolerance}px: ${geometry}`);
+    assert(Math.abs(after.top - before.top) <= tolerance && Math.abs(after.bottom - before.bottom) <= tolerance,
+      `The focused opener moved visually beyond ${tolerance}px: ${geometry}`);
+    assert(after.bottom > 0 && after.top < after.viewportHeight, `Focused opener isn't visible: ${geometry}`);
     await trigger();
     assert.equal(await size.getAttribute("aria-pressed"), "false", "Reopen resets zoom");
     // A native close event is queued; a newer open must keep its image and focus.
