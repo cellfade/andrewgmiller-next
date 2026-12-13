@@ -48,3 +48,9 @@ Baseline: `32d862f1df0f3567b07174628f1e1a5a1541cd76`.
 Baseline: `cf65164dfd581ef042533a6dcd60f663700c1580`. The first paragraph on Work, Projects and Resources was the general author bio, including in search and share metadata. A phone recording showed that readers had to scroll past the cover to find out what made the dark interface a deliberate choice. The published case attributes the V2 workout tracker's design to user research and testing and describes the gym setting as a reason for the dark UI. Surface those specifics in a shared intro. Preserve the published title, existing body and imagery; the title's dollar figure is not explained there and does not enter new copy or search descriptions.
 
 Retest the exact three entry URLs at 320 and 1440 CSS pixels. The regression failed on the built baseline, checks the heading, visible intro, search and social metadata, canonical URLs and horizontal fit, and runs in the existing case-journey suite. Use temporary captures for visual review; retain only text findings.
+
+## Pass 6: explain the HireAHelper homepage redesign without overstating outcomes
+
+Baseline: `8bbedf5a2cad303f26d0212e2a38478b72b0a051`. The three detail routes used the general author bio rather than explaining what changed on HireAHelper. The original article describes a clearer value proposition and entry into the booking funnel; use that context as the introduction and the matching search and social descriptions. Keep the published headline, body, imagery and URLs intact. The [claim review](./hireahelper-claim-review.md) distinguishes funnel entry from completed bookings and documents the arithmetic conflict in the inherited wording.
+
+The added case-journey assertion failed against the built baseline. Recheck visible copy, search/share descriptions, unchanged title, canonical and horizontal fit across Work, Projects and Resources at 320 and 1440 CSS pixels. Keep only text findings after inspecting temporary captures.

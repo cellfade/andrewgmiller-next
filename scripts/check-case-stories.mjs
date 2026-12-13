@@ -77,22 +77,34 @@ try {
         assert.equal(await page.locator('main a[href^="mailto:"]').count() > 0, true);
       }
     }
-    const baziSlug = "zero-to-one-with-a-2-5mm-fitness-tech-start-up";
-    for (const section of ["work", "projects", "resources"]) {
-      const path = `/${section}/${baziSlug}`;
-      assert.equal((await page.goto(new URL(path, origin).href)).status(), 200, path);
-      const article = page.locator("main > article");
-      assert.equal(await article.getByRole("heading", { level: 1 }).innerText(),
-        "Zero to One with a $2.5MM Fitness Tech Start-up", path);
-      const intro = (await article.locator("h1 + p").innerText()).trim();
-      for (const fact of [/BaziFIT/i, /workout/i, /research/i, /test/i, /dark interface/i, /gym/i]) {
-        assert.match(intro, fact, `${path}: the intro should explain the actual project`);
+    const summaries = [
+      {
+        slug: "zero-to-one-with-a-2-5mm-fitness-tech-start-up",
+        title: "Zero to One with a $2.5MM Fitness Tech Start-up",
+        evidence: [/BaziFIT/i, /workout/i, /research/i, /test/i, /dark interface/i, /gym/i],
+      },
+      {
+        slug: "2x-conversion-intent-redesigned-hah-homepage",
+        title: "2x Conversion Intent: Redesigned HAH Homepage",
+        evidence: [/HireAHelper/i, /home ?page/i, /moving/i, /book/i, /movers with a truck/i, /movers only/i],
+      },
+    ];
+    for (const { slug, title, evidence } of summaries) {
+      for (const section of ["work", "projects", "resources"]) {
+        const path = `/${section}/${slug}`;
+        assert.equal((await page.goto(new URL(path, origin).href)).status(), 200, path);
+        const article = page.locator("main > article");
+        assert.equal(await article.getByRole("heading", { level: 1 }).innerText(), title, path);
+        const intro = (await article.locator("h1 + p").innerText()).trim();
+        for (const fact of evidence) {
+          assert.match(intro, fact, `${path}: the intro should explain the actual project`);
+        }
+        assert.doesNotMatch(intro, /Andrew Miller is a full-stack|\d|funding|valuation|revenue|completed bookings|conversion/i, path);
+        assert.equal(await page.locator('meta[name="description"]').getAttribute("content"), intro, path);
+        assert.equal(await page.locator('meta[property="og:description"]').getAttribute("content"), intro, path);
+        assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), `https://andrewgmiller.com${path}`);
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path);
       }
-      assert.doesNotMatch(intro, /Andrew Miller is a full-stack|\d|funding|valuation|revenue/i, path);
-      assert.equal(await page.locator('meta[name="description"]').getAttribute("content"), intro, path);
-      assert.equal(await page.locator('meta[property="og:description"]').getAttribute("content"), intro, path);
-      assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), `https://andrewgmiller.com${path}`);
-      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path);
     }
     assert.deepEqual(errors, []);
     await page.close();

@@ -1,3 +1,5 @@
+const hireAHelperIntro = "I redesigned HireAHelper’s homepage to explain the moving service upfront and give visitors two ways to start booking: movers with a truck or movers only.";
+
 const bazifitIntro = "I worked on BaziFIT’s second-generation workout tracker. We used research and testing to refine the experience and chose a dark interface for gym settings.";
 
 export const conductorSlug = "conductor-reducing-enterprise-onboarding-time-by-40";
@@ -688,7 +690,7 @@ export const siteData = {
       "path": "/projects/2x-conversion-intent-redesigned-hah-homepage",
       "title": "2x Conversion Intent: Redesigned HAH Homepage",
       "metaTitle": "2x Conversion Intent: Redesigned HAH Homepage | AGM Product Design",
-      "description": "Andrew Miller is a full-stack product designer & web developer specializing in zero-to-one builds, brand strategy, and AI-native design.",
+      "description": hireAHelperIntro,
       "summary": "200% consumer intent increase delivered thru a redesigned homepage with clear value props and enhanced aesthetics. This homepage refreshed doubled the amount of users beginning there journey and entering our consumer funnel for the purchase events.",
       "client": "Porch, Inc",
       "tag": "Product Design",
@@ -1932,7 +1934,7 @@ export const siteData = {
       "path": "/resources/2x-conversion-intent-redesigned-hah-homepage",
       "title": "2x Conversion Intent: Redesigned HAH Homepage",
       "metaTitle": "2x Conversion Intent: Redesigned HAH Homepage | AGM Product Design",
-      "description": "Andrew Miller is a full-stack product designer & web developer specializing in zero-to-one builds, brand strategy, and AI-native design.",
+      "description": hireAHelperIntro,
       "summary": "200% consumer intent increase delivered thru a redesigned homepage with clear value props and enhanced aesthetics. This homepage refreshed doubled the amount of users beginning there journey and entering our consumer funnel for the purchase events.",
       "client": "Porch, Inc",
       "tag": "Product Design",
