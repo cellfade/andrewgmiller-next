@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { compareInventory, sitemapPaths } from "./check-framer-inventory.mjs";
 
 const target = new URL(process.argv[2] ?? "http://127.0.0.1:3000");
 const required = ["/", "/about", "/contact", "/design-engineering", "/projects", "/resources", "/stack", "/work"];
@@ -10,12 +12,12 @@ const request = (path) =>
 
 const sitemapResponse = await request("/sitemap.xml");
 assert.equal(sitemapResponse.status, 200, "sitemap HTTP status");
-const sitemap = await sitemapResponse.text();
-const paths = [...new Set(
-  Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => new URL(url).pathname),
-)];
+const paths = sitemapPaths(await sitemapResponse.text());
+const baseline = await readFile(new URL("../tests/fixtures/framer-public-sitemap.xml", import.meta.url), "utf8");
+const legacyPaths = sitemapPaths(baseline);
+const { missing: missingLegacyPaths } = compareInventory(legacyPaths, paths);
+assert.equal(missingLegacyPaths.length, 0, `Missing Framer migration paths: ${missingLegacyPaths.join(", ")}`);
 for (const path of required) assert(paths.includes(path), `Sitemap is missing ${path}`);
-assert(paths.some((path) => path.startsWith("/work/")), "Sitemap is missing current Framer detail URLs");
 assert(paths.some((path) => path.startsWith("/projects/")), "Sitemap is missing legacy project details");
 assert(paths.some((path) => path.startsWith("/resources/")), "Sitemap is missing legacy resource details");
 assert(!paths.some((path) => path.startsWith("/studio")), "Private studio must not be in sitemap");
@@ -58,4 +60,4 @@ assert.match(draft.headers.get("x-robots-tag") ?? "", /noindex/i, "Draft preview
 assert.match(draft.headers.get("cache-control") ?? "", /no-store/i, "Draft preview must not be cached");
 await draft.text();
 
-console.log(`Verified ${paths.length} public sitemap routes and the custom HTTP 404.`);
+console.log(`Verified ${paths.length} public sitemap routes, all ${legacyPaths.length} pinned Framer URLs and the custom HTTP 404.`);

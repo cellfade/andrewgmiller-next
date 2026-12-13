@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 import { ThemeControl } from "@/components/theme-control";
 import { portfolioNavigation } from "@/data/navigation";
@@ -19,6 +19,13 @@ export function PortfolioHeader() {
   const menuId = useId();
   const panel = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const menuScroll = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    // The panel stays mounted for motion reversal. A fresh open should still
+    // show the top navigation choices, even after scrolling a short viewport.
+    if (open && menuScroll.current) menuScroll.current.scrollTop = 0;
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -79,7 +86,7 @@ export function PortfolioHeader() {
             className={`port-focus inline-grid size-11 place-items-center rounded-md border border-border bg-card text-foreground ${styles.trigger}`}>
             <span className={styles.mark} aria-hidden="true"><span /><span /><span /></span>
           </button>
-          <nav id={menuId} inert={!open} data-menu-open={open || undefined} aria-label="Portfolio navigation"
+          <nav id={menuId} ref={menuScroll} inert={!open} data-menu-open={open || undefined} aria-label="Portfolio navigation"
             className={`absolute right-6 top-[66px] z-30 w-[min(220px,calc(100vw-48px))] rounded-xl border border-border bg-popover p-2 text-sm font-medium text-popover-foreground shadow-[var(--port-popover-shadow)] md:right-7 ${styles.panel}`}>
             {portfolioNavigation.map(({ label, href }) => (
               <Link key={href} href={href} prefetch={false} aria-current={pathname === href ? "page" : undefined}

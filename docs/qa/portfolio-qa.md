@@ -16,7 +16,7 @@ node --test tests/portfolio-qa.test.mjs
 
 The CLI compares the audit to current Git HEAD. If the staged candidate is at a different reviewed commit, supply its full SHA explicitly via `--commit <candidate-sha>`. Exit codes: **0** passed; **1** quality/evidence failed; **2** input/usage error. The generated template is intentionally failing until measured. Fixtures exercise the evaluator only and are never candidate evidence.
 
-For each viewport, specify browser, OS, viewport, the path and task, expected outcome, measured observations and artifact IDs. Describe what changed, not merely “looked good.” Include evidence for both status and scores: screenshots before/after the action, short keyboard/mobile recordings, accessible-name and focus/contrast measurements, or HTTP/redirect/link test logs. Record a stable candidate URL without credentials. Attach each artifact with a unique lowercase `id`, its `path` relative to the audit, file `sha256` (e.g. via `shasum -a 256 file`), and a `description`. Keep originals for reproducibility. Include all open findings, and retain evidence when closing findings.
+For each viewport, specify browser, OS, viewport, the path and task, expected outcome, measured observations and artifact IDs. Describe what changed, not merely “looked good.” Include evidence for both status and scores. Use redacted text observations, accessible-name and focus/contrast measurements or HTTP/redirect/link test logs. For visual checks, inspect temporary screenshots and recordings, document what they showed, then delete the captures and derived frames. Record a stable candidate URL without credentials. Attach each artifact with a unique lowercase `id`, its `path` relative to the audit, file `sha256` (e.g. via `shasum -a 256 file`), and a `description`. Keep the redacted evidence files for reproducibility; do not retain QA images or recordings. Include all open findings, and retain evidence when closing findings.
 
 Test normal desktop, actual touch/mobile (or explicitly label emulation), keyboard-only, 200% zoom/reflow and reduced motion. Test down to 320 CSS pixels and on a representative modern phone. Do not rely on automated accessibility scans alone; inspect reading order, focus, names and controls with a screen reader for critical navigation and error states. Use WCAG 2.2 AA as a test reference; this rubric is not a declaration of conformance.
 
@@ -70,7 +70,7 @@ Release checks cover the legacy URL inventory and redirect chains, titles/canoni
 
 ## Automated PR checks and inventory comparison
 
-The GitHub `Portfolio automated QA` workflow runs lint, unit checks, a production build and HTTP smoke tests with indexing and analytics disabled. It does not populate this audit or satisfy the manual release gate. It is not branch protection by itself.
+The GitHub `Portfolio automated QA` workflow runs lint, unit checks, a production build and HTTP smoke tests with indexing and analytics disabled. The smoke test compares the candidate to the [pinned public Framer sitemap](../../tests/fixtures/framer-public-sitemap.xml), so removing a case study from both the route and the candidate sitemap cannot silently shrink coverage. Update the pinned inventory only after comparing it with a fresh source capture and reviewing every change. It does not populate this audit or satisfy the manual release gate. It is not branch protection by itself.
 
 Compare a fresh Framer sitemap snapshot with the running candidate, with the capture date recorded separately:
 
@@ -85,7 +85,7 @@ Optional third argument: a reviewed JSON object of exact old-path-to-new-path ma
 
 `npm run qa:experience -- http://127.0.0.1:3000` is repeatable **simulated UAT**. It checks desktop/mobile OS theme and explicit choices, themes across routes, preference persistence, reduced-motion behavior, dropdown Escape/focus return, 404 recovery, the RingCentral case summary and the LED resource’s opt-in original. It samples transfer before scrolling on a cold Chromium context, with a 1 MiB ceiling for initial homepage images. It is not a field Core Web Vitals measurement.
 
-Imagery and art direction is a separately scored desktop and mobile practice. Compare the published framing, source identity, full native evidence ratio, dark/light edge treatment, no-load-before-intent behavior and reserved layout. Representative screenshots plus a source inventory are required; parity alone does not prove that task-relevant pixels are legible.
+Imagery and art direction is a separately scored desktop and mobile practice. Compare the published framing, source identity, full native evidence ratio, dark/light edge treatment, no-load-before-intent behavior and reserved layout. Inspect representative screenshots, record the findings before deleting those captures and retain the source inventory; parity alone does not prove that task-relevant pixels are legible.
 
 ### Hosted failures: gallery assets and reduced-motion menu
 

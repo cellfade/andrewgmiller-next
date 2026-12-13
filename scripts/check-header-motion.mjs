@@ -128,6 +128,33 @@ try {
     assert.equal(await menu(phone).getByRole("link", { name: "Work", exact: true }).getAttribute("aria-current"), "page");
     await phone.close();
   }
+  // At 320px high the panel itself scrolls. Reopening after Escape must
+  // present the first destinations without waiting for another focus change.
+  const compact = await browser.newPage({ viewport: { width: 320, height: 320 }, reducedMotion: "reduce" });
+  await compact.goto(base.href);
+  await toggle(compact).focus();
+  await compact.keyboard.press("Enter");
+  await state(compact, true);
+  const compactMenu = menu(compact);
+  const last = compactMenu.getByRole("link", { name: "Contact", exact: true });
+  for (let index = 0; index < 8 && !await last.evaluate((link) => link === document.activeElement); index++) {
+    await compact.keyboard.press("Tab");
+  }
+  assert.equal(await last.evaluate((link) => link === document.activeElement), true);
+  assert(await compactMenu.evaluate((nav) => nav.scrollTop > 0), "Compact menu actually scrolled to its last item");
+  await compact.keyboard.press("Escape");
+  await state(compact, false);
+  assert.equal(await toggle(compact).evaluate((button) => button === document.activeElement), true);
+  await compact.keyboard.press("Enter");
+  await state(compact, true);
+  const freshMenu = await compactMenu.evaluate((nav) => {
+    const panel = nav.getBoundingClientRect();
+    const first = nav.querySelector("a").getBoundingClientRect();
+    return nav.scrollTop === 0 && first.top >= panel.top && first.bottom <= panel.bottom;
+  });
+  assert(freshMenu, "Reopened compact menu must show Work before another Tab");
+  await compact.close();
+
   for (const [width, height] of [[320, 480], [768, 720], [1440, 900]]) {
     const skipPage = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
     await skipPage.goto(new URL("/contact", base).href);
