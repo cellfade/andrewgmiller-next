@@ -16,4 +16,4 @@ The starting point for this pass was draft PR 5 at `1868aab`. Design critique, b
 - Run `qa:test`, `qa:smoke`, `qa:reflow` and `qa:experience` against the exact built candidate. Reviews and synthetic browser journeys are not participant research or field performance measurements.
 - Use the owner's private prototype and moderator guide to evaluate whether intended readers can find evidence, explain the role and decision, and locate contact. Do not publish the alternate concept or start recruitment without authorization.
 - Verify the [hosted acceptance checklist](../cms/hosted-acceptance.md), real test inbox receipt, redirect history, assistive technology and rollback before cutover.
-- Use rubric 1.1.0 for the actual decision: each journey at each viewport and each design practice must score 8/10 independently. Record unverified items as such. Do not score a hosted or participant workflow based on a fixture.
+- Use rubric 2.0.0 for the actual decision: each journey, every scored lens and each design practice must independently meet 9/10 on desktop and mobile. Record unverified items as such. Do not score a hosted or participant workflow based on a fixture.

@@ -25,20 +25,20 @@ B is the first homepage candidate I would test. Keep C as a Design Engineering d
 1. **Check the build:** Open each direct version on phone and desktop. Test the top-right switcher, keyboard activation, reflow, back/forward navigation, theme contrast and reduced motion. C must remain testable without autoplay. Verify production returns 404 for the review route.
 2. **Run moderated tasks separately:** Use 5–6 consenting portfolio readers, starting with recruiting/design leads plus design engineers. Rotate version order. Ask them, without the concept names: find compelling work, state the role and decision, identify whether a sample is independent and find a contact route. Do not send a real inquiry.
 3. **Score evidence:** For five readers, look for at least four finding project evidence within 45 seconds and correctly stating role and decision. Track first click and false assumptions about shipped work. Report failures and uncertainty, not a statistical conversion claim.
-4. **Gate before adoption:** Score visual/type, both themes, motion and usability independently at 8/10 or above. Make the chosen change in a separate PR only after findings and owner approval. Keep the hosted Studio, test-inbox and Framer cutover gates independent.
+4. **Gate before adoption:** Score the required journeys and their lenses independently at 9/10 or above on desktop and mobile. Make the chosen change in a separate PR only after findings and owner approval. Keep the hosted Studio, test-inbox and Framer cutover gates independent.
 
 ## Scoring before showing a winner
 
 Use [Tommy Geoco’s learning framework](https://www.linkedin.com/posts/tommygeoco_productdesign-uxdesign-activity-6960593832891600896-vuD5) as a review checklist, not a visual prescription: Gestalt grouping, familiar patterns, progressive disclosure and clear signals. Use [NN/g’s anchoring guidance](https://www.nngroup.com/articles/anchoring-principle/) to give visitors a truthful first reference point: the author and a concrete problem. It also applies to the study itself. Randomize starting versions and avoid naming a favorite before testing. Retain labels for accessibility in the review build; in the moderated task, lead with the task rather than the version name.
 
-On **each** viewport, score these lenses separately, with evidence:
+Use concept rubric **2.0.0**. Score **case proof**, **contact discovery** and **version navigation** as separate journeys on desktop and mobile. For C, also score the **interactive sample** journey separately. Every journey on each platform needs its own environment, steps and observed evidence. Score these lenses separately for every journey/platform entry:
 - **Anchoring and grouping:** the first viewport makes the author, the kind of work and the next action clear.
 - **Familiarity and reach:** switching, Contact and return work by keyboard and touch; controls are at least 44 CSS px where practical.
 - **Choice and progressive disclosure:** the primary action is distinct, supporting evidence is separated and technical details are optional.
 - **Feedback and recovery:** version changes are announced, history and error states recover and interactive samples can reset.
 - **Accessibility and type:** both themes, reflow, focus and reduced motion work without losing evidence.
 
-Require **at least 8/10 on each lens for the selected concept, on phone and desktop**, plus no blocker and a documented participant result. Simulated UAT may identify blockers but cannot sign off the participant requirement. The existing site-wide release gate still applies before adopting any concept.
+Require **at least 9/10 on every lens for the selected concept, per journey, on phone and desktop**, plus no blocker and a documented participant result. Measured scores may use two decimal places: 8.99 fails and 9.00 meets the floor. Do not round, average away lower scores or reuse an older rubric. Simulated UAT may identify blockers but cannot sign off the participant requirement. The existing site-wide release gate still applies before adopting any concept.
 
 ### Animation decisions
 
@@ -46,4 +46,9 @@ Apply Emil’s pinned `review-animations`, `animate`, `animation-performance` an
 
 Run the browser tasks against a preview-mode local build with `PORTFOLIO_CHROMIUM_PATH` optional:
 `node scripts/check-review-journeys.mjs http://127.0.0.1:3001`.
-After completing a private evidence record, run `node scripts/check-concept-score.mjs <audit.json> <candidate-sha>`.
+Generate a private evidence record for the selected concept (example B). It will fail until completed with real evidence:
+```sh
+node scripts/check-concept-score.mjs --template b > /tmp/concept-b-audit.json
+node scripts/check-concept-score.mjs /tmp/concept-b-audit.json <candidate-sha>
+```
+Keep the report and redacted, SHA-256-identified artifacts in an access-controlled directory outside the repository.

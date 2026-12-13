@@ -3,8 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { AnimatedResourceLink, CaseEvidence } from "@/components/case-evidence";
-import { CaseStudyMedia } from "@/components/case-study-media";
-import { inspectableCaseVisual } from "@/components/case-study-media-selection";
+import { FramerCaseImagery } from "@/components/framer-case-imagery";
 import { PortfolioFooter } from "@/components/portfolio-footer";
 import { PortfolioHeader } from "@/components/portfolio-header";
 import { siteData, type WorkEntry } from "@/data/site-data";
@@ -188,7 +187,7 @@ export function DetailPage({ entry, type }: { entry: WorkEntry; type: "projects"
         </div>
 
         <CaseEvidence slug={entry.slug} />
-        <div className="relative mt-9 aspect-[1.78] overflow-hidden rounded-[12px] bg-muted">
+        <div className="relative mt-9 aspect-[2] overflow-hidden rounded-[12px] bg-muted">
           <Image
             src={entry.image}
             alt={entry.title}
@@ -208,28 +207,7 @@ export function DetailPage({ entry, type }: { entry: WorkEntry; type: "projects"
           </div>
         </section>
 
-        {entry.gallery.length > 1 && (
-          <section className="mt-12 grid gap-5 md:grid-cols-2" aria-label="Additional visuals">
-            {entry.gallery.slice(1, 9).map((image, index) => {
-              const visual = type === "projects" ? inspectableCaseVisual(entry.slug, image) : undefined;
-              if (visual) return <CaseStudyMedia key={`${image}-${index}`} src={image} visual={visual}
-                sizes="(min-width: 768px) 448px, calc(100vw - 48px)" />;
-              return <div
-                key={`${image}-${index}`}
-                className="relative aspect-[1.45] overflow-hidden rounded-[12px] bg-muted"
-              >
-                <Image
-                  src={image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 448px, calc(100vw - 48px)"
-                  className="object-cover"
-                  unoptimized={image.endsWith(".gif")}
-                />
-              </div>;
-            })}
-          </section>
-        )}
+        <FramerCaseImagery slug={entry.slug} banner={entry.image} legacyImages={entry.gallery} />
       </article>
 
       <section className="mt-16">
@@ -259,7 +237,7 @@ function WorkCard({ item, href }: { item: WorkEntry; href: string }) {
   return (
     <article className="group min-w-0">
       <Link href={href} className="port-focus block rounded-[10px]">
-        <div className="relative aspect-[1.79] overflow-hidden rounded-[10px] bg-muted">
+        <div className="relative aspect-[1.8] overflow-hidden rounded-[10px] bg-muted">
           <Image
             src={item.image}
             alt=""

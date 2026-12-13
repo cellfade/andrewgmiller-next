@@ -1,6 +1,6 @@
 # Portfolio migration QA gate
 
-**Rubric 1.1.0.** Every critical journey must score **at least 8/10 independently on desktop and mobile**, with passing hard checks and reviewable evidence from the exact candidate commit. Each design practice must also score at least 8/10 independently. A high score in one journey never offsets a weaker one. Missing, inconclusive or unrun checks fail. This gate records a human review; passing does not authorize a Framer cutover, a domain change or the publication of evidence.
+**Rubric 2.0.0.** Every critical journey must score **at least 9/10 independently on desktop and mobile**, with passing hard checks and reviewable evidence from the exact candidate commit. Every scored lens and each design practice must also score at least 9/10 on each platform. A high score cannot offset a weaker journey, platform or lens. Recreate audits from the current template; older reports remain intact but cannot authorize a new decision. Missing, inconclusive or unrun checks fail. This gate records a human review; passing does not authorize a Framer cutover, a domain change or the publication of evidence.
 
 ## Run it
 
@@ -22,7 +22,7 @@ Test normal desktop, actual touch/mobile (or explicitly label emulation), keyboa
 
 ## Scoring
 
-Record integers from 0 to 10 per lens. **0–3**: task is blocked, misleading or unusable. **4–6**: substantial friction or failure for some users. **7**: usable but one recurring or material issue remains. **8**: works end to end with only minor friction. **9**: consistently clear with substantiated polish. **10**: exceptional, proven under realistic edge cases. No score for an unseen state.
+Record measured scores from 0 to 10 with at most two decimal places per lens. **8.99 fails; 9.00 meets the score floor.** Values with more precision are invalid, not rounded. Weighted journey results summarize the lens results without replacing their individual floors. **0–3**: task is blocked, misleading or unusable. **4–6**: substantial friction or failure for some users. **7**: usable but one recurring or material issue remains. **8**: works end to end with only minor friction. **9**: consistently clear with substantiated polish. **10**: exceptional, proven under realistic edge cases. No score for an unseen state.
 
 | Lens | Weight | What to test |
 | --- | ---: | --- |
@@ -45,7 +45,7 @@ A broken critical flow, unauthorized access/write, lost submitted or published c
 | Interaction and motion | Show ordinary and reduced-motion behavior. Grade affordance, responsiveness and reset/recovery. Check keyboard, touch and focus return rather than treating animation as a requirement. |
 | Prototype and acceptance | Show the hypothesis and test tasks separately from agent UAT and participant evidence. Report what changed because of a finding. |
 
-Add both theme checks, reduced-motion and typography/reflow evidence to every viewport entry. Do not average a 7 in dark mode with a 9 in light. Grade the observed experience, not whether a design skill was loaded. Use the [Nielsen heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) for consistency, status, control and recovery. Use [WCAG 2.2](https://www.w3.org/TR/WCAG22/) for the applicable accessibility checks. This is not a conformance claim.
+Add both theme checks, reduced-motion and typography/reflow evidence to every viewport entry. Record evidence and scores per platform under each design practice. Do not average an 8.99 in dark mode or on mobile with a stronger score in light mode or desktop. Grade the observed experience, not whether a design skill was loaded. Use the [Nielsen heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) for consistency, status, control and recovery. Use [WCAG 2.2](https://www.w3.org/TR/WCAG22/) for the applicable accessibility checks. This is not a conformance claim.
 
 The participant-study section requires at least three consenting people, ideally five portfolio readers representative of intended hiring/client audiences, plus the recorded acceptance criteria and aggregated outcomes. For a five-person pass, predeclare at least four finding the featured evidence and correctly describing role/decision without prompting, and four finding a contact route. Keep the private baseline comparison and evidence outside the repo. No mock submissions to a real inbox and no personal identifiers in the research record. Simulated personas, automated browser QA and independent agent walkthroughs never count as participants.
 
@@ -84,3 +84,5 @@ Optional third argument: a reviewed JSON object of exact old-path-to-new-path ma
 `npm run qa:reflow -- http://127.0.0.1:3000` checks eight representative routes at 320, 390, 768 and 1440 CSS pixels in Chromium. Run `npx playwright install chromium` once, or set `PORTFOLIO_CHROMIUM_PATH` to a compatible installed Chromium for local testing. This caught a resource article forcing a horizontal scrollbar at phone and tablet widths. A no-overflow check does not replace reading-order, contrast or keyboard review.
 
 `npm run qa:experience -- http://127.0.0.1:3000` is repeatable **simulated UAT**. It checks desktop/mobile OS theme and explicit choices, themes across routes, preference persistence, reduced-motion behavior, dropdown Escape/focus return, 404 recovery, the RingCentral case summary and the LED resource’s opt-in original. It samples transfer before scrolling on a cold Chromium context, with a 1 MiB ceiling for initial homepage images. It is not a field Core Web Vitals measurement.
+
+Imagery and art direction is a separately scored desktop and mobile practice. Compare the published framing, source identity, full native evidence ratio, dark/light edge treatment, no-load-before-intent behavior and reserved layout. Representative screenshots plus a source inventory are required; parity alone does not prove that task-relevant pixels are legible.

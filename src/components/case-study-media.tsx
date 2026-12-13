@@ -36,7 +36,7 @@ export function CaseStudyMedia({ src, visual, sizes }: { src: string; visual: Ca
 
   return (
     <figure className={styles.visual}>
-      <div className={styles.thumbnail}>
+      <div className={styles.thumbnail} style={{ aspectRatio: `${visual.width} / ${visual.height}` }}>
         <Image src={src} alt={visual.alt} fill sizes={sizes} className={styles.poster} />
       </div>
       <figcaption className={styles.caption}>

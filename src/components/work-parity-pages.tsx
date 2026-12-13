@@ -3,8 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { CaseEvidence } from "@/components/case-evidence";
-import { CaseStudyMedia } from "@/components/case-study-media";
-import { inspectableCaseVisual } from "@/components/case-study-media-selection";
+import { FramerCaseImagery } from "@/components/framer-case-imagery";
 import { SiteFrame } from "@/components/site-pages";
 import { designEngineeringEntries, workEntries, type WorkStory } from "@/data/work-parity";
 
@@ -14,7 +13,7 @@ const linkAffordance = "focus-visible:outline-2 focus-visible:outline-offset-4 f
 function WorkCard({ entry, heading: Heading = "h2" }: { entry: WorkStory; heading?: "h2" | "h3" }) {
   return (
     <Link href={entry.path} className={`group block min-w-0 rounded-[12px] ${linkAffordance}`}>
-      <div className="relative aspect-[1.65] overflow-hidden rounded-[12px] border border-border bg-[var(--port-media)]">
+      <div className="relative aspect-[1.8] overflow-hidden rounded-[12px] border border-border bg-[var(--port-media)]">
         <Image
           src={entry.image}
           alt=""
@@ -22,6 +21,7 @@ function WorkCard({ entry, heading: Heading = "h2" }: { entry: WorkStory; headin
           unoptimized={entry.image.endsWith(".gif")}
           sizes="(min-width: 972px) 448px, (min-width: 768px) 46vw, calc(100vw - 48px)"
           className="object-cover port-card-image"
+          style={entry.slug === "aperture-shader-studio" ? { objectPosition: "19.4% 2.8%" } : undefined}
         />
       </div>
       <div className="mt-3 flex items-start justify-between gap-4">
@@ -87,7 +87,7 @@ export function WorkArticle({ entry }: { entry: WorkStory }) {
           {entry.date && <p className="mt-3 text-sm text-muted-foreground">{entry.date}</p>}
         </div>
         <CaseEvidence slug={entry.slug} />
-        <div className="relative mt-8 aspect-[1.62] overflow-hidden rounded-[12px] border border-border bg-[var(--port-media)]">
+        <div className="relative mt-8 h-60 overflow-hidden rounded-[12px] bg-[var(--port-media)] min-[810px]:h-[360px] min-[1200px]:h-[480px]">
           <Image
             src={entry.image}
             alt={entry.title}
@@ -95,9 +95,17 @@ export function WorkArticle({ entry }: { entry: WorkStory }) {
             priority
             unoptimized={entry.image.endsWith(".gif")}
             sizes="(min-width: 972px) 916px, calc(100vw - 48px)"
-            className="object-contain"
+            className="object-cover"
+            style={entry.slug === "aperture-shader-studio" ? { objectPosition: "19.4% 2.8%" } : undefined}
           />
         </div>
+        {entry.slug === "aperture-shader-studio" && (
+          <a href={entry.image} target="_blank" rel="noopener"
+            className={`mt-1 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium underline underline-offset-4 ${linkAffordance}`}>
+            View full Aperture artwork <ArrowUpRight aria-hidden="true" className="size-4" />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        )}
         <section className="mt-8 max-w-[68ch]" aria-labelledby="project-details">
           <h2 id="project-details" className="port-section-title">Project details</h2>
           <div className="mt-4 space-y-4 wrap-anywhere text-base leading-7 text-foreground">
@@ -117,25 +125,7 @@ export function WorkArticle({ entry }: { entry: WorkStory }) {
             ))}
           </div>
         )}
-        {entry.gallery.length > 1 && (
-          <div className={`mt-10 ${gridClass}`}>
-            {entry.gallery.filter((image) => image !== entry.image).map((image, index) => {
-              const visual = inspectableCaseVisual(entry.slug, image);
-              if (visual) return <CaseStudyMedia key={`${image}-${index}`} src={image} visual={visual}
-                sizes="(min-width: 972px) 448px, (min-width: 768px) 46vw, calc(100vw - 48px)" />;
-              return <div key={`${image}-${index}`} className="relative aspect-[1.45] overflow-hidden rounded-[12px] bg-[var(--port-media)]">
-                <Image
-                  src={image}
-                  alt=""
-                  fill
-                  unoptimized={image.endsWith(".gif")}
-                  sizes="(min-width: 972px) 448px, (min-width: 768px) 46vw, calc(100vw - 48px)"
-                  className="object-contain"
-                />
-              </div>;
-            })}
-          </div>
-        )}
+        <FramerCaseImagery slug={entry.slug} banner={entry.image} legacyImages={entry.gallery} />
       </article>
       <section className="mt-16" aria-labelledby="related-work">
         <h2 id="related-work" className="mb-5 port-section-title">Discover more</h2>

@@ -40,11 +40,26 @@ try {
   }
   await page.goBack();await page.waitForURL(url("/review?version=c#lab-heading"));
   await page.goForward();await page.waitForURL(url("/review?version=a"));
+
+  await page.setViewportSize({width,height:620});
+  await page.evaluate(()=>window.scrollTo({top:330,behavior:"instant"}));
+  const previousPosition=await page.evaluate(()=>window.scrollY);
+  assert(previousPosition>120,"start a selection well below the introduction");
+  const evidenceTab=page.getByRole("link",{name:"Version B: Evidence first"});
+  await evidenceTab.focus();
+  await page.keyboard.press("Enter");
+  await page.waitForURL(url("/review?version=b"));
+  await page.waitForFunction(()=>window.scrollY<=1);
+  assert.equal(await evidenceTab.evaluate(el=>el===document.activeElement),true,"retain focus on scrolled selection");
+  await page.goBack();await page.waitForURL(url("/review?version=a"));
+  await page.waitForFunction(previous=>Math.abs(window.scrollY-previous)<10,previousPosition);
+  await page.goForward();await page.waitForURL(url("/review?version=b"));
+  await page.waitForFunction(()=>window.scrollY<=1);
   await page.getByRole("link",{name:"Contact Andrew"}).click();await page.waitForURL(url("/contact"));
   await page.getByRole("heading",{level:1,name:"Contact"}).waitFor({state:"visible"});
   assert.deepEqual(errors,[]);
   await context.close();
-  console.log(`PASS ${width}px ${scheme}: switch, history, case, lab and contact (simulated UAT)`);
+  console.log(`PASS ${width}px ${scheme}: deep switch, scroll history, case, lab and contact (simulated UAT)`);
  }
  for(const mode of ["no-preference","reduce"]){
   const page=await browser.newPage({viewport:{width:1440,height:900}, reducedMotion:mode});

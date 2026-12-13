@@ -7,7 +7,7 @@ export const latestStories = [
     "description": "A browser-based shader studio for real-time photo effects, live tuning, drag-to-compare, and full-resolution client-side export.",
     "client": "Design Engineering",
     "date": "Jun 19, 2026",
-    "image": "/source-assets/work-parity/aperture-shader-studio.webp",
+    "image": "/source-assets/JLdwqPzZ1YD2B2Vr7C48qJNxY.jpg",
     "paragraphs": [
       "Aperture Shader Studio is a browser-based darkroom for real-time image effects. I designed and engineered a focused creative tool where a user can drop in a photo, tune shaders live, compare before and after states, and export at full resolution without the image leaving the browser. The design-engineering move was turning WebGL effects into a usable product surface: fast feedback, controlled parameters, clear preview states, and a workflow that feels like a tool instead of a tech demo."
     ],

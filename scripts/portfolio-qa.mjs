@@ -5,8 +5,16 @@ import { readFileSync, realpathSync, statSync } from "node:fs";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-export const RUBRIC_VERSION = "1.1.0";
-export const PASS_SCORE = 8;
+export const RUBRIC_VERSION = "2.0.0";
+export const PASS_SCORE = 9;
+export const PASS_SCORE_HUNDREDTHS = PASS_SCORE * 100;
+
+// Validate before converting: 8.99 never rounds up to 9, and 8.999 is invalid.
+export function scoreHundredths(score) {
+  if (typeof score !== "number" || !Number.isFinite(score) || score < 0 || score > 10) return null;
+  const hundredths = Math.round(score * 100);
+  return hundredths / 100 === score ? hundredths : null;
+}
 
 export const CRITERIA = Object.freeze({
   conventions: 15, // Jakob: familiar vocabulary, patterns and wayfinding
@@ -31,6 +39,7 @@ export const DESIGN_PRACTICES = Object.freeze([
   "light-theme",
   "dark-theme",
   "interaction-and-motion",
+  "imagery-and-art-direction",
   "prototype-and-acceptance",
 ]);
 export const SHARED_JOURNEY_CHECKS = Object.freeze(["light-theme", "dark-theme", "reduced-motion", "typography-and-reflow"]);
@@ -45,7 +54,7 @@ export const RELEASE_CHECKS = [
   "performance-review",
 ];
 
-const VIEWPORTS = ["desktop", "mobile"];
+export const VIEWPORTS = Object.freeze(["desktop", "mobile"]);
 const own = (object, key) => Object.hasOwn(object, key);
 const isRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 const list = (value) => Array.isArray(value) ? value : [];
@@ -157,10 +166,14 @@ export function evaluateAudit(audit, { expectedCommit, verifyArtifact } = {}) {
       for (const [criterion, weight] of Object.entries(CRITERIA)) {
         const observation = own(criteria, criterion) ? criteria[criterion] : undefined;
         verifyObservation(observation, `${label}/${criterion}`);
-        if (!Number.isInteger(observation?.score) || observation.score < 0 || observation.score > 10) {
-          error(`${label}/${criterion}: score must be a measured integer from 0 to 10`);
+        const value = scoreHundredths(observation?.score);
+        if (value === null) {
+          error(`${label}/${criterion}: score must be a measured number from 0 to 10 with at most two decimal places`);
           complete = false;
-        } else weighted += observation.score * weight;
+        } else {
+          if (value < PASS_SCORE_HUNDREDTHS) error(`${label}/${criterion}: ${(value / 100).toFixed(2)}/10 is below ${PASS_SCORE}`);
+          weighted += value * weight;
+        }
       }
 
       const checks = isRecord(result.checks) ? result.checks : {};
@@ -170,8 +183,8 @@ export function evaluateAudit(audit, { expectedCommit, verifyArtifact } = {}) {
         if (observation?.status !== "pass") error(`${label}/${check}: hard check must pass`);
       }
       if (complete) {
-        if (weighted < PASS_SCORE * 100) error(`${label}: ${(weighted / 100).toFixed(2)}/10 is below ${PASS_SCORE}`);
-        scores.push({ journey: id, viewport, score: weighted / 100 });
+        if (weighted < PASS_SCORE_HUNDREDTHS * 100) error(`${label}: ${(weighted / 10000).toFixed(4)}/10 is below ${PASS_SCORE}`);
+        scores.push({ journey: id, viewport, score: weighted / 10000 });
       }
     }
   }
@@ -179,14 +192,18 @@ export function evaluateAudit(audit, { expectedCommit, verifyArtifact } = {}) {
   const designPractices = isRecord(audit.designPractices) ? audit.designPractices : {};
   const designScores = [];
   for (const practice of DESIGN_PRACTICES) {
-    const observation = own(designPractices, practice) ? designPractices[practice] : undefined;
-    const label = `design/${practice}`;
-    verifyObservation(observation, label);
-    if (!Number.isInteger(observation?.score) || observation.score < 0 || observation.score > 10) {
-      error(`${label}: score must be a measured integer from 0 to 10`);
-    } else {
-      if (observation.score < PASS_SCORE) error(`${label}: ${observation.score}/10 is below ${PASS_SCORE}`);
-      designScores.push({ practice, score: observation.score });
+    const platformObservations = own(designPractices, practice) && isRecord(designPractices[practice]) ? designPractices[practice] : {};
+    for (const viewport of VIEWPORTS) {
+      const observation = own(platformObservations, viewport) ? platformObservations[viewport] : undefined;
+      const label = `design/${practice}/${viewport}`;
+      verifyObservation(observation, label);
+      const value = scoreHundredths(observation?.score);
+      if (value === null) {
+        error(`${label}: score must be a measured number from 0 to 10 with at most two decimal places`);
+      } else {
+        if (value < PASS_SCORE_HUNDREDTHS) error(`${label}: ${(value / 100).toFixed(2)}/10 is below ${PASS_SCORE}`);
+        designScores.push({ practice, viewport, score: value / 100 });
+      }
     }
   }
 
@@ -239,7 +256,7 @@ export function auditTemplate() {
       });
       return { id, desktop: emptyViewport(), mobile: emptyViewport() };
     }),
-    designPractices: Object.fromEntries(DESIGN_PRACTICES.map((key) => [key, { score: null, observed: "", evidence: [] }])),
+    designPractices: Object.fromEntries(DESIGN_PRACTICES.map((key) => [key, Object.fromEntries(VIEWPORTS.map((viewport) => [viewport, { score: null, observed: "", evidence: [] }]))])),
     participantStudy: { mode: "not-run", participantCount: 0, consentConfirmed: false, criticalTasksPassed: false, observed: "", evidence: [] },
     releaseChecks: Object.fromEntries(RELEASE_CHECKS.map((key) => [key, { status: "not-run", observed: "", evidence: [] }])),
     findings: [],
@@ -264,8 +281,8 @@ function main(args) {
       expectedCommit,
       verifyArtifact: (artifact) => checkEvidenceFile(dirname(resolve(auditPath)), artifact),
     });
-    for (const { journey, viewport, score } of result.scores) console.log(`${journey}/${viewport}: ${score.toFixed(2)}/10`);
-    for (const { practice, score } of result.designScores ?? []) console.log(`design/${practice}: ${score}/10`);
+    for (const { journey, viewport, score } of result.scores) console.log(`${journey}/${viewport}: ${score.toFixed(4)}/10`);
+    for (const { practice, viewport, score } of result.designScores ?? []) console.log(`design/${practice}/${viewport}: ${score.toFixed(2)}/10`);
     for (const error of result.errors) console.error(`FAIL ${error}`);
     console.log(result.passed ? "PASS: portfolio QA evidence gate" : "FAIL: portfolio QA evidence gate");
     return result.passed ? 0 : 1;

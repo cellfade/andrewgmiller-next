@@ -23,4 +23,4 @@ Two dark-scheme captures of the public Framer homepage (Chromium, 1280×800 and 
 
 Verify first paint with/without scripting, all three words, contact and project routes, mid-delete pause and resume, offscreen/hidden suspension, keyboard focus/recovery, desktop pointer reversal, touch and both schemes. Verify no moving or clipped headings at 320 px. Test preference changes during playback.
 
-Track parity, hierarchy/readability, interruption/recovery, accessibility and performance separately. Do not pass below 8/10 on any assessed dimension or with a critical regression. Automated Chromium checks and internal task walkthroughs do not replace moderated sessions with real portfolio readers; do not mark the existing concept adoption or production cutover gates passed.
+Track parity, hierarchy/readability, interruption/recovery, accessibility and performance separately. Do not pass below 9/10 on any assessed dimension or with a critical regression. Automated Chromium checks and internal task walkthroughs do not replace moderated sessions with real portfolio readers; do not mark the existing concept adoption or production cutover gates passed.

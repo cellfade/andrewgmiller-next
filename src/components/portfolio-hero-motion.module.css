@@ -65,10 +65,19 @@
 
 /* Source directions are left/top/right. Shorter offsets and entry windows
    keep the existing imagery visible sooner without moving content or links. */
+/* Framer's artboards were 312×309 (phone) and 327×324 (wide).
+   Percentage anchors scale all three image windows together at 320px. */
+.collageFrame { max-inline-size: 312px; aspect-ratio: 312 / 309; }
 .collageCard { --entry-x: 0px; --entry-y: 0px; }
-.collageLeft { --entry-x: -36px; --entry-delay: 55ms; }
-.collageTop { --entry-y: -34px; --entry-delay: 105ms; }
-.collageRight { --entry-x: 36px; --entry-delay: 155ms; }
+.collageLeft { --entry-x: -36px; --entry-delay: 55ms; inset-inline-start: 5.77%; inset-block-end: 0; inline-size: 34.3%; aspect-ratio: 107 / 196; }
+.collageTop { --entry-y: -34px; --entry-delay: 105ms; inset-inline-start: 27.89%; inset-block-start: 4.53%; inline-size: 44.23%; aspect-ratio: 138 / 112; }
+.collageRight { --entry-x: 36px; --entry-delay: 155ms; inset-inline-start: 39.74%; inset-block-end: 20.06%; inline-size: 50.32%; aspect-ratio: 20 / 13; }
+@media (min-width: 810px) {
+  .collageFrame { max-inline-size: 327px; aspect-ratio: 327 / 324; }
+  .collageLeft { inset-inline-start: 9.17%; inline-size: 38.23%; aspect-ratio: 125 / 229; }
+  .collageTop { inset-inline-start: 22.17%; inset-block-start: 7.4%; inline-size: 55.66%; aspect-ratio: 182 / 153; }
+  .collageRight { inset-inline-start: 47%; inset-block-end: 19.44%; inline-size: 53%; }
+}
 .previewLink { position: relative; display: block; inline-size: 100%; block-size: 100%; overflow: hidden; border-radius: inherit; }
 @keyframes collage-arrive {
   from { opacity: .24; transform: translate3d(var(--entry-x), var(--entry-y), 0); }

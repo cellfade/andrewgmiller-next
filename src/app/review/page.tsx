@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Layers3, Mail, MoveHorizontal } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Layers3, Mail, MoveHorizontal, Search } from "lucide-react";
 
 import { ThemeControl } from "@/components/theme-control";
 import { findWorkEntry } from "@/data/work-parity";
+import { reviewAllowed } from "./access";
 import { LabDemo } from "./lab-demo";
+import { ReviewVersionSwitcher } from "./version-switcher";
 import styles from "./review.module.css";
 
 export const dynamic = "force-dynamic";
@@ -22,13 +24,6 @@ const versions = [
 ] as const;
 type Variant = (typeof versions)[number];
 
-function allowed() {
-  // Preview access is controlled by Vercel Deployment Protection. Never
-  // override the Vercel production boundary with the local testing flag.
-  if (process.env.VERCEL_ENV) return process.env.VERCEL_ENV === "preview";
-  return process.env.NODE_ENV === "development" && process.env.VERCEL !== "1" && process.env.PORTFOLIO_REVIEW === "1";
-}
-
 function story(slug: string) {
   const work = findWorkEntry(slug);
   if (!work) throw new Error(`Review story no longer published: ${slug}`);
@@ -36,7 +31,7 @@ function story(slug: string) {
 }
 
 export default async function ReviewPage({ searchParams }: { searchParams: Promise<{ version?: string | string[] }> }) {
-  if (!allowed()) notFound();
+  if (!reviewAllowed()) notFound();
   const { version } = await searchParams;
   const active = versions.find(({ id }) => id === version) ?? versions[0];
   return (
@@ -49,14 +44,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
             <div><strong>Andrew Miller</strong><span>Portfolio review</span></div>
           </div>
           <div className={styles.switcher}>
-            <nav aria-label="Portfolio versions" className={styles.nav}>
-              {versions.map(({ id, badge, title }) => (
-                <Link key={id} href={`/review?version=${id}`} aria-label={`Version ${badge}: ${title}`}
-                  aria-current={id === active.id ? "page" : undefined} prefetch={false} scroll={false}>
-                  <span className={styles.navBadge}>{badge}</span><span className={styles.navName}>{title}</span><span className={styles.navShort} aria-hidden="true">{id === "a" ? "Intro" : id === "b" ? "Proof" : "Lab"}</span>
-                </Link>
-              ))}
-            </nav>
+            <ReviewVersionSwitcher activeId={active.id} versions={versions} />
             <ThemeControl />
           </div>
         </div>
@@ -78,7 +66,10 @@ function ReviewCaption({ active }: { active: Variant }) {
     <div className={styles.reviewNote}>
       <p aria-live="polite" aria-atomic="true"><strong>Version {active.badge}</strong> <span>{active.title}</span></p>
       <p>{active.description}</p>
-      <Link href="/contact" className={styles.reviewContact}><Mail size={16} aria-hidden="true" /> Contact Andrew</Link>
+      <div className={styles.reviewLinks}>
+        <Link href={`/review/search?version=${active.id}`} className={styles.reviewContact} prefetch={false}><Search size={16} aria-hidden="true" /> Search portfolio</Link>
+        <Link href="/contact" className={styles.reviewContact}><Mail size={16} aria-hidden="true" /> Contact Andrew</Link>
+      </div>
     </div>
   );
 }

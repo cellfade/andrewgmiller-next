@@ -207,7 +207,7 @@ function Hero() {
           </Link>
         </div>
       </div>
-      <div className="order-2 mx-auto h-[315px] w-full max-w-[390px] md:h-[390px] md:max-w-[420px]">
+      <div className={`order-2 mx-auto w-full ${heroMotion.collageFrame}`}>
         <HeroCollage />
       </div>
     </section>
@@ -234,44 +234,44 @@ function HeroCollage() {
         src={asset("oFNWEi4T5pBWijpUx3fH0Vy2b2c.png")}
         alt=""
         fill
-        sizes="(min-width: 768px) 420px, (min-width: 440px) 390px, calc(100vw - 48px)"
+        sizes="(min-width: 810px) 327px, (min-width: 360px) 312px, calc(100vw - 48px)"
         className="object-contain opacity-80"
       />
       <div
-        className={`absolute right-[14%] top-[7%] h-[120px] w-[170px] rounded-[10px] shadow-[0_18px_50px_rgba(30,30,40,0.12)] md:h-[138px] md:w-[195px] ${heroMotion.collageCard} ${heroMotion.collageTop}`}
+        className={`absolute rounded-[10px] shadow-[0_18px_50px_rgba(30,30,40,0.12)] ${heroMotion.collageCard} ${heroMotion.collageTop}`}
       >
         <Link href="/projects/project-76-zero-to-one-with-defi-and-tangible-goods-creation" prefetch={false} aria-label="View Project 76" className={`port-focus ${heroMotion.previewLink}`}>
           <Image
             src={asset("lfyU6DrbEygAreMvCUcLFWl48.png")}
             alt="Project 76 interface"
             fill
-            sizes="220px"
-            className="object-cover"
+            sizes="182px"
+            className="object-cover object-top"
           />
         </Link>
       </div>
       <div
-        className={`absolute bottom-[26%] left-[14%] h-[170px] w-[98px] rounded-[18px] shadow-[0_18px_40px_rgba(10,9,9,0.14)] md:h-[190px] md:w-[112px] ${heroMotion.collageCard} ${heroMotion.collageLeft}`}
+        className={`absolute rounded-[18px] shadow-[0_18px_40px_rgba(10,9,9,0.14)] ${heroMotion.collageCard} ${heroMotion.collageLeft}`}
       >
         <Link href="/projects/ecobee-reimagined-with-simplicity" prefetch={false} aria-label="View EcoBee" className={`port-focus ${heroMotion.previewLink}`}>
           <Image
             src={asset("z6keYG71dAJD3NxiSPna5YsbnQ.png")}
             alt="EcoBee mobile interface"
             fill
-            sizes="120px"
+            sizes="(min-width: 810px) 440px, (min-width: 360px) 377px, 330px"
             className="object-cover object-center"
           />
         </Link>
       </div>
       <div
-        className={`absolute bottom-[17%] right-[5%] h-[116px] w-[min(202px,60%)] rounded-[10px] bg-card shadow-[0_18px_50px_rgba(30,30,40,0.12)] md:h-[132px] md:w-[230px] ${heroMotion.collageCard} ${heroMotion.collageRight}`}
+        className={`absolute rounded-[10px] bg-card shadow-[0_18px_50px_rgba(30,30,40,0.12)] ${heroMotion.collageCard} ${heroMotion.collageRight}`}
       >
         <Link href="/projects/creating-an-ai-chabot-ehr-platform" prefetch={false} aria-label="View CareGiver360" className={`port-focus ${heroMotion.previewLink}`}>
           <Image
             src={asset("MArfhJHtfdcq6JSSeNAOMy6IaQ.png")}
             alt="CareGiver360 interface"
             fill
-            sizes="250px"
+            sizes="189px"
             className="object-cover"
           />
         </Link>
@@ -351,7 +351,7 @@ function PortfolioCard({
         }
         className="port-focus block rounded-[10px]"
       >
-        <div className="relative aspect-[1.79] overflow-hidden rounded-[10px] bg-muted">
+        <div className="relative aspect-[1.8] overflow-hidden rounded-[10px] bg-muted">
           <Image
             src={asset(item.image)}
             alt=""

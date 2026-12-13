@@ -1,7 +1,6 @@
 .visual { min-inline-size: 0; }
 .thumbnail {
   position: relative;
-  aspect-ratio: 1.45;
   overflow: hidden;
   border-radius: 12px;
   background: var(--port-media);

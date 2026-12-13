@@ -19,7 +19,14 @@ export type WorkStory = {
 
 const legacyStories = new Map<string, WorkStory>(siteData.projects.map((entry) => [
   entry.slug,
-  { ...entry, path: `/work/${entry.slug}`, links: [] },
+  {
+    ...entry,
+    path: `/work/${entry.slug}`,
+    image: entry.slug === "design-handoff-checklist-next-js-app"
+      ? "/source-assets/yII9MP8RObWzhdRSVzbQpSZdjOw.png"
+      : entry.image,
+    links: [],
+  },
 ]));
 
 const newStories = new Map<string, WorkStory>(latestStories.map((story) => [
