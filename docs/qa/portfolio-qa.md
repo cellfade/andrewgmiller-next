@@ -53,3 +53,16 @@ Release checks cover the legacy URL inventory and redirect chains, titles/canoni
 3. **Log one row per finding.** Record date, candidate SHA, journey / viewport, observed symptom and evidence IDs, expected result, severity, candidate change and why, owner and disposition. If the issue repeats across two independent reviews, propose a concrete workflow improvement rather than padding the rubric.
 4. **Version proposals, never self-edit.** In a separate PR, propose the change to the relevant design workflow or rubric: use the baseline and retest evidence, identify the exact workflow version/check affected, name the outcome it should improve and state how to roll it back. Require maintainer review. Bump the rubric version when score definitions, weights, criteria or required checks change. Do not rewrite skills, change thresholds, delete regressions or generate passing scores automatically.
 5. **Retest and retain.** Keep prior signed-off reports unchanged, create a fresh audit for the updated commit and check whether the previous failure is fixed without regressions. A lower score or any blocker remains visible. Keep DNS and live Framer untouched until a separate explicit cutover approval.
+
+## Automated PR checks and inventory comparison
+
+The GitHub `Portfolio automated QA` workflow runs lint, unit checks, a production build and HTTP smoke tests with indexing and analytics disabled. It does not populate this audit or satisfy the manual release gate. It is not branch protection by itself.
+
+Compare a fresh Framer sitemap snapshot with the running candidate, with the capture date recorded separately:
+
+```sh
+curl --fail --silent --show-error https://andrewgmiller.com/sitemap.xml -o /tmp/portfolio-framer-sitemap.xml
+node scripts/check-framer-inventory.mjs /tmp/portfolio-framer-sitemap.xml http://127.0.0.1:3000
+```
+
+Optional third argument: a reviewed JSON object of exact old-path-to-new-path mappings. An explicit redirect passes only as a single permanent hop to a known non-home candidate path that returns 200. The sitemap comparison does not cover unpublished legacy links; add only independently verified routes from historic links or analytics. Use the [Studio restore rehearsal](../cms/backup-restore.md) for the backup part of the manual gate.
