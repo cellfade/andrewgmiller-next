@@ -3,9 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { AnimatedResourceLink, CaseEvidence } from "@/components/case-evidence";
-import { FramerCaseImagery } from "@/components/framer-case-imagery";
+import { FramerCaseImagery, showcaseIntro, showcaseSlug } from "@/components/framer-case-imagery";
 import { PortfolioFooter } from "@/components/portfolio-footer";
 import { PortfolioHeader } from "@/components/portfolio-header";
+import { ToolList } from "@/components/tool-list";
+import { allTools, toolGroups } from "@/data/portfolio-tools";
 import { siteData, type WorkEntry } from "@/data/site-data";
 
 const portrait = "/source-assets/fEzXikR9kLZplzAUZ1aSe0gILnI.jpg";
@@ -51,25 +53,18 @@ export function ListingPage({
 export function StackPage() {
   return (
     <SiteFrame>
-      <PageHero title="Stack" intro="Tools I use & love that you should check out." />
-      <section className="mt-9 rounded-[2px] border border-border bg-card p-5 md:p-6">
-        <div className="grid gap-x-8 gap-y-6 md:grid-cols-3">
-          {siteData.tools.map((tool) => (
-            <div
-              key={tool.name}
-              className="grid grid-cols-[38px_1fr] items-center gap-3 rounded-[8px] p-1 transition hover:bg-muted"
-            >
-              <span className="relative flex size-9 overflow-hidden rounded-[8px] bg-muted">
-                <Image src={tool.icon} alt="" fill sizes="36px" className="object-cover" />
-              </span>
-              <span>
-                <span className="block text-[14px] font-semibold leading-5">{tool.name}</span>
-                <span className="block text-[13px] leading-5 text-muted-foreground">{tool.label}</span>
-              </span>
-            </div>
-          ))}
-        </div>
-      </section>
+      <PageHero title="Stack" intro="Tools I use to design products, build prototypes and work with teams." />
+      <div className="mt-10 space-y-9">
+        {toolGroups.map(({ id, title }) => (
+          <section key={id} aria-labelledby={`stack-${id}`} className="border-t border-border pt-5">
+            <h2 id={`stack-${id}`} className="port-section-title">{title}</h2>
+            <ToolList
+              items={allTools.filter((tool) => tool.group === id)}
+              className="mt-3 sm:grid-cols-2 md:grid-cols-3"
+            />
+          </section>
+        ))}
+      </div>
     </SiteFrame>
   );
 }
@@ -175,7 +170,7 @@ export function DetailPage({ entry, type }: { entry: WorkEntry; type: "projects"
               {entry.title}
             </h1>
             <p className="mt-5 max-w-[680px] text-[17px] font-medium leading-7 text-foreground">
-              {entry.description}
+              {entry.slug === showcaseSlug ? showcaseIntro : entry.description}
             </p>
           </div>
           <div className="rounded-[2px] border border-border bg-card p-4 text-[13px] leading-5">
@@ -200,12 +195,14 @@ export function DetailPage({ entry, type }: { entry: WorkEntry; type: "projects"
         </div>
 
         <AnimatedResourceLink slug={entry.slug} />
-        <section className="mt-10 max-w-[68ch]" aria-labelledby="article-details">
-          <h2 id="article-details" className="port-section-title">{type === "projects" ? "Project details" : "About this resource"}</h2>
-          <div className="mt-5 min-w-0 space-y-5 wrap-anywhere text-base leading-7 text-foreground">
-            {entry.paragraphs.slice(0, 26).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-          </div>
-        </section>
+        {entry.slug !== showcaseSlug && (
+          <section className="mt-10 max-w-[68ch]" aria-labelledby="article-details">
+            <h2 id="article-details" className="port-section-title">{type === "projects" ? "Project details" : "About this resource"}</h2>
+            <div className="mt-5 min-w-0 space-y-5 wrap-anywhere text-base leading-7 text-foreground">
+              {entry.paragraphs.slice(0, 26).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            </div>
+          </section>
+        )}
 
         <FramerCaseImagery slug={entry.slug} banner={entry.image} legacyImages={entry.gallery} />
       </article>

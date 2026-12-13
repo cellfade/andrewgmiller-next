@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { AnimatedResourceLink, CaseEvidence } from "@/components/case-evidence";
-import { FramerCaseImagery } from "@/components/framer-case-imagery";
+import { FramerCaseImagery, showcaseIntro, showcaseSlug } from "@/components/framer-case-imagery";
 import { SiteFrame } from "@/components/site-pages";
 import { designEngineeringEntries, workEntries, type WorkStory } from "@/data/work-parity";
 
@@ -83,7 +83,7 @@ export function WorkArticle({ entry }: { entry: WorkStory }) {
           <h1 className="mt-3 max-w-4xl port-page-title">
             {entry.title}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">{entry.description}</p>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">{entry.slug === showcaseSlug ? showcaseIntro : entry.description}</p>
           {entry.date && <p className="mt-3 text-sm text-muted-foreground">{entry.date}</p>}
         </div>
         <CaseEvidence slug={entry.slug} />
@@ -107,12 +107,14 @@ export function WorkArticle({ entry }: { entry: WorkStory }) {
           </a>
         )}
         <AnimatedResourceLink slug={entry.slug} />
-        <section className="mt-8 max-w-[68ch]" aria-labelledby="project-details">
-          <h2 id="project-details" className="port-section-title">Project details</h2>
-          <div className="mt-4 space-y-4 wrap-anywhere text-base leading-7 text-foreground">
-            {entry.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-          </div>
-        </section>
+        {entry.slug !== showcaseSlug && (
+          <section className="mt-8 max-w-[68ch]" aria-labelledby="project-details">
+            <h2 id="project-details" className="port-section-title">Project details</h2>
+            <div className="mt-4 space-y-4 wrap-anywhere text-base leading-7 text-foreground">
+              {entry.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            </div>
+          </section>
+        )}
         {entry.links.length > 0 && (
           <div className="mt-6 flex flex-wrap gap-2">
             {entry.links.map((link) => (

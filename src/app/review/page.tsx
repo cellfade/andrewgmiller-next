@@ -118,9 +118,9 @@ function Evidence() {
         </div>
         <figure className={styles.evidenceMedia}>
           <div className={styles.media}>
-            <Image src={work.image} alt="IVR Orchestrator project image" fill sizes="(min-width: 941px) 440px, calc(100vw - 42px)" />
+            <Image src={work.image} alt="Angled montage of the RingCentral interface showing account management tables and bulk actions." fill sizes="(min-width: 941px) 440px, calc(100vw - 42px)" />
           </div>
-          <figcaption>01 / Published project image</figcaption>
+          <figcaption>IVR Orchestrator interface studies</figcaption>
         </figure>
       </div>
       <section id="evidence" className={styles.evidence} aria-labelledby="evidence-heading">

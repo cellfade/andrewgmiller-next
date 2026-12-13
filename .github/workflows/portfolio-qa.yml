@@ -54,6 +54,8 @@ jobs:
           check "Navigation motion" node scripts/check-header-motion.mjs http://127.0.0.1:3000
           check "Case study inspection" node scripts/check-case-media.mjs http://127.0.0.1:3000
           check "Framer imagery" node scripts/check-framer-imagery.mjs http://127.0.0.1:3000
+          check "Homepage and tool directory craft" node scripts/check-portfolio-craft.mjs http://127.0.0.1:3000
+          check "Showcase evidence reading order" node scripts/check-showcase-imagery.mjs http://127.0.0.1:3000
           check "Contact copy" node scripts/check-contact-copy.mjs http://127.0.0.1:3000
           exit "$failed"
         env:
