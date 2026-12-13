@@ -18,6 +18,7 @@ export function CaseStudyMedia({ src, visual, sizes }: { src: string; visual: Ca
   const opener = useRef<HTMLAnchorElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const close = useRef<HTMLButtonElement>(null);
+  const returnPoint = useRef<{ left: number; top: number } | null>(null);
   const [open, setOpen] = useState(false);
   const [actualSize, setActualSize] = useState(false);
 
@@ -26,9 +27,11 @@ export function CaseStudyMedia({ src, visual, sizes }: { src: string; visual: Ca
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     const viewer = dialog.current;
     if (!viewer || typeof viewer.showModal !== "function") return;
+    const point = { left: window.scrollX, top: window.scrollY };
     try { viewer.showModal(); }
     catch { return; }
     event.preventDefault();
+    returnPoint.current = point;
     setActualSize(false);
     setOpen(true);
     close.current?.focus({ preventScroll: true });
@@ -53,6 +56,12 @@ export function CaseStudyMedia({ src, visual, sizes }: { src: string; visual: Ca
           setOpen(false);
           setActualSize(false);
           opener.current?.focus({ preventScroll: true });
+          // Native showModal and focus changes can shift the underlying page
+          // near the edge of a tall case. Restore the actual activation offset.
+          if (returnPoint.current) {
+            window.scrollTo({ ...returnPoint.current, behavior: "instant" });
+            returnPoint.current = null;
+          }
         }}>
         <div className={styles.bar}>
           <h2 id={id}>{visual.title}</h2>

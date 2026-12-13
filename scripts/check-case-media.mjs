@@ -30,12 +30,20 @@ try {
     const trigger = async () => {
       if (touch) await opener.tap();
       else {
-        await opener.focus();
+        await opener.evaluate((link) => link.focus({ preventScroll: true }));
         await page.keyboard.press("Enter");
       }
     };
-    const scrollBefore = await page.evaluate(() => scrollY);
+    await opener.evaluate((link) => {
+      link.scrollIntoView({ block: "center", behavior: "instant" });
+      // Touch automation or a late layout adjustment can scroll before the
+      // actual click. Measure the viewport where the visitor activated it.
+      link.addEventListener("click", () => { link.dataset.activationScroll = String(window.scrollY); }, { capture: true, once: true });
+    });
     await trigger();
+    const activation = await opener.getAttribute("data-activation-scroll");
+    assert.notEqual(activation, null);
+    const scrollBefore = Number(activation);
     const dialog = page.getByRole("dialog", { name: title, exact: true });
     const image = dialog.getByRole("img");
     await image.evaluate((element) => element.decode());
@@ -70,7 +78,7 @@ try {
     else await page.keyboard.press("Escape");
     await dialog.waitFor({ state: "hidden" });
     await page.waitForFunction((name) => document.activeElement?.getAttribute("aria-label") === name, label);
-    assert.equal(await page.evaluate(() => scrollY), scrollBefore);
+    assert.equal(await page.evaluate(() => scrollY), scrollBefore, `Restore the activation scroll offset at ${width}×${height}`);
     await trigger();
     assert.equal(await size.getAttribute("aria-pressed"), "false", "Reopen resets zoom");
     // A native close event is queued; a newer open must keep its image and focus.
