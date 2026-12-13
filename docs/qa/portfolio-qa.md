@@ -1,0 +1,55 @@
+# Portfolio migration QA gate
+
+**Rubric 1.0.1.** Every critical journey must score **at least 8/10 independently on desktop and mobile**, with passing hard checks and reviewable evidence from the exact candidate commit. A high score in one journey never offsets a weaker one. Missing, inconclusive or unrun checks fail. This gate records a human review; passing does not authorize a Framer cutover, a domain change or the publication of evidence.
+
+## Run it
+
+From the repo root, keep candidate evidence somewhere access-controlled. Do not commit real submissions, passwords, cookies, tokens, private projects or contact details. For an audit outside the checkout:
+
+```sh
+mkdir -p /tmp/portfolio-candidate-evidence
+node scripts/portfolio-qa.mjs --template > /tmp/portfolio-candidate-evidence/audit.json
+# Complete the generated audit after testing. Add redacted evidence files next to it.
+node scripts/portfolio-qa.mjs /tmp/portfolio-candidate-evidence/audit.json
+node --test tests/portfolio-qa.test.mjs
+```
+
+The CLI compares the audit to current Git HEAD. If the staged candidate is at a different reviewed commit, supply its full SHA explicitly via `--commit <candidate-sha>`. Exit codes: **0** passed; **1** quality/evidence failed; **2** input/usage error. The generated template is intentionally failing until measured. Fixtures exercise the evaluator only and are never candidate evidence.
+
+For each viewport, specify browser, OS, viewport, the path and task, expected outcome, measured observations and artifact IDs. Describe what changed, not merely “looked good.” Include evidence for both status and scores: screenshots before/after the action, short keyboard/mobile recordings, accessible-name and focus/contrast measurements, or HTTP/redirect/link test logs. Record a stable candidate URL without credentials. Attach each artifact with a unique lowercase `id`, its `path` relative to the audit, file `sha256` (e.g. via `shasum -a 256 file`), and a `description`. Keep originals for reproducibility. Include all open findings, and retain evidence when closing findings.
+
+Test normal desktop, actual touch/mobile (or explicitly label emulation), keyboard-only, 200% zoom/reflow and reduced motion. Test down to 320 CSS pixels and on a representative modern phone. Do not rely on automated accessibility scans alone; inspect reading order, focus, names and controls with a screen reader for critical navigation and error states. Use WCAG 2.2 AA as a test reference; this rubric is not a declaration of conformance.
+
+## Scoring
+
+Record integers from 0 to 10 per lens. **0–3**: task is blocked, misleading or unusable. **4–6**: substantial friction or failure for some users. **7**: usable but one recurring or material issue remains. **8**: works end to end with only minor friction. **9**: consistently clear with substantiated polish. **10**: exceptional, proven under realistic edge cases. No score for an unseen state.
+
+| Lens | Weight | What to test |
+| --- | ---: | --- |
+| Jakob’s law: conventions | 15% | Familiar navigation, clearly labeled internal and external links, predictable Back behavior |
+| Fitts’s law: targeting | 15% | Primary action is in reach; touch targets preferably about 44 × 44 CSS px; focus/click areas are generous and separated |
+| Hick’s law: choices | 10% | One dominant next action when possible; alternatives named and placed according to intent |
+| Hierarchy / visual grouping | 20% | Clear reading order, proximity and grouping; faithful brand, predictable spacing, legibility across widths |
+| Accessibility | 25% | Keyboard order, visible focus, contrast, labels, status announcements, zoom/reflow and reduced motion |
+| Feedback and recovery | 15% | Fast meaningful feedback, preserved input, plain-language errors and a tested path forward |
+
+A broken critical flow, unauthorized access/write, lost submitted or published content, keyboard trap, unreadable content, inaccessible core action, known privacy leak or unmitigated SEO/redirect regression is a blocker regardless of numbers. The evaluator checks structured attestations and actual artifact files, not the imagery or truth of a human observation; a reviewer must inspect the evidence.
+
+## Journeys and release checks
+
+- **Home/navigation:** Start at a fresh URL. Find Projects, Resources and Contact. Try mobile menu, keyboard focus and Back.
+- **Case study:** Start at Projects. Pick a featured case, open media, open only approved links and return. Test direct shared URLs too.
+- **Resources:** Discover a resource, open its detail and verify its intended destination, downloads or demo.
+- **Contact:** Exercise invalid input, clear feedback, successful submission and verified receipt using synthetic data and a controlled destination. A mail-only flow needs confirmation of the intended mail client path and a synthetic delivery, not just a clickable link.
+- **404:** Request a genuinely unknown URL and an unknown catalog slug; verify the custom page, HTTP 404 and noindex. Use Home, Projects or Resources to recover and verify the destination. Known paths that moved should preserve the proper redirect, not land here.
+- **CMS:** Verify role boundaries with a test identity. Demonstrate create/edit, draft preview, publish, unpublish and export or restore on seeded content. Confirm changes appear on the intended public route without exposing drafts.
+
+Release checks cover the legacy URL inventory and redirect chains, titles/canonicals/robots/sitemap/OG data, media and copy parity, analytics and privacy behavior, and a staged rollback rehearsal. Check desktop and mobile on the same commit and verify the cutover plan separately. If a feature does not exist yet, leave its checks unrun. Do not turn “not applicable” into a pass.
+
+## Improve the workflow
+
+1. **Capture baseline first.** Export the legacy path list and compare representative Framer and candidate screens at the same widths. Record timestamp, candidate SHA and exact route/task. Include what is intentionally different, with a reason.
+2. **Use existing workflows.** Apply the repo’s approved design skills; use unfamiliarity, failure to recover and accessibility findings to choose the next changes. Keep motion intentional, short and disabled when reduced motion is requested. Check the result where a visitor would use it.
+3. **Log one row per finding.** Record date, candidate SHA, journey / viewport, observed symptom and evidence IDs, expected result, severity, candidate change and why, owner and disposition. If the issue repeats across two independent reviews, propose a concrete workflow improvement rather than padding the rubric.
+4. **Version proposals, never self-edit.** In a separate PR, propose the change to the relevant design workflow or rubric: use the baseline and retest evidence, identify the exact workflow version/check affected, name the outcome it should improve and state how to roll it back. Require maintainer review. Bump the rubric version when score definitions, weights, criteria or required checks change. Do not rewrite skills, change thresholds, delete regressions or generate passing scores automatically.
+5. **Retest and retain.** Keep prior signed-off reports unchanged, create a fresh audit for the updated commit and check whether the previous failure is fixed without regressions. A lower score or any blocker remains visible. Keep DNS and live Framer untouched until a separate explicit cutover approval.

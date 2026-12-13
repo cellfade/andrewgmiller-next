@@ -33,6 +33,14 @@ export function EntryForm({ entry, section }: { entry?: CmsEntry; section: Secti
     <form action={submit} className={styles.editor}>
       {entry && <input type="hidden" name="id" value={entry.id} />}
       <input type="hidden" name="revision" value={entry?.revision ?? 0} />
+      <label className={styles.label}>
+        Title
+        <input className={styles.field} name="title" value={content.title} onChange={(event) => {
+          const title = event.target.value;
+          set("title", title);
+          if (!slugEdited) setSlug(suggestSlug(title));
+        }} required maxLength={120} />
+      </label>
       <div className={styles.row}>
         <label className={styles.label}>
           Section
@@ -59,14 +67,6 @@ export function EntryForm({ entry, section }: { entry?: CmsEntry; section: Secti
         </label>
       </div>
       <label className={styles.label}>
-        Title
-        <input className={styles.field} name="title" value={content.title} onChange={(event) => {
-          const title = event.target.value;
-          set("title", title);
-          if (!slugEdited) setSlug(suggestSlug(title));
-        }} required maxLength={120} />
-      </label>
-      <label className={styles.label}>
         Summary
         <textarea className={styles.field} style={{ minHeight: "5rem" }} name="description"
           value={content.description} onChange={(event) => set("description", event.target.value)} maxLength={240} aria-describedby="studio-description-help" />
@@ -89,16 +89,16 @@ export function EntryForm({ entry, section }: { entry?: CmsEntry; section: Secti
       </label>
       <label className={styles.label}>
         Body
+        <span className={styles.muted} id="studio-body-help">Separate paragraphs with a blank line. Start headings with ## and list items with a hyphen.</span>
         <textarea className={styles.field} name="body" value={content.body} onChange={(event) => set("body", event.target.value)} maxLength={40_000}
           aria-describedby="studio-body-help" />
-        <span className={styles.muted} id="studio-body-help">Separate paragraphs with a blank line. Start headings with ## and list items with a hyphen.</span>
       </label>
       {state.error && <p className={styles.error} role="alert">{state.error}</p>}
       <div className={styles.actions}>
         <button className={styles.button} type="submit" name="mode" value="draft" disabled={pending}>Save draft</button>
-        <button className={`${styles.button} ${styles.primary}`} type="submit" name="mode" value="publish" disabled={pending}>Publish</button>
+        <button className={`${styles.button} ${styles.primary}`} type="submit" name="mode" value="publish" disabled={pending}>Publish to site</button>
         {entry?.published && (
-          <button className={styles.button} type="submit" name="mode" value="unpublish" formNoValidate disabled={pending}>Unpublish</button>
+          <button className={styles.button} type="submit" name="mode" value="unpublish" formNoValidate disabled={pending}>Unpublish from site</button>
         )}
         {pending && <span className={styles.muted} role="status">Saving…</span>}
       </div>

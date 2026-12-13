@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
+import { PublicAnalytics } from "@/components/public-analytics";
 import { Fragment_Mono, Inter } from "next/font/google";
 import { canonical, siteUrl } from "@/lib/seo";
 import "./globals.css";
@@ -58,7 +58,7 @@ export default function RootLayout({
     >
       <body className="min-h-full bg-[#fdfdfc] text-[#161616]">
         {children}
-        <Analytics />
+        {process.env.VERCEL_ENV === "production" && process.env.PORTFOLIO_ANALYTICS !== "0" && <PublicAnalytics />}
       </body>
     </html>
   );

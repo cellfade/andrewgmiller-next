@@ -25,3 +25,13 @@ An unknown URL should return HTTP 404 and show links to Home, Projects, Resource
 Run the public route smoke test against a running build: `node scripts/smoke-portfolio.mjs http://localhost:3000`.
 
 The Projects and Resources indexes mirror the checked Framer card sets and order. Editor-published entries appear alongside that baseline without overwriting it.
+
+## Cutover sequence
+
+1. **Baseline.** Export the Framer route inventory, identify redirects and note any externally hosted videos or prototypes separately. Keep the original Framer project and its configuration available as rollback. Framer Motion is a React library, not a Framer-hosting dependency; intentionally linked Framer resources can remain.
+2. **Isolated preview.** Use the existing Next.js hosting project only after verifying the branch and alias. Keep staging private or noindex. Configure separate preview Postgres, Studio access key and contact transport. Use synthetic content and verify receipt without contacting a real prospect.
+3. **Pass the release gate.** Complete the QA record for the exact commit, covering phone and desktop. Verify redirects, true 404s, canonical metadata, sitemap, keyboard, touch, contact delivery, Studio permissions, database backup and restore, and analytics continuity. Static legacy stories keep working independently of the CMS; a bulk import for editing them in Studio is a separate migration.
+4. **Owner-controlled DNS switch.** Record the current apex and www DNS targets and TLS status. Get owner approval for the traffic switch and rollback window. Preserve mail records (MX, SPF, DKIM, DMARC and other TXT records) and unrelated subdomains. Confirm the new hosting service recognizes both addresses before changing anything. Do not cancel Framer during this phase.
+5. **Verify or roll back.** Check apex and www, HTTPS, old case study links, contact receipt, Studio access and analytics after the switch. Restore the recorded DNS targets if critical flows fail. Retire Framer only after the replacement has been verified and the owner is ready to cancel it.
+
+Vercel Preview responses emit noindex and disallow crawling; other staging hosts can set `PORTFOLIO_NOINDEX=1` before building. Noindex is not access control. Use staging deployment protection for nonpublic material. Vercel Analytics is production-only and excludes Studio; set `PORTFOLIO_ANALYTICS=0` to turn it off. Confirm analytics event continuity explicitly before switching.

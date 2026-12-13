@@ -3,18 +3,14 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
-  AtSign,
-  Code2,
-  ExternalLink,
   Mail,
   Menu,
-  Network,
-  Sparkle,
   X,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { PortfolioFooter } from "@/components/portfolio-footer";
 import { Button } from "@/components/ui/button";
 import { portfolioNavigation } from "@/data/navigation";
 import { cn } from "@/lib/utils";
@@ -190,7 +186,7 @@ export function PortfolioHome() {
         <TechStack />
         <About />
       </main>
-      <Footer />
+      <PortfolioFooter />
     </div>
   );
 }
@@ -596,58 +592,5 @@ function About() {
         Learn More
       </Link>
     </section>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="border-t border-[#eeeeee] bg-[#fdfdfc] px-6 py-10">
-      <div className="mx-auto flex w-full max-w-[972px] flex-col items-center">
-        <div className="mb-7 flex items-center gap-2">
-          {Array.from({ length: 10 }).map((_, index) => (
-            <span
-              key={`footer-dot-${index}`}
-              className={cn(
-                "size-1.5 rounded-full bg-[#ccc7c6]",
-                index === 5 && "bg-[#e22b55]",
-                index === 6 && "bg-[#ff6485]",
-              )}
-            />
-          ))}
-        </div>
-        <div className="flex w-full flex-col items-center justify-between gap-5 text-[13px] leading-6 text-[#7d7f83] md:flex-row">
-          <span>©2026 Andrew G Miller</span>
-          <div className="flex items-center gap-5 text-[#ccc7c6]">
-            <a aria-label="X" href="https://x.com/cellmetax">
-              <X className="size-4" />
-            </a>
-            <a aria-label="GitHub" href="https://github.com/cellfade">
-              <Code2 className="size-4" />
-            </a>
-            <a aria-label="Contact" href="mailto:hello@andrewgmiller.com">
-              <AtSign className="size-4" />
-            </a>
-            <a
-              aria-label="LinkedIn"
-              href="https://www.linkedin.com/in/andrew-miller-288b5059/"
-            >
-              <Network className="size-4" />
-            </a>
-            <a aria-label="Bento" href="https://bento.me/cellfade">
-              <Sparkle className="size-4" />
-            </a>
-          </div>
-          <span className="flex items-center gap-1.5">
-            <span className="text-[#161616]">Built in</span>
-            <a
-              href="https://framer.link/cellmetax"
-              className="inline-flex items-center gap-1 text-[#7d7f83]"
-            >
-              Framer <ExternalLink className="size-3" />
-            </a>
-          </span>
-        </div>
-      </div>
-    </footer>
   );
 }

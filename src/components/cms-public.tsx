@@ -61,6 +61,7 @@ export function CmsArticle({
   section: Section; content: EntryContent; previewId?: string;
 }) {
   const sectionPath = section === "engineering" ? "/design-engineering" : `/${section}`;
+  const privateRemoteCover = Boolean(previewId && content.cover.startsWith("https://"));
   return (
     <SiteFrame>
       <Link href={previewId ? `/studio?id=${previewId}` : sectionPath} className={linkClass}>
@@ -74,7 +75,11 @@ export function CmsArticle({
           <h1 className="mt-3 text-[clamp(2.5rem,6vw,3.65rem)] font-semibold leading-[1.04] tracking-[-.045em] [overflow-wrap:anywhere]">{content.title}</h1>
           {content.description && <p className="mt-5 text-lg leading-7 text-[#394440] [overflow-wrap:anywhere]">{content.description}</p>}
         </header>
-        {content.cover && <div className="mt-9"><Cover content={content} sizes="(min-width: 768px) 916px, calc(100vw - 48px)" /></div>}
+        {privateRemoteCover ? (
+          <p className="mt-9 rounded-md border border-[#e2e7e3] bg-[#edf3ee] p-4 text-sm text-[#315b50]">
+            External cover hidden in private preview. It loads on the public page after publishing.
+          </p>
+        ) : content.cover && <div className="mt-9"><Cover content={content} sizes="(min-width: 768px) 916px, calc(100vw - 48px)" /></div>}
         <div className="mt-9 max-w-prose space-y-5 text-base leading-7 text-[#262b29] [overflow-wrap:anywhere]">
           {articleBlocks(content.body).map((block, index) => {
             if (block.kind === "heading") return <h2 key={index} className="pt-4 text-xl font-semibold tracking-tight">{block.text}</h2>;

@@ -1,11 +1,13 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 
 import { siteData } from "@/data/site-data";
 import { authConfigured, createStudioSession, deleteStudioSession, hasStudioSession } from "@/lib/cms/auth";
 import { CmsValidationError, emptyContent, isSection, pathFor, readEntryContent, slugPattern, uuidPattern } from "@/lib/cms/model";
+import { consumeStudioLoginAttempt } from "@/lib/cms/login-limit";
 import { storeConfigured, updateEntry } from "@/lib/cms/store";
 
 type FormResult = { error: string };
@@ -13,7 +15,11 @@ type FormResult = { error: string };
 export async function login(_state: FormResult, form: FormData): Promise<FormResult> {
   if (!authConfigured() || !storeConfigured()) return { error: "Studio access is unavailable." };
   const key = form.get("key");
-  if (typeof key !== "string" || !(await createStudioSession(key))) {
+  if (typeof key !== "string" || key.length > 512) return { error: "That access key didn’t work." };
+  const attempt = await consumeStudioLoginAttempt((await headers()).get("x-vercel-forwarded-for"));
+  if (attempt === "limited") return { error: "Too many sign-in attempts. Try again in 15 minutes." };
+  if (attempt === "unavailable") return { error: "Studio sign-in is temporarily unavailable." };
+  if (!(await createStudioSession(key))) {
     return { error: "That access key didn’t work." };
   }
   redirect("/studio");

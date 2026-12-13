@@ -4,23 +4,18 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft,
-  AtSign,
-  Code2,
-  ExternalLink,
   Mail,
   Menu,
   Network,
-  Send,
-  Sparkle,
   X,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { PortfolioFooter } from "@/components/portfolio-footer";
 import { Button } from "@/components/ui/button";
 import { portfolioNavigation } from "@/data/navigation";
 import { siteData, type WorkEntry } from "@/data/site-data";
-import { cn } from "@/lib/utils";
 
 const portrait = "/source-assets/fEzXikR9kLZplzAUZ1aSe0gILnI.jpg";
 
@@ -31,7 +26,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
       <main className="mx-auto w-full max-w-[972px] px-6 pb-20 pt-14 md:px-7 md:pt-20">
         {children}
       </main>
-      <Footer />
+      <PortfolioFooter />
     </div>
   );
 }
@@ -130,7 +125,7 @@ export function AboutPage() {
   );
 }
 
-export function ContactPage() {
+export function ContactPage({ children }: { children: React.ReactNode }) {
   const page = siteData.pages["/contact"];
   return (
     <SiteFrame>
@@ -159,29 +154,7 @@ export function ContactPage() {
             </a>
           </div>
         </div>
-        <form
-          action="mailto:hello@andrewgmiller.com"
-          method="post"
-          encType="text/plain"
-          className="rounded-[2px] border border-[#eeeeee] bg-white p-5 md:p-6"
-        >
-          <h2 className="text-[20px] font-semibold tracking-[-0.015em]">Send a message</h2>
-          <div className="mt-5 space-y-4">
-            <Field label="Name" placeholder="Your name" />
-            <Field label="Email" placeholder="you@example.com" />
-            <label className="block">
-              <span className="text-[13px] font-medium">Message</span>
-              <textarea
-                className="mt-2 min-h-28 w-full rounded-[8px] border border-[#eeeeee] bg-[#fdfdfc] px-3 py-3 text-[14px] outline-none transition focus:border-[#ccc7c6]"
-                placeholder="Tell me what you are building"
-              />
-            </label>
-          </div>
-          <Button className="mt-5 h-10 w-full rounded-[8px] bg-[#0a0909] text-[13px] text-white hover:bg-[#262626]">
-            <Send className="size-4" />
-            Send
-          </Button>
-        </form>
+        {children}
       </section>
     </SiteFrame>
   );
@@ -343,33 +316,6 @@ function Header() {
   );
 }
 
-function Footer() {
-  return (
-    <footer className="border-t border-[#eeeeee] bg-[#fdfdfc] px-6 py-10">
-      <div className="mx-auto flex w-full max-w-[972px] flex-col items-center">
-        <div className="mb-7 flex items-center gap-2">
-          {Array.from({ length: 10 }).map((_, index) => (
-            <span key={`dot-${index}`} className={cn("size-1.5 rounded-full bg-[#ccc7c6]", index === 5 && "bg-[#e22b55]", index === 6 && "bg-[#ff6485]")} />
-          ))}
-        </div>
-        <div className="flex w-full flex-col items-center justify-between gap-5 text-[13px] leading-6 text-[#7d7f83] md:flex-row">
-          <span>©2026 Andrew G Miller</span>
-          <div className="flex items-center gap-5 text-[#ccc7c6]">
-            <a aria-label="X" href="https://x.com/cellmetax"><X className="size-4" /></a>
-            <a aria-label="GitHub" href="https://github.com/cellfade"><Code2 className="size-4" /></a>
-            <a aria-label="Contact" href="mailto:hello@andrewgmiller.com"><AtSign className="size-4" /></a>
-            <a aria-label="LinkedIn" href="https://www.linkedin.com/in/andrew-miller-288b5059/"><Network className="size-4" /></a>
-            <a aria-label="Bento" href="https://bento.me/cellfade"><Sparkle className="size-4" /></a>
-          </div>
-          <span className="flex items-center gap-1.5">
-            <span className="text-[#161616]">Built in</span>
-            <a href="https://framer.link/cellmetax" className="inline-flex items-center gap-1 text-[#7d7f83]">Framer <ExternalLink className="size-3" /></a>
-          </span>
-        </div>
-      </div>
-    </footer>
-  );
-}
 
 function PageHero({ title, intro }: { title: string; intro: string }) {
   const reducedMotion = useReducedMotion();
@@ -425,17 +371,5 @@ function AvailabilityPill() {
       </span>
       Open to new opportunities
     </div>
-  );
-}
-
-function Field({ label, placeholder }: { label: string; placeholder: string }) {
-  return (
-    <label className="block">
-      <span className="text-[13px] font-medium">{label}</span>
-      <input
-        className="mt-2 h-10 w-full rounded-[8px] border border-[#eeeeee] bg-[#fdfdfc] px-3 text-[14px] outline-none transition focus:border-[#ccc7c6]"
-        placeholder={placeholder}
-      />
-    </label>
   );
 }

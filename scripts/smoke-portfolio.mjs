@@ -39,4 +39,16 @@ for (const href of ["/", "/projects", "/resources", "/contact"]) {
   assert(body.includes(`href="${href}"`), `404 recovery link missing: ${href}`);
 }
 
+const studio = await request("/studio");
+assert.equal(studio.status, 200, "Studio has a usable signed-out screen");
+assert.match(studio.headers.get("x-robots-tag") ?? "", /noindex/i, "Studio must not be indexed");
+assert.match(studio.headers.get("cache-control") ?? "", /no-store/i, "Studio must not be cached");
+assert.equal(studio.headers.get("x-frame-options"), "DENY", "Studio must not be framed");
+await studio.text();
+const draft = await request("/studio/preview/00000000-0000-0000-0000-000000000000");
+assert.equal(draft.status, 404, "Signed-out draft URLs must not disclose content");
+assert.match(draft.headers.get("x-robots-tag") ?? "", /noindex/i, "Draft preview must not be indexed");
+assert.match(draft.headers.get("cache-control") ?? "", /no-store/i, "Draft preview must not be cached");
+await draft.text();
+
 console.log(`Verified ${paths.length} public sitemap routes and the custom HTTP 404.`);

@@ -45,7 +45,7 @@
 .row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; }
 .label { display: grid; min-width: 0; gap: .35rem; font-size: .85rem; font-weight: 600; }
 .field {
-  border: 1px solid #cbd5d1;
+  border: 1px solid #7a8b83;
   min-width: 0;
   width: 100%;
   min-height: 2.75rem;
@@ -65,7 +65,7 @@ textarea.field { min-height: 13rem; resize: vertical; }
   justify-content: center;
   min-height: 2.75rem;
   padding: .45rem .85rem;
-  border: 1px solid #cbd5d1;
+  border: 1px solid #7a8b83;
   border-radius: .4rem;
   background: white;
   font-size: .85rem;

@@ -21,3 +21,6 @@ npm run build
 - [Framer parity and cutover checklist](docs/framer-cutover.md)
 - [Project-local Emil design skills](docs/emil-skills.md)
 - [Editorial studio setup](docs/cms/README.md)
+- [Design rules](DESIGN.md)
+- [Portfolio migration QA gate](docs/qa/portfolio-qa.md)
+- [Contact delivery setup](docs/contact/README.md)
