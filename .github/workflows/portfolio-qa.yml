@@ -41,3 +41,20 @@ jobs:
         env:
           PORTFOLIO_NOINDEX: "1"
           PORTFOLIO_ANALYTICS: "0"
+      - name: Check protected concept build and production exclusion
+        run: |
+          set -eu
+          VERCEL_ENV=preview npm run start -- --hostname 127.0.0.1 --port 3001 > /tmp/portfolio-concepts.log 2>&1 &
+          preview=$!
+          VERCEL_ENV=production PORTFOLIO_REVIEW=1 npm run start -- --hostname 127.0.0.1 --port 3002 > /tmp/portfolio-concepts-prod.log 2>&1 &
+          production=$!
+          trap 'kill "$preview" "$production" 2>/dev/null || true; cat /tmp/portfolio-concepts.log /tmp/portfolio-concepts-prod.log' EXIT
+          for attempt in $(seq 1 45); do
+            if curl --fail --silent 'http://127.0.0.1:3001/review?version=a' -o /dev/null && curl --fail --silent http://127.0.0.1:3002/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' 'http://127.0.0.1:3002/review?version=b')" = 404
+          node scripts/check-review-journeys.mjs http://127.0.0.1:3001
+        env:
+          PORTFOLIO_NOINDEX: "1"
+          PORTFOLIO_ANALYTICS: "0"
