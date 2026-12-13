@@ -13,8 +13,9 @@ const clientHydrated = () => true;
 const serverHydrated = () => false;
 let localPause = false;
 
-function motionAllowed() {
-  return !window.matchMedia(reducedQuery).matches && !document.hidden;
+function motionState(): "reduced" | "hidden" | "normal" {
+  if (window.matchMedia(reducedQuery).matches) return "reduced";
+  return document.hidden ? "hidden" : "normal";
 }
 function subscribeMotion(callback: () => void) {
   const media = window.matchMedia(reducedQuery);
@@ -43,7 +44,8 @@ function changePause(next: boolean) {
 }
 
 export function HeroMotionHeading() {
-  const motionEnabled = useSyncExternalStore(subscribeMotion, motionAllowed, () => false);
+  const motion = useSyncExternalStore(subscribeMotion, motionState, () => "hidden");
+  const reduced = motion === "reduced";
   const paused = useSyncExternalStore(subscribePause, pausePreference, () => false);
   const hydrated = useSyncExternalStore(subscribeHydrated, clientHydrated, serverHydrated);
   const [inView, setInView] = useState(false);
@@ -51,7 +53,7 @@ export function HeroMotionHeading() {
   const stage = useRef<HTMLDivElement>(null);
   const index = useRef(0);
   const remaining = useRef(heroFrames[0].durationMs);
-  const playing = motionEnabled && inView && !paused;
+  const playing = motion === "normal" && inView && !paused;
 
   useEffect(() => {
     const element = stage.current;
@@ -86,6 +88,8 @@ export function HeroMotionHeading() {
   const frame = heroFrames[frameIndex];
   const shown = paused ? heroWords[frame.wordIndex].length : frame.visibleCharacters;
   function togglePlayback() {
+    // Check the live preference as well as the rendered accessible state.
+    if (window.matchMedia(reducedQuery).matches) return;
     if (paused) {
       // Pause presents a complete word even halfway through an erase.
       // Resume from that displayed word instead of snapping back to a fragment.
@@ -126,10 +130,11 @@ export function HeroMotionHeading() {
       </h1>
       <div className={styles.pauseArea} data-ready={hydrated || undefined}>
         <button className={"port-focus " + styles.pause} type="button"
-          aria-label={paused ? "Resume headline animation" : "Pause headline animation"}
+          aria-label={reduced ? "Headline animation is off" : paused ? "Resume headline animation" : "Pause headline animation"}
+          aria-disabled={reduced || undefined}
           onClick={togglePlayback}>
-          {paused ? <Play aria-hidden="true" size={15} /> : <Pause aria-hidden="true" size={15} />}
-          <span aria-hidden="true">{paused ? "Resume animation" : "Pause animation"}</span>
+          {!reduced && (paused ? <Play aria-hidden="true" size={15} /> : <Pause aria-hidden="true" size={15} />)}
+          <span aria-hidden="true">{reduced ? "Animation off" : paused ? "Resume animation" : "Pause animation"}</span>
         </button>
       </div>
     </div>

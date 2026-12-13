@@ -57,6 +57,32 @@ try {
       assert.equal(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(253, 253, 252)");
       console.log(`PASS ${engine} ${width}: OS theme, override persistence, reduced menu, Escape recovery`);
 
+      const hero = page.locator("[data-hero-motion-heading]");
+      const pause = hero.getByRole("button", { name: "Pause headline animation", exact: true });
+      const resume = hero.getByRole("button", { name: "Resume headline animation", exact: true });
+      const off = hero.getByRole("button", { name: "Headline animation is off", exact: true });
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await pause.focus();
+      await page.keyboard.press("Space");
+      await resume.waitFor();
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await off.waitFor();
+      assert.equal(await off.getAttribute("aria-disabled"), "true");
+      assert(await off.evaluate(el => el === document.activeElement && el.getBoundingClientRect().height >= 44));
+      assert.equal(await hero.locator("[data-playing]").count(), 0);
+      await page.keyboard.press("Space");
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await resume.waitFor();
+      assert(await resume.evaluate(el => el === document.activeElement), "The OS setting must not erase a manual pause");
+      await page.keyboard.press("Space");
+      await pause.waitFor();
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await off.waitFor();
+      await page.keyboard.press("Tab");
+      assert(await page.getByRole("link", { name: "Explore work", exact: true }).evaluate(el => el === document.activeElement));
+      await off.waitFor({ state: "hidden" });
+      console.log(`PASS ${engine} ${width}: live reduced-motion change retains keyboard focus and blocks playback`);
+
       await page.goto(path("/work/ivr-orchestrator-ivr-o"));
       const open = page.getByRole("link", { name: `Inspect screenshot: ${inspector}` });
       await page.evaluate(() => document.fonts.ready);

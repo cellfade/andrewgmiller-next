@@ -60,7 +60,9 @@
 @media (prefers-reduced-motion: reduce) {
   .word { opacity: 0 !important; }
   .staticWord { opacity: 1; }
-  .pauseArea { display: none; }
+  /* An OS setting can change while the button has keyboard focus. Keep
+     that one focus stop visible and unavailable until the visitor tabs on. */
+  .pauseArea:not(:focus-within) { display: none; }
 }
 
 /* Source directions are left/top/right. Shorter offsets and entry windows

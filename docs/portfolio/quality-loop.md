@@ -16,3 +16,9 @@ Baseline: `c30124799c9b53ff71f6bb4ead9766c2e0773387`. Independent lanes: article
 | Existing browser gate was Chromium-only. | Add a separate Firefox and WebKit smoke step for dark/light preference, reduced-motion menu recovery and opening/closing case screenshots. | Track each engine independently. A missing engine or failing journey is not a pass; WebKit emulation still does not count as Safari on physical hardware. |
 
 The [9/10 rubric](../qa/portfolio-qa.md) applies per journey, viewport and design practice. Real-reader review, physical-device and assistive-technology evidence and hosted cutover rehearsals are still separate. Pause the loop rather than generate frictionless but unsubstantiated iterations when the only next evidence requires people, hardware or access.
+
+## Pass 2: keep keyboard focus through a live motion preference change
+
+Baseline: `26d2a5e54a37118a8bdb0bca6f3f10e50ec7cf4d`. The hero control was removed from the rendered layout immediately when the OS switched to reduced motion, even when it held keyboard focus. The static title should take over immediately, but the focused control should remain visible and announce that animation is off. It cannot change the visitor's saved pause preference. Tab continues to Explore work; the unavailable control then disappears. The existing initial reduced-motion view remains unchanged.
+
+The compatibility check exercises live setting changes, Space while the control is unavailable, the remembered manual pause and the next Tab target. These are browser emulations, not physical-device or assistive-technology sign-off. Review captures are temporary, not release artifacts.
