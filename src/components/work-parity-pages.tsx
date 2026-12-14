@@ -3,10 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
-import { AnimatedResourceLink, CaseDecision, CaseEvidence, CaseScreens, caseStory } from "@/components/case-evidence";
+import { AnimatedResourceLink, CaseDecision, CaseEvidence, CaseScreens, PublishedProjectLinks, caseStory } from "@/components/case-evidence";
 import { FramerCaseImagery, showcaseIntro, showcaseSlug } from "@/components/framer-case-imagery";
 import { SiteFrame } from "@/components/site-pages";
-import { designEngineeringEntries, workEntries, type WorkStory } from "@/data/work-parity";
+import { designEngineeringEntries, hasResourceActions, workEntries, type WorkStory } from "@/data/work-parity";
 
 const gridClass = "grid grid-cols-1 gap-x-5 gap-y-9 md:grid-cols-2";
 const linkAffordance = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
@@ -66,6 +66,8 @@ export function WorkListing({
 
 export function WorkArticle({ entry }: { entry: WorkStory }) {
   const story = caseStory(entry.slug);
+  const actionsFirst = hasResourceActions(entry.slug);
+  const actions = <PublishedProjectLinks links={entry.links} />;
   const nativeCover = entry.slug === conductorSlug;
   const imagery = <FramerCaseImagery slug={entry.slug} banner={entry.image} legacyImages={entry.gallery} />;
   const relatedPool = designEngineeringEntries.some((story) => story.slug === entry.slug)
@@ -111,6 +113,7 @@ export function WorkArticle({ entry }: { entry: WorkStory }) {
           </a>
         )}
         <AnimatedResourceLink slug={entry.slug} />
+        {actionsFirst && actions}
         {story ? <CaseDecision story={story} /> : entry.slug !== showcaseSlug && (
           <section className="mt-8 max-w-[68ch]" aria-labelledby="project-details">
             <h2 id="project-details" className="port-section-title">Project details</h2>
@@ -119,19 +122,7 @@ export function WorkArticle({ entry }: { entry: WorkStory }) {
             </div>
           </section>
         )}
-        {entry.links.length > 0 && (
-          <div className="mt-6 flex flex-wrap gap-2">
-            {entry.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className={`inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 text-sm font-medium hover:bg-[var(--port-media)] ${linkAffordance}`}
-              >
-                {link.label} <ArrowUpRight aria-hidden="true" className="size-4" />
-              </a>
-            ))}
-          </div>
-        )}
+        {!actionsFirst && actions}
         {story ? <CaseScreens>{imagery}</CaseScreens> : imagery}
       </article>
       <section className="mt-16" aria-labelledby="related-work">

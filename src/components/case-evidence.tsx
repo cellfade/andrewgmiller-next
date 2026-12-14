@@ -1,5 +1,7 @@
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+
+import type { WorkStory } from "@/data/work-parity";
 
 type CaseStory = {
   intro: string;
@@ -100,5 +102,23 @@ export function AnimatedResourceLink({ slug }: { slug: string }) {
       className="mt-4 inline-flex min-h-11 items-center rounded-sm text-sm font-medium underline underline-offset-4">
       Open animated demo (GIF, 2 MB)
     </a>
+  );
+}
+
+export function PublishedProjectLinks({ links }: { links: WorkStory["links"] }) {
+  if (!links.length) return null;
+  return (
+    <div className="mt-6 flex flex-wrap gap-2">
+      {links.map(({ href, label }) => (
+        <a
+          key={href}
+          href={href}
+          className="port-focus inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium hover:bg-[var(--port-media)]"
+        >
+          <span className="min-w-0 wrap-anywhere">{label}</span>
+          <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+        </a>
+      ))}
+    </div>
   );
 }
