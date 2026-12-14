@@ -1,12 +1,17 @@
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
 
 const base = new URL(process.argv[2] ?? "http://127.0.0.1:3000");
 if (!["http:", "https:"].includes(base.protocol) || base.username || base.password || base.search || base.hash || base.pathname !== "/") {
   throw new Error("Provide a clean candidate origin.");
 }
 
-const browser = await chromium.launch({ executablePath: process.env.PORTFOLIO_CHROMIUM_PATH || undefined });
+const engines = { chromium, firefox, webkit };
+const engine = process.argv[3] ?? "chromium";
+assert(Object.hasOwn(engines, engine), "Select chromium, firefox or webkit");
+const browser = await engines[engine].launch({
+  executablePath: engine === "chromium" ? process.env.PORTFOLIO_CHROMIUM_PATH || undefined : undefined,
+});
 const routes = [
   ["/__compact-focus-missing__", 320, 320, "Back to home"],
   ["/", 320, 480, "Get in touch"],
@@ -58,9 +63,9 @@ try {
       };
     });
     assert(visibility.focusVisible && visibility.visible && visibility.top >= visibility.headerBottom && visibility.width <= width + 1,
-      `Reverse-tab target "${name}" must clear sticky navigation on ${width}×${height}: ${JSON.stringify(visibility)}`);
+      `${engine}: Reverse-tab target "${name}" must clear sticky navigation on ${width}×${height}: ${JSON.stringify(visibility)}`);
     await context.close();
-    console.log(`PASS ${width}×${height} ${path}: reverse Tab keeps "${name}" visible.`);
+    console.log(`PASS ${engine} ${width}×${height} ${path}: reverse Tab keeps "${name}" visible.`);
   }
 } finally {
   await browser.close();

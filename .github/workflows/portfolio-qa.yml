@@ -102,6 +102,7 @@ jobs:
           failed=0
           for engine in firefox webkit; do
             node scripts/check-browser-compatibility.mjs http://127.0.0.1:3003 "$engine" || failed=1
+            node scripts/check-compact-focus.mjs http://127.0.0.1:3003 "$engine" || failed=1
           done
           exit "$failed"
         env:

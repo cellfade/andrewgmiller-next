@@ -60,3 +60,10 @@ The added case-journey assertion failed against the built baseline. Recheck visi
 Baseline: `597b62d63da8b399f0776f07653d7570f98916be`. Tapping Animated LED Board from Home reached its Resources detail, but the Marketplace instruction was ordinary text without a keyboard target. Glowing Badge had the same problem; Work already exposed the direct destinations. Use the same verified destination data and clear link names across the existing Work, Projects and Resources URLs for LED, Glowing Badge, RingCentral and Design Handoff Checklist. Suppress only the exact obsolete prompts, raw/affiliate links and related-card text accidentally ingested as body copy. Preserve the independent opt-in LED GIF and existing authored material.
 
 The browser check starts at Home for the two Marketplace resources and verifies the twelve detail URLs at 390 and 1440 CSS pixels, including the exact destination, unique accessible link, touch-target height and opt-in GIF. Keyboard activation uses a local interception and does not contact a vendor or reach checkout. The baseline failed on the missing LED Marketplace link. Screenshots and decoded recordings are reviewed locally, then deleted.
+
+
+## Pass 8: cover compact keyboard focus in all three browser engines
+
+Baseline: `2b8d0e94b3ee621c6abc99b731ac0dde5c4250be`. The general compatibility matrix checked Firefox and WebKit but the three 320px reverse-Tab regressions were Chromium-only. Run the identical keyboard journey and visibility assertions on the hosted Firefox and WebKit runners, retaining the separate Chromium check. The test drives a real reverse focus traversal and requires the 404 recovery link, Home contact link and RingCentral screenshot inspector to clear the sticky header at 320×320 or 320×480.
+
+These are simulated browser-engine checks. They do not replace reader research, Safari on a physical device, assistive technology or the hosted Studio, contact and rollback rehearsals required by the release checklist.
