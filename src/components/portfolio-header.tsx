@@ -17,6 +17,7 @@ export function PortfolioHeader() {
   const [menu, setMenu] = useState(closed);
   const { open, pointer } = menu;
   const menuId = useId();
+  const header = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const menuScroll = useRef<HTMLElement>(null);
@@ -26,6 +27,39 @@ export function PortfolioHeader() {
     // show the top navigation choices, even after scrolling a short viewport.
     if (open && menuScroll.current) menuScroll.current.scrollTop = 0;
   }, [open]);
+
+  useEffect(() => {
+    let frame = 0;
+    function cancelReveal() {
+      window.cancelAnimationFrame(frame);
+    }
+    function revealTabTarget(event: KeyboardEvent) {
+      cancelReveal();
+      if (event.key !== "Tab" || event.altKey || event.ctrlKey || event.metaKey) return;
+      const previous = document.activeElement;
+      frame = window.requestAnimationFrame(() => {
+        const current = document.activeElement;
+        const bar = header.current;
+        if (!(current instanceof HTMLElement) || current === previous || !bar ||
+          !current.matches("#main-content :is(a[href], button, input, select, textarea, summary):focus-visible") ||
+          current.closest("dialog")) return;
+        const headerBottom = bar.getBoundingClientRect().bottom;
+        const target = current.getBoundingClientRect();
+        // Firefox can ignore scroll-margin when its Tab focus scrolls the page.
+        // Leave native placement alone unless the focused control is covered.
+        if (headerBottom > 0 && target.height > 0 && target.top < headerBottom) {
+          window.scrollBy({ top: Math.floor(target.top - headerBottom - 8), behavior: "instant" });
+        }
+      });
+    }
+    document.addEventListener("keydown", revealTabTarget);
+    document.addEventListener("pointerdown", cancelReveal, true);
+    return () => {
+      document.removeEventListener("keydown", revealTabTarget);
+      document.removeEventListener("pointerdown", cancelReveal, true);
+      cancelReveal();
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -48,7 +82,7 @@ export function PortfolioHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-20 border-b border-border bg-muted/95 backdrop-blur-xl">
+    <header ref={header} className="sticky top-0 z-20 border-b border-border bg-muted/95 backdrop-blur-xl">
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-40 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-md focus:bg-primary focus:px-4 focus:text-primary-foreground port-focus">
         Skip to content
       </a>

@@ -48,6 +48,10 @@ try {
       }
     }
     assert(found, `Reverse Tab reaches "${name}" on ${path}`);
+    // Read the geometry after native scrolling and any pre-paint correction.
+    await page.evaluate(() => new Promise((done) => {
+      requestAnimationFrame(() => requestAnimationFrame(done));
+    }));
     const visibility = await journeyTarget.evaluate((link) => {
       const rect = link.getBoundingClientRect();
       const header = document.querySelector("header.sticky").getBoundingClientRect();
