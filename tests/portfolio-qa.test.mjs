@@ -25,11 +25,11 @@ function fixture() {
       const result = journey[viewport];
       result.environment = viewport === "desktop" ? "Chrome / Linux 1440×900" : "Safari / iOS 390×844";
       result.steps = "/example → exercise expected action and verify the recovery state";
-      for (const criterion of Object.keys(result.criteria)) result.criteria[criterion] = { score: 8, ...evidenced };
+      for (const criterion of Object.keys(result.criteria)) result.criteria[criterion] = { score: 9, ...evidenced };
       for (const check of Object.keys(result.checks)) result.checks[check] = { status: "pass", ...evidenced };
     }
   }
-  for (const practice of Object.keys(audit.designPractices)) audit.designPractices[practice] = { score: 8, ...evidenced };
+  for (const practice of Object.values(audit.designPractices)) for (const viewport of Object.keys(practice)) practice[viewport] = { score: 9, ...evidenced };
   audit.participantStudy = { mode: "moderated-human", participantCount: 3, consentConfirmed: true, criticalTasksPassed: true, ...evidenced };
   for (const check of Object.keys(audit.releaseChecks)) audit.releaseChecks[check] = { status: "pass", ...evidenced };
   return audit;
@@ -37,18 +37,34 @@ function fixture() {
 
 const run = (audit) => evaluateAudit(audit, { expectedCommit: commit, verifyArtifact: () => null });
 
-test("all fully evidenced journeys pass at exactly 8/10", () => {
+test("all fully evidenced journeys pass at exactly 9/10", () => {
   const result = run(fixture());
   assert.equal(result.passed, true);
   assert.equal(result.scores.length, Object.keys(JOURNEYS).length * 2);
-  assert.ok(result.scores.every(({ score }) => score === 8));
+  assert.ok(result.scores.every(({ score }) => score === 9));
 });
 
-test("a 7.9 on one mobile journey fails even if another gets a 10", () => {
+test("a weighted mobile score of 8.99 cannot pass despite another journey at 10", () => {
   const audit = fixture();
-  audit.journeys[0].mobile.criteria.choices.score = 7;
+  audit.journeys[0].mobile.criteria.choices.score = 8.90;
   for (const criterion of Object.values(audit.journeys[1].mobile.criteria)) criterion.score = 10;
-  assert.match(run(audit).errors.join("\n"), /home-navigation\/mobile: 7\.90\/10 is below 8/);
+  const result = run(audit);
+  assert.equal(result.passed, false);
+  assert.equal(result.scores.find(({ journey, viewport }) => journey === "home-navigation" && viewport === "mobile").score, 8.99);
+  assert.match(result.errors.join("\n"), /home-navigation\/mobile: 8\.9900\/10 is below 9/);
+});
+
+test("an 8.99 lens and an 8.99 design practice each fail despite stronger scores elsewhere", () => {
+  const audit = fixture();
+  for (const lens of Object.values(audit.journeys[0].mobile.criteria)) lens.score = 10;
+  audit.journeys[0].mobile.criteria.choices.score = 8.99;
+  audit.designPractices["dark-theme"].mobile.score = 8.99;
+  audit.designPractices["dark-theme"].desktop.score = 10;
+  const result = run(audit);
+  assert(result.scores.find(({ journey, viewport }) => journey === "home-navigation" && viewport === "mobile").score > 9);
+  assert.match(result.errors.join("\n"), /mobile\/choices: 8\.99\/10 is below 9/);
+  assert.match(result.errors.join("\n"), /dark-theme\/mobile: 8\.99\/10 is below 9/);
+  assert.equal(result.passed, false);
 });
 
 test("blocking findings and unverified hard checks fail otherwise high scores", () => {
@@ -67,23 +83,29 @@ test("missing viewports, missing evidence, bad score, and another build fail clo
   const audit = fixture();
   delete audit.journeys[0].mobile;
   audit.journeys[1].desktop.criteria.hierarchy.evidence = [];
-  audit.journeys[2].desktop.criteria.targeting.score = 8.1;
+  audit.journeys[2].desktop.criteria.targeting.score = 8.999;
   audit.commit = "b".repeat(40);
   audit.journeys.pop();
   const errors = run(audit).errors.join("\n");
-  for (const expected of [/candidate commit/, /home-navigation\/mobile: missing/, /hierarchy: reference verified evidence files/, /targeting: score must be a measured integer/, /missing critical journey: content-management/]) {
+  for (const expected of [/candidate commit/, /home-navigation\/mobile: missing/, /hierarchy: reference verified evidence files/, /targeting: score must be a measured number/, /missing critical journey: content-management/]) {
     assert.match(errors, expected);
   }
 });
 
 test("low design skill scores, missing theme checks, and simulated UAT cannot pass", () => {
   const audit = fixture();
-  audit.designPractices["dark-theme"].score = 7;
+  audit.designPractices["dark-theme"].desktop.score = 7;
   audit.journeys[0].mobile.checks["reduced-motion"].status = "not-run";
   audit.participantStudy.mode = "agent-simulation";
   audit.candidate = "https://portfolio-candidate.example/?secret=value";
   const errors = run(audit).errors.join("\n");
-  for (const expected of [/design\/dark-theme: 7\/10 is below 8/, /mobile\/reduced-motion/, /agent walkthroughs are UAT only/, /without credentials, query or fragment/]) assert.match(errors, expected);
+  for (const expected of [/design\/dark-theme\/desktop: 7\.00\/10 is below 9/, /mobile\/reduced-motion/, /agent walkthroughs are UAT only/, /without credentials, query or fragment/]) assert.match(errors, expected);
+});
+
+test("former rubric cannot be reused for the new gate", () => {
+  const audit = fixture();
+  audit.rubricVersion = "1.1.0";
+  assert.match(run(audit).errors.join("\n"), /rubricVersion must be 2\.0\.0/);
 });
 
 test("empty generated audit is not evidence", () => {

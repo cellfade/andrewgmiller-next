@@ -21,6 +21,7 @@ jobs:
       - run: npm run qa:test
       - run: npx playwright install --with-deps chromium
       - run: npm run build
+        id: build
         env:
           PORTFOLIO_NOINDEX: "1"
           PORTFOLIO_ANALYTICS: "0"
@@ -35,9 +36,75 @@ jobs:
             sleep 1
           done
           grep -Eq '^Disallow: /[[:space:]]*$' /tmp/portfolio-robots.txt
-          npm run qa:smoke -- http://127.0.0.1:3000
-          npm run qa:reflow -- http://127.0.0.1:3000
-          npm run qa:experience -- http://127.0.0.1:3000
+          failed=0
+          check() {
+            name=$1
+            shift
+            if "$@"; then
+              printf 'PASS: %s\n' "$name"
+            else
+              printf '::error title=Portfolio check failed::%s\n' "$name"
+              failed=1
+            fi
+          }
+          check "Public routes and HTTP 404" npm run qa:smoke -- http://127.0.0.1:3000
+          check "Responsive reflow" npm run qa:reflow -- http://127.0.0.1:3000
+          check "Theme and recovery journeys" npm run qa:experience -- http://127.0.0.1:3000
+          check "Hero motion" node scripts/check-hero-motion.mjs http://127.0.0.1:3000
+          check "Navigation motion" node scripts/check-header-motion.mjs http://127.0.0.1:3000
+          check "Compact keyboard focus visibility" node scripts/check-compact-focus.mjs http://127.0.0.1:3000
+          check "Case narrative and contact handoff" node scripts/check-case-stories.mjs http://127.0.0.1:3000
+          check "Published project destinations" node scripts/check-published-work-links.mjs http://127.0.0.1:3000
+          check "Case study inspection" node scripts/check-case-media.mjs http://127.0.0.1:3000
+          check "Framer imagery" node scripts/check-framer-imagery.mjs http://127.0.0.1:3000
+          check "Homepage and tool directory craft" node scripts/check-portfolio-craft.mjs http://127.0.0.1:3000
+          check "Showcase evidence reading order" node scripts/check-showcase-imagery.mjs http://127.0.0.1:3000
+          check "Contact copy" node scripts/check-contact-copy.mjs http://127.0.0.1:3000
+          exit "$failed"
+        env:
+          PORTFOLIO_NOINDEX: "1"
+          PORTFOLIO_ANALYTICS: "0"
+      - name: Check protected concept build and production exclusion
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          set -eu
+          VERCEL_ENV=preview npm run start -- --hostname 127.0.0.1 --port 3001 > /tmp/portfolio-concepts.log 2>&1 &
+          preview=$!
+          VERCEL_ENV=production PORTFOLIO_REVIEW=1 npm run start -- --hostname 127.0.0.1 --port 3002 > /tmp/portfolio-concepts-prod.log 2>&1 &
+          production=$!
+          trap 'kill "$preview" "$production" 2>/dev/null || true; cat /tmp/portfolio-concepts.log /tmp/portfolio-concepts-prod.log' EXIT
+          for attempt in $(seq 1 45); do
+            if curl --fail --silent 'http://127.0.0.1:3001/review?version=a' -o /dev/null && curl --fail --silent http://127.0.0.1:3002/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' 'http://127.0.0.1:3002/review?version=b')" = 404
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3002/review/search)" = 404
+          failed=0
+          node scripts/check-review-journeys.mjs http://127.0.0.1:3001 || failed=1
+          node scripts/check-review-search.mjs http://127.0.0.1:3001 || failed=1
+          exit "$failed"
+        env:
+          PORTFOLIO_NOINDEX: "1"
+          PORTFOLIO_ANALYTICS: "0"
+
+      - name: Check Firefox and WebKit compatibility
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          set -eu
+          npx playwright install --with-deps firefox webkit
+          npm run start -- --hostname 127.0.0.1 --port 3003 > /tmp/portfolio-compatibility.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; cat /tmp/portfolio-compatibility.log' EXIT
+          for attempt in $(seq 1 45); do
+            if curl --fail --silent http://127.0.0.1:3003/stack -o /dev/null; then break; fi
+            sleep 1
+          done
+          failed=0
+          for engine in firefox webkit; do
+            node scripts/check-browser-compatibility.mjs http://127.0.0.1:3003 "$engine" || failed=1
+            node scripts/check-compact-focus.mjs http://127.0.0.1:3003 "$engine" || failed=1
+          done
+          exit "$failed"
         env:
           PORTFOLIO_NOINDEX: "1"
           PORTFOLIO_ANALYTICS: "0"

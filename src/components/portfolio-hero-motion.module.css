@@ -1,0 +1,100 @@
+.motionTitle { margin-block-start: 1.25rem; max-inline-size: 33.75rem; }
+/* Match the source's two-line composition on desktop. Reserve the widest
+   noun without letting that reservation force an oversized title to wrap. */
+.motionTitle h1 { font-size: clamp(2.5rem, 2.25rem + 1vw, 3rem); }
+.visibleTitle, .intro, .secondaryLine { display: block; }
+.intro { text-wrap: balance; }
+.prefix { white-space: nowrap; }
+.wordSlot {
+  display: inline-grid;
+  grid-template-columns: minmax(0, max-content);
+  max-inline-size: 100%;
+  padding-inline-end: .14em;
+  vertical-align: baseline;
+  color: var(--muted-foreground);
+}
+.word, .staticWord { position: relative; grid-area: 1 / 1; justify-self: start; align-self: start; }
+.word, .glyph { opacity: 0; }
+.word[data-active], .word[data-active] .glyph[data-shown] { opacity: 1; }
+.staticWord { opacity: 0; }
+.glyph { position: relative; }
+.wordSlot[data-playing] [data-empty]::before,
+.wordSlot[data-playing] [data-cursor]::after {
+  content: "";
+  position: absolute;
+  inline-size: .045em;
+  block-size: .76em;
+  inset-block-start: .2em;
+  inset-inline-start: 100%;
+  background: currentColor;
+  opacity: .55;
+  pointer-events: none;
+}
+.wordSlot[data-playing] [data-empty]::before { inset-inline-start: 0; }
+
+.pauseArea {
+  inline-size: 100%;
+  display: flex;
+  justify-content: start;
+  min-block-size: 2.75rem;
+  align-items: center;
+}
+.pauseArea:not([data-ready]) { visibility: hidden; }
+.pause {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding-inline: .55rem;
+  min-inline-size: 8.65rem;
+  block-size: 2.75rem;
+  font-size: .8rem;
+  font-weight: 580;
+  white-space: nowrap;
+  margin-inline-start: -.55rem;
+  border-radius: .45rem;
+  color: var(--muted-foreground);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pause:hover { background: var(--muted); color: var(--foreground); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .word { opacity: 0 !important; }
+  .staticWord { opacity: 1; }
+  /* An OS setting can change while the button has keyboard focus. Keep
+     that one focus stop visible and unavailable until the visitor tabs on. */
+  .pauseArea:not(:focus-within) { display: none; }
+}
+
+/* Source directions are left/top/right. Shorter offsets and entry windows
+   keep the existing imagery visible sooner without moving content or links. */
+/* Framer's artboards were 312×309 (phone) and 327×324 (wide).
+   Percentage anchors scale all three image windows together at 320px. */
+.collageFrame { max-inline-size: 312px; aspect-ratio: 312 / 309; }
+.collageCard { --entry-x: 0px; --entry-y: 0px; }
+.collageLeft { --entry-x: -36px; --entry-delay: 55ms; inset-inline-start: 5.77%; inset-block-end: 0; inline-size: 34.3%; aspect-ratio: 107 / 196; }
+.collageTop { --entry-y: -34px; --entry-delay: 105ms; inset-inline-start: 27.89%; inset-block-start: 4.53%; inline-size: 44.23%; aspect-ratio: 138 / 112; }
+.collageRight { --entry-x: 36px; --entry-delay: 155ms; inset-inline-start: 39.74%; inset-block-end: 20.06%; inline-size: 50.32%; aspect-ratio: 20 / 13; }
+@media (min-width: 810px) {
+  .collageFrame { max-inline-size: 327px; aspect-ratio: 327 / 324; }
+  .collageLeft { inset-inline-start: 9.17%; inline-size: 38.23%; aspect-ratio: 125 / 229; }
+  .collageTop { inset-inline-start: 22.17%; inset-block-start: 7.4%; inline-size: 55.66%; aspect-ratio: 182 / 153; }
+  .collageRight { inset-inline-start: 47%; inset-block-end: 19.44%; inline-size: 53%; }
+}
+.previewLink { position: relative; display: block; inline-size: 100%; block-size: 100%; overflow: hidden; border-radius: inherit; }
+@keyframes collage-arrive {
+  from { opacity: .24; transform: translate3d(var(--entry-x), var(--entry-y), 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .collageCard {
+    animation: collage-arrive 590ms cubic-bezier(.23, 1, .32, 1) var(--entry-delay) backwards;
+  }
+  .collageCard:focus-within { animation: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 47.999rem) {
+  .collageCard { --entry-x: 0px; --entry-y: 0px; animation-duration: 300ms; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .previewLink { transition: transform 170ms cubic-bezier(.23, 1, .32, 1); }
+  .previewLink:hover:not(:focus-visible) { transform: scale(1.025); }
+}

@@ -1,0 +1,29 @@
+.control { display: flex; flex-wrap: wrap; align-items: center; column-gap: .65rem; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-block-size: 2.75rem;
+  padding-inline: .75rem;
+  border: 1px solid var(--border);
+  border-radius: .55rem;
+  color: var(--foreground);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.button:active { background: var(--accent); }
+.icons { inline-size: .9375rem; block-size: .9375rem; display: inline-grid; }
+.icons svg { grid-area: 1 / 1; }
+.checkIcon { opacity: 0; }
+.control[data-feedback="copied"] .checkIcon { opacity: 1; }
+.control[data-feedback="copied"] .copyIcon { opacity: 0; }
+.status { flex: 1 1 6.25rem; font-size: .8125rem; line-height: 1.2rem; color: var(--muted-foreground); }
+.control[data-feedback="copied"] .status { color: var(--port-success); }
+.control[data-feedback="unavailable"] .status { color: var(--port-error); }
+@media (hover: hover) and (pointer: fine) {
+  .button:hover { background: var(--muted); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button[data-pointer] .icons svg { transition: opacity 140ms cubic-bezier(.23, 1, .32, 1); }
+}
