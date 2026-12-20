@@ -24,3 +24,9 @@ Two dark-scheme captures of the public Framer homepage (Chromium, 1280×800 and 
 Verify first paint with/without scripting, all three words, contact and project routes, mid-delete pause and resume, offscreen/hidden suspension, keyboard focus/recovery, desktop pointer reversal, touch and both schemes. Verify no moving or clipped headings at 320 px. Test preference changes during playback.
 
 Track parity, hierarchy/readability, interruption/recovery, accessibility and performance separately. Do not pass below 9/10 on any assessed dimension or with a critical regression. Automated Chromium checks and internal task walkthroughs do not replace moderated sessions with real portfolio readers; do not mark the existing concept adoption or production cutover gates passed.
+
+## Published typography handoff
+
+The source reference is the public Framer homepage, verified in the December 20, 2026 UTC handoff. The intro, fixed phrase and animated word share 40px type / 48px leading through 809 CSS px and 48px / 56px from 810 CSS px at default browser text size. Use the shared `port-hero-title` role with `port-page-title`; no generated Framer selectors or forced overrides are required. At 320px, allow the intact word to wrap away from the fixed phrase instead of clipping or shrinking.
+
+`scripts/check-hero-typography.mjs` checks inherited glyph and fallback styles, word fit and reflow at 320, 390, 809, 810, 1024, 1170, 1171 and 1440 CSS px in Chromium, Firefox and WebKit. The existing hero motion check separately exercises the full cycle and pause/resume. Running either test against a local production build or a PR environment establishes draft behavior only. A Vercel preview deployment and the canonical live site are distinct targets; record the exact URL and commit when verifying a deployment. The Framer production check in the handoff does not verify any React deployment.

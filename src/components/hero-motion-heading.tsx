@@ -103,7 +103,7 @@ export function HeroMotionHeading() {
   }
   return (
     <div ref={stage} className={styles.motionTitle} data-hero-motion-heading>
-      <h1 className="port-page-title">
+      <h1 className="port-page-title port-hero-title">
         <span className="sr-only">Hi! I&apos;m Andrew. I design software, apps and websites.</span>
         <span aria-hidden="true" className={styles.visibleTitle}>
           <span className={styles.intro}>Hi! I&apos;m Andrew.</span>

@@ -1,7 +1,4 @@
 .motionTitle { margin-block-start: 1.25rem; max-inline-size: 33.75rem; }
-/* Match the source's two-line composition on desktop. Reserve the widest
-   noun without letting that reservation force an oversized title to wrap. */
-.motionTitle h1 { font-size: clamp(2.5rem, 2.25rem + 1vw, 3rem); }
 .visibleTitle, .intro, .secondaryLine { display: block; }
 .intro { text-wrap: balance; }
 .prefix { white-space: nowrap; }

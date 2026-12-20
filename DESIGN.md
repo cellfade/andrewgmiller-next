@@ -7,6 +7,7 @@ Maintain the feel of Andrew’s original portfolio without depending on the Fram
 - **Familiar places, clearer routes.** Keep Work, Projects, Resources and Contact findable with their established labels. Keep existing public slugs even when display copy changes. (Jakob’s law)
 - **One clear next move.** The 404 gives Home first and a short list of escape routes. Don't leave placeholder links or send every missing URL to Home. (Hick’s law and error recovery)
 - **Make targets visible and reachable.** Keep navigation and icon controls usable by touch, with 44 px targets where practical, visible keyboard focus and sufficient contrast. Decorative accents do not need to carry meaning. (Fitts’s law and accessibility)
+- **One responsive scale for the homepage headline.** The fixed and rotating text share the hero typography role: 40/48 below 810 CSS px and 48/56 at or above 810 CSS px (default browser text size). At narrow widths the word can move to its own line rather than clip or shrink. Keep the other page-title roles unchanged.
 - **Motion should respond, not delay.** Keep visual feedback short and intentional; don't delay a task for an entrance effect. Respect reduced motion, including on small interactions.
 
 ## Editorial studio
