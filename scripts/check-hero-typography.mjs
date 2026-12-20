@@ -14,13 +14,23 @@ const browser = await browserType.launch({
 const widths = [320, 390, 809, 810, 1024, 1170, 1171, 1440];
 const titleName = "Hi! I'm Andrew. I design software, apps and websites.";
 
+const modes = [
+  { reducedMotion: "no-preference", javaScriptEnabled: true, samples: widths, description: "animated" },
+  { reducedMotion: "reduce", javaScriptEnabled: true, samples: [320, 809, 810], description: "reduced motion with scripts" },
+  { reducedMotion: "reduce", javaScriptEnabled: false, samples: widths, description: "reduced motion without scripts" },
+];
+
 try {
-  for (const reducedMotion of ["no-preference", "reduce"]) {
-    const context = await browser.newContext({ reducedMotion, javaScriptEnabled: reducedMotion !== "reduce" });
-    const page = await context.newPage();
-    for (const width of widths) {
-      await page.setViewportSize({ width, height: 900 });
-      assert.equal((await page.goto(base.href))?.status(), 200);
+  for (const { reducedMotion, javaScriptEnabled, samples, description } of modes) {
+    for (const width of samples) {
+      // Each viewport is a cold load, not a revalidation of the previous sample.
+      const context = await browser.newContext({ reducedMotion, javaScriptEnabled, viewport: { width, height: 900 } });
+      const page = await context.newPage();
+      const label = `${engine} ${width}px (${description})`;
+      assert.equal((await page.goto(base.href))?.status(), 200, `${label} fresh document`);
+      if (javaScriptEnabled) {
+        await page.locator("[data-hero-motion-heading] [data-ready]").waitFor({ state: "attached" });
+      }
       await page.evaluate(() => document.fonts.ready);
       const heading = page.getByRole("heading", { level: 1, name: titleName, exact: true });
       assert.equal(await heading.count(), 1, "One accessible title in both motion modes");
@@ -46,7 +56,6 @@ try {
           overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
         };
       });
-      const label = `${engine} ${width}px ${reducedMotion}`;
       assert.deepEqual(data.title.slice(0, 2), width < 810 ? ["40px", "48px"] : ["48px", "56px"], label);
       assert.deepEqual(data.words, ["software.", "apps.", "websites."], label);
       for (const type of data.segments) assert.deepEqual(type, data.title, `${label} shared glyph typography`);
@@ -59,9 +68,9 @@ try {
           assert(data.intro.bottom <= word.top + 1, `${label} intro sits above the word`);
         }
       }
+      await context.close();
     }
-    await context.close();
-    console.log(`PASS ${engine}: ${widths.join(", ")}px, ${reducedMotion === "reduce" ? "reduced motion without scripts" : "animated"}; shared text scale and word fit.`);
+    console.log(`PASS ${engine}: ${samples.join(", ")}px, ${description}; shared text scale and word fit.`);
   }
 } finally {
   await browser.close();
