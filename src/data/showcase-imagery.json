@@ -1,0 +1,142 @@
+{
+  "slug": "my-ui-showcase",
+  "intro": "Selected interface work for customers, support representatives and business partners at Porch, plus RingCentral’s IVR Orchestrator.",
+  "groups": [
+    {
+      "heading": null,
+      "startsAt": "KuC57yX1qaCtB7ikeHvMtgBClk.png"
+    },
+    {
+      "heading": "Consumer Funnel Re-design",
+      "id": "consumer-funnel",
+      "description": "I simplified the moving quote flow in Figma and designed responsive layouts from mobile to desktop. The recording shows the mobile prototype.",
+      "startsAt": "u4eFsowOEWz4pbySyMWB6h0HM3o.gif"
+    },
+    {
+      "heading": "CSR SMS Functionality Workflow",
+      "id": "csr-sms",
+      "description": "I integrated SMS into Porch’s support dashboard so representatives could send messages without leaving the workflow.",
+      "startsAt": "r8HzMssYjItENhGXr2yxCuIk.gif"
+    },
+    {
+      "heading": "MSP Dashboard Re-design",
+      "id": "msp-dashboard",
+      "description": "I redesigned the dashboard for Porch’s moving partners, adding SMS and defining a component system for the interface.",
+      "startsAt": "HvCaeknVR5qiQv1PYQ2yuee7iq8.gif"
+    },
+    {
+      "heading": "IVR Orchestrator (RingCentral)",
+      "id": "ringcentral",
+      "description": "I designed a Sketch system for an admin portal with audio editing and bulk phone-menu management.",
+      "startsAt": "AcXYkUkhGgkJ7tWfX4kagWtxqc.png"
+    },
+    {
+      "heading": "Extras!",
+      "id": "extras",
+      "description": "A few more interface studies and project snapshots.",
+      "startsAt": "ZGMvIqEPfGsATffnUhy7qHUVvME.gif"
+    }
+  ],
+  "media": {
+    "KuC57yX1qaCtB7ikeHvMtgBClk.png": {
+      "alt": "Montage of interface work including chat, tables and dashboard charts."
+    },
+    "u4eFsowOEWz4pbySyMWB6h0HM3o.gif": {
+      "alt": "The first step of a mobile moving quote asks for starting and destination addresses, with the remaining steps shown across the top.",
+      "caption": "Mobile moving quote",
+      "recording": "mobile moving quote prototype"
+    },
+    "L5TN0NWagdzvAGsyNDzs0Zxm6A.gif": {
+      "alt": "MovingPlace homepage with a moving service introduction, a quote call to action and service cards beneath.",
+      "caption": "MovingPlace homepage",
+      "recording": "MovingPlace homepage walkthrough"
+    },
+    "Clcdtdv3sAfKcBUa5Tm9WRvgo.png": {
+      "alt": "A long row of mobile screens shows successive steps in the moving quote flow.",
+      "caption": "Moving quote screens"
+    },
+    "KwlYQnSjreLAoNnt9Dz6Sr7RQ8k.png": {
+      "alt": "MovingPlace plan review with a route map, pricing and selected services."
+    },
+    "NuYMt3X3NQWghC6nf9laugzTxds.png": {
+      "alt": "Groups of mobile and desktop moving quote screens arranged on a design canvas."
+    },
+    "9GDK8Kklvc6gILDdK1V15RDaQk.png": {
+      "alt": "Prototype connections link groups of moving quote screens and alternate paths in a design file."
+    },
+    "r8HzMssYjItENhGXr2yxCuIk.gif": {
+      "alt": "A customer service dashboard with a table of records below filters and search.",
+      "caption": "Customer service dashboard",
+      "recording": "customer service SMS workflow"
+    },
+    "Vgh5KRB04nhMzjpSxYYHWEzjpI.png": {
+      "alt": "A detached customer conversation window overlays the main messaging dashboard."
+    },
+    "RzVSua9mHJv3xUYvds91vparlg4.png": {
+      "alt": "Closed conversation with message history, a contact sidebar and a new conversation action."
+    },
+    "7BEI7tTOYkkuq07N9jvyQoeAw8.png": {
+      "alt": "Communication Actions popover with Call and View Chat buttons, a link to the contact and a Twilio Info row.",
+      "caption": "Call and chat actions"
+    },
+    "sESkw9cyIW5OwabicWBtLWMCk.png": {
+      "alt": "Side-by-side examples show how attachment types appear in outgoing and incoming messages.",
+      "caption": "SMS attachment states"
+    },
+    "KjrvXQC9wUuZzhha8C88Ys0qZo.png": {
+      "alt": "Prototype connections trace paths between messaging screens and popovers."
+    },
+    "HvCaeknVR5qiQv1PYQ2yuee7iq8.gif": {
+      "alt": "A sign-in form centered above a softly colored background.",
+      "caption": "MSP dashboard sign-in",
+      "recording": "MSP dashboard walkthrough"
+    },
+    "A7wwTOVDG8o7ZGoB3hnXgj5klk.png": {
+      "alt": "Partner dashboard with an order queue, revenue trends, ratings and transaction history."
+    },
+    "aC0rZmnMOBGmIgtCofcAuTqwnU.png": {
+      "alt": "Partner dashboard with a multi-series performance chart above summary metrics.",
+      "caption": "MSP performance overview"
+    },
+    "ESOtMj8ixrajTigOSTmm9ykpcQ.png": {
+      "alt": "Dashboard design file with desktop layouts in a row and smaller screen variants below."
+    },
+    "AcXYkUkhGgkJ7tWfX4kagWtxqc.png": {
+      "alt": "Angled views of the IVR Orchestrator phone menu tables and settings."
+    },
+    "tuSTvTtdj5pbRrCkN0KBhAN1oo.png": {
+      "alt": "RingCentral IVR Orchestrator lists multiple phone menus in a searchable table."
+    },
+    "97sKjALfkWqBYJGxDFxofwYKRLM.png": {
+      "alt": "A phone-menu detail screen with separate sections for the default greeting and scheduled media.",
+      "caption": "Store 450 phone menu"
+    },
+    "ZC7ERGhnj8MQPKPk4iMOA5DXM.png": {
+      "alt": "Delivered Solution slide lists delivery outcomes alongside the IVR Orchestrator interface.",
+      "caption": "IVR Orchestrator delivered solution"
+    },
+    "ZGMvIqEPfGsATffnUhy7qHUVvME.gif": {
+      "alt": "Split sign-in screen with a form next to a warm sunset illustration.",
+      "caption": "Illustrated sign-in concept",
+      "recording": "illustrated sign-in concept"
+    },
+    "3t1m1Gqvh4MtRdq3JuqcWS44Zk.jpeg": {
+      "alt": "Dark interface studies with media previews, thumbnail grids and color swatches."
+    },
+    "Rifaq0fCmsbzZ0Nv1A48kr34.jpeg": {
+      "alt": "Four calendar date-picker variations shown against a wheat-field photograph."
+    },
+    "nkUwkj4ZLJs7jTS3Z1GMlf3BEk.jpeg": {
+      "alt": "Dark analytics dashboard with a two-series trend chart above revenue, order and review cards."
+    },
+    "VBD8GdTtKekfKshHmqDHas2s5k.png": {
+      "alt": "Dark design handoff checklist with progress and task groups."
+    },
+    "FP5C9i8N8OZazyn93SKoPeTowPA.jpeg": {
+      "alt": "Light analytics dashboard with a two-series chart and summary cards against an orange background."
+    },
+    "szZisUkULKsfS7fP2BwNqjgV5k.jpeg": {
+      "alt": "Angled arrangement of light interface screens with a sign-in form and conversation lists."
+    }
+  }
+}

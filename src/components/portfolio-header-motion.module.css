@@ -1,0 +1,75 @@
+.trigger[aria-expanded="true"] { background: var(--accent); }
+
+.mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+  pointer-events: none;
+}
+
+.mark > span {
+  position: absolute;
+  inline-size: 1rem;
+  block-size: 2px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.mark > span:first-child { transform: translateY(-4px) rotate(0deg); }
+.mark > span:last-child { transform: translateY(4px) rotate(0deg); }
+.trigger[aria-expanded="true"] .mark > span:first-child { transform: translateY(0) rotate(45deg); }
+.trigger[aria-expanded="true"] .mark > span:nth-child(2) { opacity: 0; }
+.trigger[aria-expanded="true"] .mark > span:last-child { transform: translateY(0) rotate(-45deg); }
+
+.panel {
+  /* Persistent element for smooth reversal. inert and pointer-events,
+     not the visual transition, control whether the menu can be used. */
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-5px) scale(.975);
+  transform-origin: calc(100% - 22px) 0;
+  max-block-size: calc(100dvh - 5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.panel[data-menu-open] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover { background: var(--accent); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-menu-pointer] .mark > span {
+    transition: transform 135ms cubic-bezier(.23, 1, .32, 1), opacity 100ms ease;
+  }
+  [data-menu-pointer] .panel {
+    transition: opacity 115ms cubic-bezier(.23, 1, .32, 1),
+      transform 120ms cubic-bezier(.23, 1, .32, 1), visibility 0s linear 120ms;
+  }
+  [data-menu-pointer] .panel[data-menu-open] {
+    transition: opacity 140ms cubic-bezier(.23, 1, .32, 1),
+      transform 165ms cubic-bezier(.23, 1, .32, 1), visibility 0s linear;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The site-wide reduced-motion fallback still gives transitionable
+     properties a token duration. This control needs literal zero motion. */
+  .panel,
+  .mark > span { transition: none !important; }
+  .panel,
+  .panel[data-menu-open] { transform: none; }
+}
+
+/* Physical strokes remain visible in forced-colors mode. */
+@media (forced-colors: active) {
+  .mark > span { forced-color-adjust: none; background: ButtonText; }
+}

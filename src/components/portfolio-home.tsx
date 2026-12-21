@@ -2,66 +2,55 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { HeroMotionHeading } from "@/components/hero-motion-heading";
 import { PortfolioFooter } from "@/components/portfolio-footer";
 import { PortfolioHeader } from "@/components/portfolio-header";
+import { ToolList } from "@/components/tool-list";
+import { featuredTools } from "@/data/portfolio-tools";
 import { cn } from "@/lib/utils";
+import heroMotion from "./portfolio-hero-motion.module.css";
 
 const asset = (name: string) => `/source-assets/${name}`;
 const avatar = asset("fEzXikR9kLZplzAUZ1aSe0gILnI.jpg");
 
-const projectSlugs: Record<string, string> = {
-  "My UI Showcase": "my-ui-showcase",
-  "Creating an AI Chatbot EHR Platform":
-    "creating-an-ai-chabot-ehr-platform",
-  "Project 76 - Zero to one with Defi and Tangible Goods creation":
-    "project-76-zero-to-one-with-defi-and-tangible-goods-creation",
-  "4X Conversion - SaaS Unified Consumer Funnel":
-    "4x-conversion-saas-unified-consumer-funnel",
-  "Zero-to-One: Web3 Music Marketplace and Streaming":
-    "zero-to-one-web3-music-marketplace-and-streaming",
-  "EcoBee - Reimagined with Simplicity": "ecobee-reimagined-with-simplicity",
-};
-
-const resourceSlugs: Record<string, string> = {
-  "Animated LED Board Framer Component": "animated-led-board-framer-component",
-  "Glowing Badge Framer Component": "glowing-badge-framer-component",
-  "Gaia Product Concepts: AI/Community": "gaia-product-concepts-ai-community",
-  "Visual AI Workflow - Perplexity advertisment style":
-    "visual-ai-workflow-perplexity-advertisment-style",
-};
-
 const projects = [
   {
+    slug: "my-ui-showcase",
     title: "My UI Showcase",
     client: "Porch, RingCentral and others",
     tag: "UX/UI",
     image: "OAXddahYAKVHnQkMvWTW2sQqXaU.png",
   },
   {
+    slug: "creating-an-ai-chabot-ehr-platform",
     title: "Creating an AI Chatbot EHR Platform",
     client: "CareGiver360",
     tag: "Product Design",
     image: "tKHB7lacq6UOu5yGsnhTJzrapQ.png",
   },
   {
-    title: "Project 76 - Zero to one with Defi and Tangible Goods creation",
-    client: "76 Industries",
-    tag: "Web Design",
-    image: "RvGlimIRSzKtKN59eeXhtUXoI.png",
-  },
-  {
+    slug: "4x-conversion-saas-unified-consumer-funnel",
     title: "4X Conversion - SaaS Unified Consumer Funnel",
     client: "Porch, Inc",
     tag: "Product Design",
     image: "GqFiCcK2RbYxQuKGdWs5isVYz70.png",
   },
   {
+    slug: "project-76-zero-to-one-with-defi-and-tangible-goods-creation",
+    title: "Project 76 - Zero to one with Defi and Tangible Goods creation",
+    client: "76 Industries",
+    tag: "Web Design",
+    image: "RvGlimIRSzKtKN59eeXhtUXoI.png",
+  },
+  {
+    slug: "zero-to-one-web3-music-marketplace-and-streaming",
     title: "Zero-to-One: Web3 Music Marketplace and Streaming",
     client: "Music LFG",
     tag: "Product Design",
     image: "z5yQX0aZ1sDbYMm1K4ImEZUOlc.jpeg",
   },
   {
+    slug: "ecobee-reimagined-with-simplicity",
     title: "EcoBee - Reimagined with Simplicity",
     client: "Case Study",
     tag: "Product Design",
@@ -71,80 +60,32 @@ const projects = [
 
 const resources = [
   {
+    slug: "animated-led-board-framer-component",
     title: "Animated LED Board Framer Component",
     description:
       "A retro-inspired LED display for Framer with adjustable grid size, glowing motion, and marquee text.",
-    tag: "Label",
     image: "animated-led-board-poster.webp",
   },
   {
+    slug: "glowing-badge-framer-component",
     title: "Glowing Badge Framer Component",
     description:
       "My first submitted and approved component for the Framer Marketplace.",
-    tag: "Label",
     image: "YXahEJ0GqbK3vpG5WGHNF5oSC1M.jpeg",
   },
   {
+    slug: "gaia-product-concepts-ai-community",
     title: "Gaia Product Concepts: AI/Community",
     description:
       "Three product concepts scoped for quick MVP delivery and grounded in user needs.",
-    tag: "Label",
     image: "Xhr9bOc3fwRgt3LBuN9BZaTKh6U.png",
   },
   {
-    title: "Visual AI Workflow - Perplexity advertisment style",
+    slug: "visual-ai-workflow-perplexity-advertisment-style",
+    title: "Visual AI workflow: Recreating a Perplexity ad",
     description:
       "In this exploration, I lean into the world of generative AI and cinematic rendering using a range of tools to re-create a famous ad.",
-    tag: "Label",
     image: "nLJszxppNPYirXsYOuatlyWFU.png",
-  },
-];
-
-const tools = [
-  {
-    name: "Figma",
-    label: "Design Tool",
-    icon: "UJQFHax3WT0PCXi9y6uveeW7hVw.png",
-  },
-  {
-    name: "Claude",
-    label: "LLM and Coding",
-    icon: "gDW4IHpsvnAq6XtaffQOlp0TNk.png",
-  },
-  {
-    name: "Cursor",
-    label: "LLM and IDE",
-    icon: "ZvJfB470RgfNF6cMDo5IRCJhbE.png",
-  },
-  {
-    name: "Framer",
-    label: "Website Builder",
-    icon: "9YBxcLrl9OtB45jW68DLYa6mjE.jpg",
-  },
-  {
-    name: "Chat GPT",
-    label: "LLM and Coding",
-    icon: "2fSH7Y6aXwmYTCy28Z6Znbz90.jpg",
-  },
-  {
-    name: "Vercel v0",
-    label: "LLM and Coding",
-    icon: "mgVauIVylA8vE4iiteEsyHHWcTw.jpeg",
-  },
-  {
-    name: "Adobe Creative Suite",
-    label: "Design Tool Suite",
-    icon: "mgVauIVylA8vE4iiteEsyHHWcTw.jpeg",
-  },
-  {
-    name: "FLORA",
-    label: "LLM Design Tool",
-    icon: "9YBxcLrl9OtB45jW68DLYa6mjE.jpg",
-  },
-  {
-    name: "Sketch",
-    label: "Design Tool",
-    icon: "za3ZEo15KK7aSToAocyAOpSfo.png",
   },
 ];
 
@@ -179,15 +120,11 @@ export function PortfolioHome() {
 
 function Hero() {
   return (
-    <section className="grid items-center gap-9 md:grid-cols-[1fr_420px] md:gap-14">
+    <section className="grid items-center gap-9 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-14">
       <div className="order-1 min-w-0">
         <AvailabilityPill />
-        <h1 className="mt-5 max-w-[540px] port-page-title">
-          Hi! I&apos;m Andrew.
-          <br />I design{" "}
-          <span className="text-muted-foreground">products.</span>
-        </h1>
-        <p className="mt-7 max-w-[510px] text-[15px] font-medium leading-6 text-foreground md:text-[16px]">
+        <HeroMotionHeading />
+        <p className="mt-2 max-w-[510px] text-[15px] font-medium leading-6 text-foreground md:text-[16px]">
           AI-native Product Designer and Web Developer specializing in
           zero-to-one product design and brand strategy.
         </p>
@@ -197,19 +134,19 @@ function Hero() {
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link
             href="/work"
-            className="inline-flex min-h-12 items-center justify-center rounded-[10px] border border-primary bg-primary px-4 text-base font-medium text-primary-foreground shadow-[0_1px_4px_rgba(1,3,5,0.14),0_3px_9px_rgba(51,47,47,0.18)] transition hover:bg-[var(--primary-hover)]"
+            className="inline-flex min-h-12 items-center justify-center rounded-[10px] border border-primary bg-primary px-4 text-base font-medium text-primary-foreground shadow-[0_1px_4px_rgba(1,3,5,0.14),0_3px_9px_rgba(51,47,47,0.18)] transition-colors hover:bg-[var(--primary-hover)]"
           >
             Explore work <ArrowRight aria-hidden="true" className="ml-2 size-4" />
           </Link>
           <Link
             href="/contact"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-border bg-card px-4 text-base font-medium text-foreground shadow-[0_1px_2px_rgba(10,9,9,0.04)] transition hover:bg-muted"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-border bg-card px-4 text-base font-medium text-foreground shadow-[0_1px_2px_rgba(10,9,9,0.04)] transition-colors hover:bg-muted"
           >
             Get in touch
           </Link>
         </div>
       </div>
-      <div className="order-2 mx-auto h-[315px] w-full max-w-[390px] md:h-[390px] md:max-w-[420px]">
+      <div className={`order-2 mx-auto w-full ${heroMotion.collageFrame}`}>
         <HeroCollage />
       </div>
     </section>
@@ -236,51 +173,58 @@ function HeroCollage() {
         src={asset("oFNWEi4T5pBWijpUx3fH0Vy2b2c.png")}
         alt=""
         fill
-        sizes="(min-width: 768px) 420px, (min-width: 440px) 390px, calc(100vw - 48px)"
+        sizes="(min-width: 810px) 327px, (min-width: 360px) 312px, calc(100vw - 48px)"
         className="object-contain opacity-80"
       />
       <div
-        className="absolute right-[14%] top-[7%] h-[120px] w-[170px] overflow-hidden rounded-[10px] shadow-[0_18px_50px_rgba(30,30,40,0.12)] md:h-[138px] md:w-[195px]"
+        className={`absolute rounded-[10px] shadow-[0_18px_50px_rgba(30,30,40,0.12)] ${heroMotion.collageCard} ${heroMotion.collageTop}`}
       >
-        <Image
-          src={asset("lfyU6DrbEygAreMvCUcLFWl48.png")}
-          alt="Project 76 interface"
-          fill
-          sizes="220px"
-          className="object-cover"
-        />
+        <Link href="/projects/project-76-zero-to-one-with-defi-and-tangible-goods-creation" prefetch={false} aria-label="View Project 76" className={`port-focus ${heroMotion.previewLink}`}>
+          <Image
+            src={asset("lfyU6DrbEygAreMvCUcLFWl48.png")}
+            alt="Project 76 interface"
+            fill
+            sizes="182px"
+            className="object-cover object-top"
+          />
+        </Link>
       </div>
       <div
-        className="absolute bottom-[26%] left-[14%] h-[170px] w-[98px] overflow-hidden rounded-[18px] shadow-[0_18px_40px_rgba(10,9,9,0.14)] md:h-[190px] md:w-[112px]"
+        className={`absolute rounded-[18px] shadow-[0_18px_40px_rgba(10,9,9,0.14)] ${heroMotion.collageCard} ${heroMotion.collageLeft}`}
       >
-        <Image
-          src={asset("z6keYG71dAJD3NxiSPna5YsbnQ.png")}
-          alt="EcoBee mobile interface"
-          fill
-          sizes="120px"
-          className="object-cover object-center"
-        />
+        <Link href="/projects/ecobee-reimagined-with-simplicity" prefetch={false} aria-label="View EcoBee" className={`port-focus ${heroMotion.previewLink}`}>
+          <Image
+            src={asset("z6keYG71dAJD3NxiSPna5YsbnQ.png")}
+            alt="EcoBee mobile interface"
+            fill
+            sizes="(min-width: 810px) 440px, (min-width: 360px) 377px, 330px"
+            className="object-cover object-center"
+          />
+        </Link>
       </div>
       <div
-        className="absolute bottom-[17%] right-[5%] h-[116px] w-[202px] overflow-hidden rounded-[10px] bg-card shadow-[0_18px_50px_rgba(30,30,40,0.12)] md:h-[132px] md:w-[230px]"
+        className={`absolute rounded-[10px] bg-card shadow-[0_18px_50px_rgba(30,30,40,0.12)] ${heroMotion.collageCard} ${heroMotion.collageRight}`}
       >
-        <Image
-          src={asset("MArfhJHtfdcq6JSSeNAOMy6IaQ.png")}
-          alt="CareGiver360 interface"
-          fill
-          sizes="250px"
-          className="object-cover"
-        />
+        <Link href="/projects/creating-an-ai-chabot-ehr-platform" prefetch={false} aria-label="View CareGiver360" className={`port-focus ${heroMotion.previewLink}`}>
+          <Image
+            src={asset("MArfhJHtfdcq6JSSeNAOMy6IaQ.png")}
+            alt="CareGiver360 interface"
+            fill
+            sizes="189px"
+            className="object-cover"
+          />
+        </Link>
       </div>
     </div>
   );
 }
 
 type WorkItem = {
+  slug: string;
   title: string;
   client?: string;
   description?: string;
-  tag: string;
+  tag?: string;
   image: string;
 };
 
@@ -307,9 +251,8 @@ function WorkSection({
       <div className="mt-5 grid gap-x-5 gap-y-9 md:grid-cols-2 md:gap-y-10">
         {items.map((item, index) => (
           <PortfolioCard
-            key={item.title}
+            key={item.slug}
             item={item}
-            index={index}
             resource={resource}
             className={
               mobileLimit && index >= mobileLimit ? "hidden md:block" : ""
@@ -319,7 +262,7 @@ function WorkSection({
       </div>
       <Link
         href={resource ? "/resources" : "/projects"}
-        className="mt-8 inline-flex h-11 w-full items-center justify-center rounded-[8px] bg-muted text-[13px] font-semibold text-foreground transition hover:bg-accent"
+        className="mt-8 inline-flex h-11 w-full items-center justify-center rounded-[8px] bg-muted text-[13px] font-semibold text-foreground transition-colors hover:bg-accent"
       >
         {buttonText}
       </Link>
@@ -333,21 +276,16 @@ function PortfolioCard({
   className,
 }: {
   item: WorkItem;
-  index: number;
   resource?: boolean;
   className?: string;
 }) {
   return (
     <article className={cn("group min-w-0", className)}>
       <Link
-        href={
-          resource
-            ? `/resources/${resourceSlugs[item.title]}`
-            : `/projects/${projectSlugs[item.title]}`
-        }
+        href={`/${resource ? "resources" : "projects"}/${item.slug}`}
         className="port-focus block rounded-[10px]"
       >
-        <div className="relative aspect-[1.79] overflow-hidden rounded-[10px] bg-muted">
+        <div className="relative aspect-[1.8] overflow-hidden rounded-[10px] bg-muted">
           <Image
             src={asset(item.image)}
             alt=""
@@ -357,18 +295,18 @@ function PortfolioCard({
             unoptimized={item.image.endsWith(".gif")}
           />
         </div>
-        <div className="mt-3 flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
-          <div className="min-w-0 flex-[1_1_12rem]">
-            <h3 className="port-card-title">
-              {item.title}
-            </h3>
-            <p className="mt-1 max-w-[48ch] port-card-meta">
-              {resource ? item.description : item.client}
-            </p>
+        <div className="mt-3">
+          <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
+            <h3 className="min-w-0 flex-[1_1_12rem] port-card-title">{item.title}</h3>
+            {item.tag && (
+              <span className="mt-0.5 max-w-full wrap-anywhere rounded-full border border-border px-2 py-0.5 text-xs font-medium leading-4 text-muted-foreground">
+                {item.tag}
+              </span>
+            )}
           </div>
-          <span className="mt-0.5 max-w-full wrap-anywhere rounded-full border border-border px-2 py-0.5 text-xs font-medium leading-4 text-muted-foreground">
-            {item.tag}
-          </span>
+          <p className="mt-1 max-w-[48ch] port-card-meta">
+            {resource ? item.description : item.client}
+          </p>
         </div>
       </Link>
     </article>
@@ -384,35 +322,10 @@ function TechStack() {
       <p className="mt-1 text-[13px] leading-5 text-muted-foreground">
         Software and resources I use regularly.
       </p>
-      <div className="mt-6 grid gap-x-8 gap-y-5 md:grid-cols-3">
-        {tools.map((tool) => (
-          <div
-            key={tool.name}
-            className="grid grid-cols-[32px_1fr] items-center gap-3 rounded-[6px] transition hover:opacity-70"
-          >
-            <span className="relative flex size-8 items-center justify-center overflow-hidden rounded-[7px] bg-muted">
-              <Image
-                src={asset(tool.icon)}
-                alt=""
-                fill
-                sizes="32px"
-                className="object-cover"
-              />
-            </span>
-            <span>
-              <span className="block text-[13px] font-semibold leading-4 text-foreground">
-                {tool.name}
-              </span>
-              <span className="block text-[12px] leading-4 text-muted-foreground">
-                {tool.label}
-              </span>
-            </span>
-          </div>
-        ))}
-      </div>
+      <ToolList items={featuredTools} className="mt-4 sm:grid-cols-2 md:grid-cols-3" />
       <Link
         href="/stack"
-        className="mt-7 inline-flex h-10 w-full items-center justify-center rounded-[8px] bg-muted text-[13px] font-semibold text-foreground transition hover:bg-accent"
+        className="mt-7 inline-flex h-11 w-full items-center justify-center rounded-[8px] bg-muted text-[13px] font-semibold text-foreground transition-colors hover:bg-accent"
       >
         See All Tools
       </Link>
@@ -451,7 +364,7 @@ function About() {
       </p>
       <Link
         href="/about"
-        className="mt-6 inline-flex h-10 w-full items-center justify-center rounded-[8px] bg-muted text-[13px] font-semibold text-foreground transition hover:bg-accent"
+        className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-[8px] bg-muted text-[13px] font-semibold text-foreground transition-colors hover:bg-accent"
       >
         Learn More
       </Link>

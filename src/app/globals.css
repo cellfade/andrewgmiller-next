@@ -49,6 +49,7 @@
 
 /* Warm neutral chrome surrounds authored media; never recolor screenshots. */
 :root {
+  --port-sticky-header-height: 79px;
   color-scheme: light dark;
   --background: light-dark(#fdfdfc, #151616);
   --foreground: light-dark(#161616, #f2f2ef);
@@ -117,6 +118,12 @@
   html {
     @apply font-sans;
   }
+
+  /* During keyboard traversal, keep public content below its sticky header.
+     Named anchor offsets and overlays keep their own scrolling behavior. */
+  #main-content :where(a[href], button, input, select, textarea, summary):focus-visible:not(:where(dialog *)) {
+    scroll-margin-block-start: calc(var(--port-sticky-header-height) + 8px);
+  }
 }
 
 ::selection {
@@ -128,13 +135,30 @@ body {
   overflow-x: hidden;
 }
 
+/* The native skip link must land below the 78px header and its border. */
+#main-content {
+  scroll-margin-block-start: var(--port-sticky-header-height);
+}
+
 /* Roles, not route-specific point sizes. Rem keeps browser zoom useful. */
 @utility port-page-title {
-  font-size: clamp(2.5rem, 1.9rem + 2.6vw, 4rem);
-  line-height: 1.02;
+  font-size: var(--port-title-size, clamp(2.5rem, 1.9rem + 2.6vw, 4rem));
+  line-height: var(--port-title-leading, 1.02);
   font-weight: 650;
   letter-spacing: -.047em;
   overflow-wrap: anywhere;
+}
+
+/* Shared home-hero type role. The intro, fixed phrase and rotating words
+   inherit one scale, including the static reduced-motion word. */
+@utility port-hero-title {
+  --port-title-size: 2.5rem;
+  --port-title-leading: 3rem;
+
+  @media (min-width: 810px) {
+    --port-title-size: 3rem;
+    --port-title-leading: 3.5rem;
+  }
 }
 
 @utility port-card-title {

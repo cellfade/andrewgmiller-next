@@ -6,6 +6,15 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   agentRules: false,
   experimental: { agentUpgrade: false },
+  async redirects() {
+    return [
+      {
+        source: "/projects/ivr-orchestrator-ringcentral-krispy-kreme",
+        destination: "/work/ivr-orchestrator-ivr-o",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
@@ -16,6 +25,16 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           ...(nonIndexable ? [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] : []),
+        ],
+      },
+      {
+        source: "/review/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'" },
         ],
       },
       {

@@ -2,10 +2,14 @@ import { ArrowLeft, Mail, Network } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { AnimatedResourceLink, CaseEvidence } from "@/components/case-evidence";
+import { AnimatedResourceLink, CaseDecision, CaseEvidence, CaseScreens, PublishedProjectLinks, caseStory } from "@/components/case-evidence";
+import { FramerCaseImagery, showcaseIntro, showcaseSlug } from "@/components/framer-case-imagery";
 import { PortfolioFooter } from "@/components/portfolio-footer";
 import { PortfolioHeader } from "@/components/portfolio-header";
-import { siteData, type WorkEntry } from "@/data/site-data";
+import { ToolList } from "@/components/tool-list";
+import { allTools, toolGroups } from "@/data/portfolio-tools";
+import { hasResourceActions, publishedArticle } from "@/data/work-parity";
+import { conductorCoverAlt, conductorSlug, siteData, type WorkEntry } from "@/data/site-data";
 
 const portrait = "/source-assets/fEzXikR9kLZplzAUZ1aSe0gILnI.jpg";
 
@@ -50,25 +54,18 @@ export function ListingPage({
 export function StackPage() {
   return (
     <SiteFrame>
-      <PageHero title="Stack" intro="Tools I use & love that you should check out." />
-      <section className="mt-9 rounded-[2px] border border-border bg-card p-5 md:p-6">
-        <div className="grid gap-x-8 gap-y-6 md:grid-cols-3">
-          {siteData.tools.map((tool) => (
-            <div
-              key={tool.name}
-              className="grid grid-cols-[38px_1fr] items-center gap-3 rounded-[8px] p-1 transition hover:bg-muted"
-            >
-              <span className="relative flex size-9 overflow-hidden rounded-[8px] bg-muted">
-                <Image src={tool.icon} alt="" fill sizes="36px" className="object-cover" />
-              </span>
-              <span>
-                <span className="block text-[14px] font-semibold leading-5">{tool.name}</span>
-                <span className="block text-[13px] leading-5 text-muted-foreground">{tool.label}</span>
-              </span>
-            </div>
-          ))}
-        </div>
-      </section>
+      <PageHero title="Stack" intro="Tools I use to design products, build prototypes and work with teams." />
+      <div className="mt-10 space-y-9">
+        {toolGroups.map(({ id, title }) => (
+          <section key={id} aria-labelledby={`stack-${id}`} className="border-t border-border pt-5">
+            <h2 id={`stack-${id}`} className="port-section-title">{title}</h2>
+            <ToolList
+              items={allTools.filter((tool) => tool.group === id)}
+              className="mt-3 sm:grid-cols-2 md:grid-cols-3"
+            />
+          </section>
+        ))}
+      </div>
     </SiteFrame>
   );
 }
@@ -151,6 +148,12 @@ export function ContactPage({ children }: { children: React.ReactNode }) {
 }
 
 export function DetailPage({ entry, type }: { entry: WorkEntry; type: "projects" | "resources" }) {
+  const story = caseStory(entry.slug);
+  const { paragraphs, links } = publishedArticle(entry);
+  const actionsFirst = hasResourceActions(entry.slug);
+  const actions = <PublishedProjectLinks links={links} />;
+  const nativeCover = entry.slug === conductorSlug;
+  const imagery = <FramerCaseImagery slug={entry.slug} banner={entry.image} legacyImages={entry.gallery} />;
   const related = (type === "projects" ? siteData.projects : siteData.resourceIndex).filter(
     (item) => item.slug !== entry.slug,
   ).slice(0, 4);
@@ -174,7 +177,7 @@ export function DetailPage({ entry, type }: { entry: WorkEntry; type: "projects"
               {entry.title}
             </h1>
             <p className="mt-5 max-w-[680px] text-[17px] font-medium leading-7 text-foreground">
-              {entry.description}
+              {story?.intro ?? (entry.slug === showcaseSlug ? showcaseIntro : entry.description)}
             </p>
           </div>
           <div className="rounded-[2px] border border-border bg-card p-4 text-[13px] leading-5">
@@ -185,46 +188,32 @@ export function DetailPage({ entry, type }: { entry: WorkEntry; type: "projects"
           </div>
         </div>
 
-        <CaseEvidence slug={entry.slug} />
-        <div className="relative mt-9 aspect-[1.78] overflow-hidden rounded-[12px] bg-muted">
+        {story && <CaseEvidence story={story} />}
+        <div className={`relative mt-9 overflow-hidden rounded-[12px] bg-muted ${nativeCover ? "aspect-video" : "aspect-[2]"}`}>
           <Image
             src={entry.image}
-            alt={entry.title}
+            alt={nativeCover ? conductorCoverAlt : entry.title}
             fill
             priority
             sizes="(min-width: 768px) 916px, calc(100vw - 48px)"
-            className="object-cover"
+            className={nativeCover ? "object-contain" : "object-cover"}
             unoptimized={entry.image.endsWith(".gif")}
           />
         </div>
 
         <AnimatedResourceLink slug={entry.slug} />
-        <section className="mt-10 max-w-[68ch]" aria-labelledby="article-details">
-          <h2 id="article-details" className="port-section-title">{type === "projects" ? "Project details" : "About this resource"}</h2>
-          <div className="mt-5 min-w-0 space-y-5 wrap-anywhere text-base leading-7 text-foreground">
-            {entry.paragraphs.slice(0, 26).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-          </div>
-        </section>
-
-        {entry.gallery.length > 1 && (
-          <section className="mt-12 grid gap-5 md:grid-cols-2" aria-label="Additional visuals">
-            {entry.gallery.slice(1, 9).map((image, index) => (
-              <div
-                key={`${image}-${index}`}
-                className="relative aspect-[1.45] overflow-hidden rounded-[12px] bg-muted"
-              >
-                <Image
-                  src={image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 448px, calc(100vw - 48px)"
-                  className="object-cover"
-                  unoptimized={image.endsWith(".gif")}
-                />
-              </div>
-            ))}
+        {actionsFirst && actions}
+        {story ? <CaseDecision story={story} /> : entry.slug !== showcaseSlug && (
+          <section className="mt-10 max-w-[68ch]" aria-labelledby="article-details">
+            <h2 id="article-details" className="port-section-title">{type === "projects" ? "Project details" : "About this resource"}</h2>
+            <div className="mt-5 min-w-0 space-y-5 wrap-anywhere text-base leading-7 text-foreground">
+              {paragraphs.slice(0, 26).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            </div>
           </section>
         )}
+
+        {!actionsFirst && actions}
+        {story ? <CaseScreens>{imagery}</CaseScreens> : imagery}
       </article>
 
       <section className="mt-16">
@@ -254,7 +243,7 @@ function WorkCard({ item, href }: { item: WorkEntry; href: string }) {
   return (
     <article className="group min-w-0">
       <Link href={href} className="port-focus block rounded-[10px]">
-        <div className="relative aspect-[1.79] overflow-hidden rounded-[10px] bg-muted">
+        <div className="relative aspect-[1.8] overflow-hidden rounded-[10px] bg-muted">
           <Image
             src={item.image}
             alt=""
