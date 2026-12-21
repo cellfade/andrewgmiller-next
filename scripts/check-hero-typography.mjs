@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { setTimeout as delay } from "node:timers/promises";
 import { chromium, firefox, webkit } from "playwright";
 
 const base = new URL(process.argv[2] ?? "http://127.0.0.1:3000");
@@ -13,6 +14,40 @@ const browser = await browserType.launch({
 });
 const widths = [320, 390, 809, 810, 1024, 1170, 1171, 1440];
 const titleName = "Hi! I'm Andrew. I design software, apps and websites.";
+
+async function bounded(action, label, ms = 10000) {
+  const controller = new AbortController();
+  try {
+    return await Promise.race([
+      action(),
+      delay(ms, undefined, { signal: controller.signal }).then(() => {
+        throw new Error(`${label}: timed out after ${ms}ms`);
+      }),
+    ]);
+  } finally {
+    controller.abort();
+  }
+}
+
+async function waitForHeroFont(page, label) {
+  // Firefox's Playwright protocol can hang resolving in-page promises with
+  // page scripts disabled. Keep each evaluation synchronous; poll from Node.
+  await bounded(async () => {
+    for (let i = 0; i < 25; i++) {
+      const loaded = await page.evaluate(() => {
+        const h1 = document.querySelector("[data-hero-motion-heading] h1");
+        if (!h1) return false;
+        const normalize = (value) => value.trim().replace(/^['"]|['"]$/g, "");
+        const primary = normalize(getComputedStyle(h1).fontFamily.split(",")[0]);
+        return document.fonts.status === "loaded" &&
+          [...document.fonts].some((face) => normalize(face.family) === primary && face.status === "loaded");
+      });
+      if (loaded) return;
+      await delay(100);
+    }
+    throw new Error(`${label}: primary hero font did not load`);
+  }, `${label} font readiness`);
+}
 
 const modes = [
   { reducedMotion: "no-preference", javaScriptEnabled: true, samples: widths, description: "animated" },
@@ -31,10 +66,10 @@ try {
       if (javaScriptEnabled) {
         await page.locator("[data-hero-motion-heading] [data-ready]").waitFor({ state: "attached" });
       }
-      await page.evaluate(() => document.fonts.ready);
+      await waitForHeroFont(page, label);
       const heading = page.getByRole("heading", { level: 1, name: titleName, exact: true });
-      assert.equal(await heading.count(), 1, "One accessible title in both motion modes");
-      const data = await heading.evaluate((h1) => {
+      assert.equal(await bounded(() => heading.count(), `${label} heading`), 1, "One accessible title in both motion modes");
+      const data = await bounded(() => heading.evaluate((h1) => {
         const visible = h1.querySelector("[aria-hidden=true]");
         const [intro, secondary] = visible.children;
         const [prefix, slot] = secondary.children;
@@ -53,9 +88,11 @@ try {
           words: words.map((word) => word.textContent),
           wordRects: [...words, fallback].map(rect), intro: rect(intro), prefix: rect(prefix), titleRect: rect(h1),
           fallbackOpacity: getComputedStyle(fallback).opacity,
+          hydrated: Boolean(h1.parentElement.querySelector("[data-ready]")),
           overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
         };
-      });
+      }), `${label} geometry`);
+      assert.equal(data.hydrated, javaScriptEnabled, `${label} hydration state`);
       assert.deepEqual(data.title.slice(0, 2), width < 810 ? ["40px", "48px"] : ["48px", "56px"], label);
       assert.deepEqual(data.words, ["software.", "apps.", "websites."], label);
       for (const type of data.segments) assert.deepEqual(type, data.title, `${label} shared glyph typography`);
@@ -68,10 +105,10 @@ try {
           assert(data.intro.bottom <= word.top + 1, `${label} intro sits above the word`);
         }
       }
-      await context.close();
+      await bounded(() => context.close(), `${label} context close`);
     }
     console.log(`PASS ${engine}: ${samples.join(", ")}px, ${description}; shared text scale and word fit.`);
   }
 } finally {
-  await browser.close();
+  await bounded(() => browser.close(), `${engine} browser close`);
 }
